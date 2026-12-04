@@ -1,0 +1,180 @@
+<section class="report" id="r17-roadmap">
+  <div class="report-kicker">Report 17</div>
+  <h2>January 2027 execution roadmap</h2>
+  <p class="lede">This roadmap starts from 3 December 2026. It runs five workstreams in parallel because the brief requires web stabilisation and the Android MVP at the same time, and because the validation programme needs a stable product to test. It does not promise a January production release, and it explains why.</p>
+
+  <h3 id="r17-principles">17.1 Planning principles</h3>
+  <ol>
+    <li><strong>Reliability before features.</strong> No new feature enters either track while a money-path defect is open.</li>
+    <li><strong>One backend, two clients.</strong> The web app and the Android app share the versioned API. Neither team waits for the other to finish, but both wait for the contract.</li>
+    <li><strong>Small releases.</strong> Weekly releases on the web, staged rollouts on Android, feature flags everywhere.</li>
+    <li><strong>Evidence before investment.</strong> The marketplace gets discovery money in 2027, not build money, until the validation programme says otherwise.</li>
+    <li><strong>Gates, not dates.</strong> A gate is passed when its criteria are met. If a date passes without the criteria, the plan moves; the criteria do not.</li>
+    <li><strong>Say what is not known.</strong> The team's status is unverified at the start of this plan. The first two weeks exist to replace assumptions with facts.</li>
+  </ol>
+
+  <h3 id="r17-calendar">17.2 Calendar, December 2026 to June 2027</h3>
+  <div class="timeline">
+    <div class="tl gate"><div class="when">3 to 14 December 2026</div><h4>Gate 0: audit and instrument (workstream A, phase 0)</h4><p>Run the two-week audit (section 5.6). Add error tracking, structured logging and metrics. Confirm backups and complete one restore. Inventory credentials, dependencies and accounts. Confirm the Google Play account type and its requirements. <strong>Decision:</strong> if the audit finds a critical money-path defect, all other work stops until it is fixed.</p></div>
+    <div class="tl"><div class="when">15 to 31 December 2026</div><h4>Stop the bleeding; prepare the field (A phase 1, D preparation)</h4><p>Fix money-path defects; add idempotency, webhook verification and rate limiting. Translate and test the interview guide and survey. Recruit field researchers. Do not run merchant research in the last two weeks of December: the market is at its busiest and the rebuilt Main Market is scheduled to open. <a class="ref" href="#r86">86</a> <a class="ref" href="#r87">87</a></p></div>
+    <div class="tl"><div class="when">January 2027</div><h4>Harden the core; start interviews (A phase 2, D)</h4><p>Extract the versioned REST API and publish the contract. Tenant scoping with automated tests. Move background work to Action Scheduler with system cron. Add the audit trail and nightly reconciliation. Begin interviews in Onitsha (target 30 to 40 by mid-February). Android team builds the twelve P0 screens against a mock server generated from the API contract.</p></div>
+    <div class="tl gate"><div class="when">End of January 2027</div><h4>Gate 1: is the core safe?</h4><p>Criteria: zero duplicate sales in a 500-sale test; forged webhooks rejected; cross-tenant tests pass; one successful restore. If not met, the Android integration slips by a month.</p></div>
+    <div class="tl"><div class="when">February 2027</div><h4>Observability and recovery; survey (A phase 3, D)</h4><p>Alerting, runbooks, status page, restore drill, performance work, load test. Run the survey (150 to 250 in Onitsha, 50 in a second city) and the observation study. Prepare the pilot build and the pricing test.</p></div>
+    <div class="tl"><div class="when">March 2027</div><h4>Android integration; pilot starts (A phase 4, B, D)</h4><p>Token authentication and device management; the endpoints the Android app needs; push registration and delivery receipts; offline semantics. The Android app integrates against staging. Pilot begins with 24 merchants. <strong>Android internal testing track opens.</strong></p></div>
+    <div class="tl gate"><div class="when">End of March 2027</div><h4>Gate 2: is the app ready for a closed test?</h4><p>Criteria: the release gates in section 7.5 are met, except the store review. If not met, the closed test moves to April.</p></div>
+    <div class="tl"><div class="when">April 2027</div><h4>Android closed test; pilot depth (B, D)</h4><p>Closed test with at least 12 opted-in testers for at least 14 continuous days (more testers if the account is personal), including real merchants from the pilot. Fix defects. Pilot gates 1 and 2.</p></div>
+    <div class="tl go"><div class="when">May to June 2027</div><h4>Production release and pilot decision (B, D, E)</h4><p>Apply for production, submit for review with reviewer credentials, then a staged rollout (1%, 10%, 50%, 100%). Pilot closes at week 10 with a written decision. Convert paying pilot merchants to annual plans. Decide on marketplace phase 1 based on the concierge test.</p></div>
+  </div>
+  <p class="muted">Dates assume the audit starts in the first week of December 2026 and finds nothing that requires a rewrite. Each two-week slip at the start moves the Android production release by roughly the same amount. <span class="b hyp">Hypothesis</span></p>
+
+  <h3 id="r17-android">17.3 Android release plan</h3>
+  <h4>Why January 2027 is not achievable as a production release</h4>
+  <div class="callout warn">
+    <span class="ct">The arithmetic of the store</span>
+    <p>As of 3 December 2026, the research team cannot verify the app's state, the backend API contract does not exist, and the audit that must precede both has not started. Google Play requires new apps and updates to target API 36, <a class="ref" href="#r2">2</a> requires 16 KB page-size support for apps targeting API 35 and above with updates blocked from 1 February 2027, <a class="ref" href="#r12">12</a> and, for new personal developer accounts, requires a closed test with at least 12 testers opted in continuously for at least 14 days before production access. <a class="ref" href="#r1">1</a> Review usually takes up to 7 days and can take longer. <a class="ref" href="#r1">1</a> A production release in January would require a release-ready build by mid-December. That is not consistent with the current state. <strong>The January 2027 Play release is therefore not guaranteed and should not be promised to merchants, investors or partners.</strong> <span class="b rec">Recommendation</span></p>
+  </div>
+  <h4>Two scenarios</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18%">Scenario</th><th style="width:34%">What happens</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scenario 1 (recommended): January closed beta, spring production</strong></td><td>In January, real merchants use the app through a closed testing track with a small, supervised group. Internal testing and the closed track are used to find defects. Production release follows the gates, expected between April and June 2027.</td><td>The audit finds no critical defect; the API contract is published by the end of January; the closed test has at least 12 opted-in testers for 14 continuous days; the release gates in section 7.5 are met</td></tr>
+        <tr><td><strong>Scenario 2: January production</strong></td><td>A production release in January 2027</td><td>Only if, by 20 December 2026, the audit is complete with no critical findings, the twelve P0 capabilities meet their acceptance criteria, the target API and 16 KB checks pass, the Data safety form and financial features declaration are complete, and the closed test can start by 23 December. On the evidence available, the research team considers this unlikely. <span class="b hyp">Hypothesis</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Release sequence</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:7%">Step</th><th style="width:22%">Stage</th><th style="width:26%">What happens</th><th>Exit condition</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Internal testing</td><td>The team and a few trusted users install from the internal track; every P0 flow is exercised on at least three devices</td><td>No open severity-1 or severity-2 defects; acceptance criteria met for all twelve capabilities</td></tr>
+        <tr><td>2</td><td>Closed testing</td><td>At least 12 testers (aim for 20) opt in and stay opted in for at least 14 continuous days; real merchants from the pilot are included; feedback is collected in-app and by interview. Practitioner guides describe the mechanics: publish the release, add testers through a Google Group, choose the countries, and share the opt-in link. <a class="ref" href="#r21">21</a> <a class="ref" href="#r22">22</a></td><td>14 continuous days completed; crash-free sessions above 99%; no money-path defect; tester feedback triaged</td></tr>
+        <tr><td>3</td><td>Policy and metadata review</td><td>Data safety form, financial features declaration, privacy policy, account deletion link, store listing, screenshots, reviewer credentials, content rating</td><td>All complete and reviewed by the release manager</td></tr>
+        <tr><td>4</td><td>Production submission</td><td>Submit for review; respond to any policy query within 24 hours</td><td>Approved</td></tr>
+        <tr><td>5</td><td>Staged rollout</td><td>1% for 48 hours, 10% for 72 hours, 50% for 72 hours, then 100%; monitor crashes, payment verification failures and support tickets at each stage</td><td>No regression at any stage; halt and roll back if crash-free sessions fall below 99% or any money-path alert fires</td></tr>
+        <tr><td>6</td><td>Post-release</td><td>Weekly release train; minimum supported version policy; forced upgrade for critical fixes; a kill switch for each feature</td><td>Ongoing</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 17.1. The closed test requirement applies to new personal developer accounts; confirm the account type in Play Console. <a class="ref" href="#r1">1</a> Even where it does not apply, run the closed test: it is the cheapest way to find defects with real merchants.</caption>
+  </div>
+  <h4>Preconditions that must be true before the closed test</h4>
+  <ul>
+    <li>The versioned API is live on staging and documented; the app uses no other data path.</li>
+    <li>Payment verification is server-side and cannot be bypassed; a malicious-client test has been run.</li>
+    <li>Offline queue and sync have passed a soak test with packet loss.</li>
+    <li>Notification permission flow, channels, quiet hours and the daily digest work on three devices, including one vendor skin with aggressive background restrictions. <a class="ref" href="#r19">19</a></li>
+    <li>Target API 36 and 16 KB checks pass on the release build. <a class="ref" href="#r2">2</a> <a class="ref" href="#r12">12</a></li>
+    <li>Account deletion exists in the app and on the web; the Data safety form matches the app's behaviour. <a class="ref" href="#r4">4</a> <a class="ref" href="#r6">6</a></li>
+    <li>A support channel is live and staffed for the test period.</li>
+    <li>A rollback plan exists and has been rehearsed.</li>
+  </ul>
+
+  <h3 id="r17-workstreams">17.4 Workstreams A to E</h3>
+
+  <h4>Workstream A: web application stabilisation</h4>
+  <div class="table-wrap">
+    <table class="matrix">
+      <tbody>
+        <tr><td style="width:18%">Objective</td><td>Turn the existing WordPress application into a dependable, multi-tenant web application with a versioned API, measurable reliability and a tested recovery path, without a rewrite.</td></tr>
+        <tr><td>Deliverables</td><td>Audit report and capability register; money-path fixes; idempotency on sales and payments; webhook verification and duplicate handling; versioned REST API with a published contract; tenant scoping with automated cross-tenant tests; background jobs on Action Scheduler with system cron; append-only audit trail; nightly payment, stock and debt reconciliation; observability (logs, metrics, alerts, status page); backup and restore drills; performance work on the top ten bottlenecks; token authentication and device management for the app.</td></tr>
+        <tr><td>Dependencies</td><td>Access to the codebase, staging and production; payment provider sandbox and production credentials; a decision on tenancy model; a freeze on new features for 90 days.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span> Highest. Every other workstream depends on it.</td></tr>
+        <tr><td>Duration</td><td>90 days for the stabilisation plan (section 6.4), then continuous.</td></tr>
+        <tr><td>Risks</td><td>The audit finds structural problems that cannot be fixed incrementally; the team cannot freeze features; a key engineer leaves; a third-party plugin is abandoned or vulnerable; production incidents during the audit.</td></tr>
+        <tr><td>Success criteria</td><td>Zero duplicate sales or charges in a 500-sale soak test; forged webhooks rejected; cross-tenant tests pass; 99.5% monthly availability on core endpoints; p95 read latency under 800 ms on a 3G profile; a restore drill completed with a measured recovery time; nightly reconciliation with zero unexplained mismatches for 14 consecutive days; no critical or high security finding open for more than 7 days.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Workstream B: Android MVP</h4>
+  <div class="table-wrap">
+    <table class="matrix">
+      <tbody>
+        <tr><td style="width:18%">Objective</td><td>Ship an Android command centre with the twelve P0 capabilities and a notification model that owners accept, through a closed test with real merchants and a staged production rollout.</td></tr>
+        <tr><td>Deliverables</td><td>The twelve P0 capabilities with acceptance criteria met; the notification model (tiers, channels, quiet hours, digest, budget); offline queue and sync rules; device security (Keystore tokens, app lock, remote revocation, Play Integrity); target API 36 and 16 KB support; Data safety form, financial features declaration, account deletion; store listing and reviewer credentials; staged rollout plan; rollback and kill switches.</td></tr>
+        <tr><td>Dependencies</td><td>Workstream A's API contract and token authentication (phase 4); the product decisions in Report 18 on scope and monetisation; a Google Play account in good standing.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span> Equal to A in importance, but sequenced after A's contract.</td></tr>
+        <tr><td>Duration</td><td>16 to 20 weeks from the API contract to production, including the 14-day closed test and review.</td></tr>
+        <tr><td>Risks</td><td>The API slips; the app is rebuilt against mocks; vendor skins block push delivery; <a class="ref" href="#r19">19</a> store review rejects on a policy point; <a class="ref" href="#r7">7</a> the 16 KB deadline passes with an unsupported dependency; <a class="ref" href="#r12">12</a> notification fatigue; the team is split between tracks.</td></tr>
+        <tr><td>Success criteria</td><td>All release gates in section 7.5 met; closed test completed with at least 12 testers for 14 continuous days; crash-free sessions above 99%; notification opt-in above 80% and disable rate below 10% in the pilot; no money-path defect open at production; staged rollout completed without a rollback.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Workstream C: marketplace</h4>
+  <div class="table-wrap">
+    <table class="matrix">
+      <tbody>
+        <tr><td style="width:18%">Objective</td><td>Establish whether a verified B2B directory with RFQ, and then a protected checkout for merchants' existing customers, can create completed orders with positive contribution, before committing build resources.</td></tr>
+        <tr><td>Deliverables</td><td>Phase 0: discovery and a manual concierge pilot (20 matched buyer-seller pairs), with measured order, dispute and delivery data. Phase 1 (if gates pass): verified seller and buyer accounts, product lists with tiers and MOQ, RFQ and quotations, order capture, waybills, payment by verified transfer or pay on delivery after inspection, published dispute rules, a single published fee table. Phase 2 (later): protected checkout with a licensed conditional-settlement partner, logistics aggregator integration, buyer protection fee.</td></tr>
+        <tr><td>Dependencies</td><td>Workstream D's findings on wholesale behaviour; a licensed identity-verification provider; a conditional-settlement partner and its commercial terms; logistics partners; legal review of marketplace terms; a separate brand and UX from BOS; data-boundary enforcement from Workstream A.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p2">P2</span> Discovery in the first half of 2027; build only after gates pass.</td></tr>
+        <tr><td>Duration</td><td>Phase 0: 8 to 12 weeks. Phase 1: 12 to 16 weeks. Phase 2: 16 to 20 weeks.</td></tr>
+        <tr><td>Risks</td><td>No supply or no demand; negative contribution per order; dispute operations overwhelm the team; regulatory exposure from holding funds; distraction from BOS and Android; dependence on one association or gatekeeper; partner failure. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a></td></tr>
+        <tr><td>Success criteria</td><td>Phase 0: at least 30 verified sellers and 100 buyers recruited; at least 10% of RFQs convert to orders; real delivery cost and failure rate measured for 50 orders; dispute rate under 5%. Phase 1: positive contribution per order after payment, protection, logistics and dispute costs for three consecutive months; decisions made within 5 business days; no order paid to a personal account.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Workstream D: Onitsha validation</h4>
+  <div class="table-wrap">
+    <table class="matrix">
+      <tbody>
+        <tr><td style="width:18%">Objective</td><td>Replace the hypotheses in this blueprint with measurements from merchants in Onitsha and a second city, and test the product, the notification model and the price with real money.</td></tr>
+        <tr><td>Deliverables</td><td>30 to 40 interviews; 200 to 300 survey responses; 12 to 15 structured observations; a 10-week pilot with 24 merchants at three price points; a written findings report with the pre-committed decisions from section 16.7 applied; a revised product backlog and price.</td></tr>
+        <tr><td>Dependencies</td><td>Field researchers who speak Igbo and English; association introductions across at least three channels; a stable pilot build from Workstreams A and B; consent materials in three languages; data protection registration.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span> The cheapest way to avoid building the wrong product.</td></tr>
+        <tr><td>Duration</td><td>About 5 months from approval to decision: 2 weeks preparation, 6 weeks interviews and observation, 4 weeks survey, 2 weeks analysis, 10 weeks pilot (overlapping).</td></tr>
+        <tr><td>Risks</td><td>Market closures, the sit-at-home calendar and security incidents disrupt fieldwork; <a class="ref" href="#r81">81</a> the rebuilt market changes addresses and access; <a class="ref" href="#r87">87</a> recruitment is captured by one gatekeeper; participants tell the researcher what they think is wanted; the pilot build is unstable; December and the festive period distort results.</td></tr>
+        <tr><td>Success criteria</td><td>At least 30 interviews and 200 survey responses completed; at least 6 interviews per persona; a second city included; the pilot's gate 3 payment rate at or above 60%; weekly active use at or above 5 days for 70% of merchants; a written decision with the reasons; the backlog and price revised within two weeks of the decision.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Workstream E: commercialisation</h4>
+  <div class="table-wrap">
+    <table class="matrix">
+      <tbody>
+        <tr><td style="width:18%">Objective</td><td>Turn a working product into revenue: validate the price, build a repeatable sales motion in one or two cities, and establish the partnerships the product depends on.</td></tr>
+        <tr><td>Deliverables</td><td>Published plan prices and packaging; subscription collection by transfer and USSD; a field sales playbook (recruit, demo, onboard, follow up); onboarding and training materials in English, Igbo and Pidgin; a partner shortlist and contact plan for payment providers, logistics aggregators, an identity-verification provider and a conditional-settlement partner; a support process with response targets; a simple merchant referral programme; the unit-economics model with measured inputs.</td></tr>
+        <tr><td>Dependencies</td><td>Workstream D's pricing findings; a stable product; legal review of terms and the merchant agreement; a decision on in-app purchase (Report 7); a support tool.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span> Starts with the pilot; scales after the product is stable.</td></tr>
+        <tr><td>Duration</td><td>Continuous; first revenue in the pilot (March to May 2027).</td></tr>
+        <tr><td>Risks</td><td>Discounting pressure; support cost exceeds the model; customer acquisition cost is higher than contribution; a partner changes terms or fails; foreign-currency inputs rise with the exchange rate; <a class="ref" href="#r166">166</a> inflation squeezes merchants; <a class="ref" href="#r165">165</a> the free tier becomes a cost centre.</td></tr>
+        <tr><td>Success criteria</td><td>At least 60% of pilot merchants pay at the tested price; churn under 5% a month; support cost measured and under 15% of revenue; at least 30% of new merchants from referrals; two payment providers and one logistics aggregator under contract; the unit-economics model updated monthly with real data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r17-dependencies">17.5 Dependencies between workstreams</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dependency</th><th>From</th><th>To</th><th>Consequence if it slips</th></tr></thead>
+      <tbody>
+        <tr><td>Versioned API contract and token authentication</td><td>A</td><td>B</td><td>The Android app integrates late or is rebuilt; production release slips by about a month per month of delay</td></tr>
+        <tr><td>Stable pilot build</td><td>A and B</td><td>D</td><td>The pilot tests defects instead of the proposition; results are unusable</td></tr>
+        <tr><td>Price and packaging decision</td><td>D</td><td>E</td><td>Sales start with the wrong price; discounting becomes the norm</td></tr>
+        <tr><td>Wholesale behaviour findings</td><td>D</td><td>C</td><td>Marketplace build starts on assumptions; money is wasted</td></tr>
+        <tr><td>Data-boundary enforcement and separate service accounts</td><td>A</td><td>C</td><td>Marketplace cannot launch without a data-protection failure risk</td></tr>
+        <tr><td>Payment and logistics partnerships</td><td>E</td><td>C</td><td>Protected checkout and delivery promises cannot be made</td></tr>
+        <tr><td>Legal terms and data protection registration</td><td>E</td><td>A, B, C, D</td><td>Launch is blocked, or worse, proceeds with unmitigated risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r17-resourcing">17.6 Resourcing</h3>
+  <p>The plan assumes a small team. The minimum shape for the first six months, as a hypothesis to be adjusted: one backend lead, one backend engineer, one web front-end engineer, one Android engineer, one product manager or founder acting as product owner, one field researcher lead, two field researchers, and part-time security, legal and design support. <span class="b hyp">Hypothesis</span></p>
+  <p>Where the team is short, the order of protection is: money-path correctness and security (never outsourced or rushed), the API contract, the pilot, then everything else. Design, legal review, penetration testing and translation can be contracted. Field research should be done by people who speak the merchants' languages and are trusted in the market; a research agency that does not have that will produce weak data.</p>
+
+  <h3 id="r17-failure">17.7 What would make this plan fail</h3>
+  <ul>
+    <li>The team keeps building features during the stabilisation period. The 90-day freeze is the single most important commitment in this roadmap.</li>
+    <li>The audit is skipped or shortened. Every later estimate depends on it.</li>
+    <li>The Android app is built against a mock API that does not match the real one. The contract must come first.</li>
+    <li>The pilot is run with an unstable build, or its results are reinterpreted to justify a decision already made.</li>
+    <li>The marketplace starts building before the validation programme reports.</li>
+    <li>The founder treats the January date as fixed and ships to meet it. A rushed release of a money-handling app is the one failure that can end the business.</li>
+  </ul>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

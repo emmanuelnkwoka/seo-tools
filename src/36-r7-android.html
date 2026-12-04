@@ -1,0 +1,474 @@
+<section class="report" id="r7-android">
+  <div class="report-kicker">Report 7</div>
+  <h2>Android MVP product blueprint</h2>
+  <p class="lede">The Android application is the owner's command centre. It is not a copy of the web application, and it is not the installable progressive web app. Its first release answers four questions on a locked screen: what happened to my money, what needs me today, what did my staff do, and what is running out. Everything else is deferred.</p>
+
+  <h3>7.1 Product definition</h3>
+  <h4>What the application is</h4>
+  <ul>
+    <li><strong>An operating console.</strong> The owner can complete the small set of actions that cannot wait: confirm a payment, record a sale, mark an order, send an invoice, log a debt payment, receive stock.</li>
+    <li><strong>A monitoring instrument.</strong> A single Today screen and an exception feed replace the habit of opening a dashboard and hunting for problems.</li>
+    <li><strong>A notification system with judgement.</strong> The application decides what deserves interruption, what waits for a digest and what stays silent. This is the feature that makes the product philosophy real; it is a data model and a set of rules, not a settings toggle.</li>
+    <li><strong>A trusted device.</strong> It holds a revocable session for a business, protected by the device lock and a second factor, and it can be disabled remotely.</li>
+  </ul>
+  <h4>What the application is not</h4>
+  <ul>
+    <li>Not a full point-of-sale terminal with receipt printing, cash drawer control and barcode scanning hardware support. Sales capture is "POS-lite".</li>
+    <li>Not a full inbox, a marketing suite, a report builder or a storefront builder.</li>
+    <li>Not a place where money moves without verification. No screen may display "paid" on the strength of a client-side claim.</li>
+    <li>Not a financial application that holds customer funds. It instructs licensed providers; it does not custody.</li>
+  </ul>
+
+  <h4>The Android application and the progressive web app are different products</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Installable PWA (existing web track)</th><th>Android application (this report)</th></tr></thead>
+      <tbody>
+        <tr><td>How it is obtained</td><td>Added to the home screen from a browser; no store review</td><td>Installed from Google Play; subject to store policy and review <a class="ref" href="#r1">1</a> <a class="ref" href="#r10">10</a></td></tr>
+        <tr><td>Discovery</td><td>Direct link from the merchant's own site or a message</td><td>Store search, which is weak for a niche business tool; most installs will still come from a direct link or a field agent</td></tr>
+        <tr><td>Notifications</td><td>Web push, which depends on the browser, is disabled by some vendors and is unreliable on low-end devices</td><td>Firebase Cloud Messaging with Android channels, priority tiers and time-sensitive delivery <a class="ref" href="#r13">13</a> <a class="ref" href="#r14">14</a> <a class="ref" href="#r15">15</a></td></tr>
+        <tr><td>Device capabilities</td><td>Limited camera, storage and background execution</td><td>Camera for barcode and receipt capture, secure storage, background sync, biometric prompt, device integrity signals <a class="ref" href="#r16">16</a></td></tr>
+        <tr><td>Offline</td><td>Service-worker cache; fragile for transactional data</td><td>Local database with an explicit sync queue and conflict rules</td></tr>
+        <tr><td>Updates</td><td>Immediate, controlled by the server</td><td>Controlled by the user and the store; requires a minimum supported version policy and a forced-upgrade path for critical fixes</td></tr>
+        <tr><td>Monetisation</td><td>Subscription can be sold on the web without a store fee</td><td>Selling the subscription inside the app triggers Google Play's billing rules (section 7.5)</td></tr>
+        <tr><td>Role in the strategy</td><td>Full-featured workspace for staff and owners; the system of record</td><td>Owner and manager command centre; the daily habit</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.1. The two tracks are complementary. Treating them as one product leads to duplicated work and to an Android application that is a slow, cramped copy of the web app.</caption>
+  </div>
+
+  <h4>Platform and architecture</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Decision</th><th>Recommendation</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Toolkit</td><td>Continue with the declared Flutter track if the team already has Flutter skills; otherwise native Kotlin. Do not switch toolkits to chase features. <span class="b rec">Recommendation</span></td><td>The declared Flutter route is workable. Flutter 3.35 and later target API 36, which Google Play now requires for new apps and updates. <a class="ref" href="#r2">2</a> <a class="ref" href="#r17">17</a></td></tr>
+        <tr><td>Minimum Android version</td><td>API 26 (Android 8.0) as a starting point, to be validated against the devices actually used by pilot merchants. <span class="b rec">Recommendation</span></td><td>Android 8 introduced the notification channel model that the notification design depends on. <a class="ref" href="#r14">14</a> Reach below API 26 is unverified.</td></tr>
+        <tr><td>Architecture</td><td>Feature modules with a shared core: networking, local database, sync queue, auth, notifications, design system. Each feature depends on the core, never on another feature.</td><td>Allows the twelve P0 capabilities to be built and tested in parallel and lets features be deferred without breaking the build.</td></tr>
+        <tr><td>Data</td><td>Local-first for reads (today, orders, customers, stock cached with a visible "last updated" time), server-authoritative for money and stock balances, queued writes with idempotency keys.</td><td>Connectivity is variable; correctness on money cannot be delegated to the device. <a class="ref" href="#r58">58</a></td></tr>
+        <tr><td>API</td><td>Only the versioned REST API from Report 6. No direct database access, no shared secrets in the application package.</td><td>The contract is what allows the web and Android tracks to move independently.</td></tr>
+        <tr><td>State and errors</td><td>Every screen has four explicit states: loading, empty, error with a retry, and success. Errors show what happened and what the user can do.</td><td>Most merchant frustration with business apps is not the error itself but the silence afterwards.</td></tr>
+        <tr><td>Testing</td><td>Unit tests for rules (notification priority, debt ageing, thresholds); widget tests for each screen's four states; integration tests for the twelve P0 flows; manual testing on at least three low-end devices and two vendor skins.</td><td>Vendor skins (Xiaomi, Oppo, Vivo, Realme) are widely used in Nigeria and are known to restrict background activity and push delivery. <a class="ref" href="#r19">19</a></td></tr>
+        <tr><td>Delivery</td><td>CI builds on every pull request; staged Play rollouts (1%, 10%, 50%, 100%); feature flags for every P0 capability; a remote kill switch for each.</td><td>A release that breaks the Today screen breaks the daily habit; staged rollout and flags limit the blast radius.</td></tr>
+        <tr><td>Minimum supported version</td><td>Publish a support window (for example, the current and previous two minor versions) and show an in-app upgrade prompt for critical fixes. <span class="b rec">Recommendation</span></td><td>Old versions cannot be left in the wild once the API or the payment flows change.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r7-p0">7.2 P0 feature set: twelve capabilities</h3>
+  <p>Each capability below has a purpose, a short list of screens, testable acceptance criteria, the backend dependencies it needs, and an explicit exclusion list. The exclusion lists are as important as the features: they are what keeps the first release small enough to finish. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Capability</th><th>Primary user</th><th>Backend dependency</th><th>Priority within P0</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Sign-in, device registration, business switcher</td><td>All</td><td>Token auth, device registry, roles, tenant list</td><td><span class="pill p0">Critical path</span></td></tr>
+        <tr><td>2</td><td>Today screen</td><td>Owner, manager</td><td>Sales and payment aggregates, comparison to yesterday and last week</td><td><span class="pill p0">Critical path</span></td></tr>
+        <tr><td>3</td><td>Payment inbox with verification</td><td>Owner, manager</td><td>Payment records, verification status, provider lookup, reconciliation</td><td><span class="pill p0">Critical path</span></td></tr>
+        <tr><td>4</td><td>Record a sale (POS-lite, offline queue)</td><td>Owner, staff</td><td>Products, stock, sales, idempotency, sync queue</td><td><span class="pill p0">Critical path</span></td></tr>
+        <tr><td>5</td><td>Orders list and status actions</td><td>Owner, manager</td><td>Orders, fulfilment states, customer notification</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>6</td><td>Invoices and payment links</td><td>Owner, manager</td><td>Invoice service, payment link generation, e-invoice fields</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>7</td><td>Customers and debt ledger</td><td>Owner, manager</td><td>Customers, credit sales, payments allocation, ageing</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>8</td><td>Stock on hand, low-stock list, stock in and out</td><td>Owner, manager, staff</td><td>Stock ledger, reorder points, suppliers</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>9</td><td>Staff activity feed</td><td>Owner</td><td>Audit trail, exception rules</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>10</td><td>Notification centre with priority tiers</td><td>All</td><td>Notification service, preferences, FCM, inbox</td><td><span class="pill p0">Critical path</span></td></tr>
+        <tr><td>11</td><td>Daily summary and end-of-day report</td><td>Owner</td><td>Aggregation job, scheduled delivery, cash reconciliation inputs</td><td><span class="pill p1">High</span></td></tr>
+        <tr><td>12</td><td>Settings, security and subscription</td><td>Owner</td><td>Profile, devices, notification preferences, plan status, account deletion</td><td><span class="pill p0">Critical path (compliance)</span></td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.2. "Critical path" means the release cannot ship without it. "High" capabilities may be reduced in scope, but not dropped, without changing the product's promise.</caption>
+  </div>
+
+  <details>
+    <summary>1. Sign-in, device registration, business switcher</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Give the right person the right access to the right business, on a device that can be revoked.</p>
+      <p><strong>Screens.</strong> Sign in (email or phone and password, then a second factor); device registration confirmation; business switcher (for owners with more than one business or branch); session expired; account locked.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>A user can sign in on a device that has never been used before only after a second factor (SMS or authenticator code, or approval from an already-registered device).</li>
+        <li>Each device appears in the owner's device list with a name, model, last-seen time and a "sign out this device" action that takes effect within 60 seconds.</li>
+        <li>Signing out removes the tokens and the cached business data from the device.</li>
+        <li>A staff member sees only the businesses and branches their role permits, and cannot see the business switcher entries for others.</li>
+        <li>Five failed attempts lock the account for 15 minutes and notify the owner on every registered device.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Self-service sign-up with payment inside the app; social login; offline sign-in (cached read-only access to the last session is permitted for 24 hours, with writes disabled).</p>
+    </div>
+  </details>
+  <details>
+    <summary>2. Today screen</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Answer "how much did we really make today, and in what form?" in one screen, without a chart.</p>
+      <p><strong>Content.</strong> Money in by form (cash, transfer, card or POS, online gateway), each with a verified or unverified marker; number of sales; comparison with yesterday and the same day last week; items needing attention (unverified payments, overdue debts, low stock, open orders, cash not closed); a "last updated" time and a pull-to-refresh.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>The screen shows verified money separately from unverified claims. The total labelled "received" includes only verified amounts.</li>
+        <li>Figures are computed on the server, not on the device, and are stamped with the time of computation.</li>
+        <li>With no connection, the screen shows the last cached figures with a clear "as at" time and a banner saying the data may be out of date.</li>
+        <li>The screen renders in under 2 seconds on a mid-range device from cache and under 5 seconds on a cold load over a 3G profile.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Charts beyond a single seven-day sparkline; custom date ranges; profit and loss; comparisons across businesses.</p>
+    </div>
+  </details>
+  <details>
+    <summary>3. Payment inbox with verification</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Protect the owner from fake transfer alerts and unverified bank transfers. This is the capability that justifies the product.</p>
+      <p><strong>Content.</strong> A list of payment records with states: verified, pending verification, unverified claim, failed, reversed, refunded, disputed. Each record shows the amount, the payer, the linked sale or invoice, the rail, the time, and the evidence (provider reference, bank statement line where available, or the uploaded receipt). Actions: verify, reject with a reason, link to a sale, refund.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>A payment is marked verified only after a server-side check against the payment provider or bank verification service. A screenshot or a customer message can never change the state to verified.</li>
+        <li>Rejection requires a reason and sends the customer a message using a template the owner approves.</li>
+        <li>Every state change is written to the audit trail with the actor and the time.</li>
+        <li>Unverified claims older than 24 hours appear on the Today screen until resolved.</li>
+        <li>A duplicate provider reference is detected and shown as a single payment with a warning.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Manual bank statement import; automatic matching of arbitrary bank transfers without a verification service; holding or releasing funds (that is a provider function).</p>
+    </div>
+  </details>
+  <details>
+    <summary>4. Record a sale (POS-lite, offline queue)</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Capture a sale in seconds, online or offline, without pretending that an unverified payment is money received.</p>
+      <p><strong>Content.</strong> Product search or pick-list, quantity, price, discount (within the user's limit), customer (optional), payment form (cash, transfer, card or POS, credit), amount tendered and change for cash, a receipt view that can be shared as a link or image, and a queue of unsynced sales.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>A sale recorded offline is stored locally with a client-generated idempotency key, shown as "pending sync", and is never included in the verified money total until the server confirms it.</li>
+        <li>Submitting the same sale twice (double tap, network retry) creates exactly one sale.</li>
+        <li>A transfer payment is recorded as "unverified" until the Payment inbox confirms it.</li>
+        <li>Stock is decremented on the server at sync; if stock is insufficient at that time, the sale is flagged for the owner rather than silently changed.</li>
+        <li>A credit sale creates a debt record on the customer's ledger in the same transaction.</li>
+        <li>Receipt numbers are sequential per business and never reused, including after a sync conflict.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Hardware receipt printing, cash drawer control, customer-facing display, barcode scanner hardware integration (camera scanning may be added later), split payments across more than two forms, layaway.</p>
+    </div>
+  </details>
+  <details>
+    <summary>5. Orders list and status actions</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Stop orders from being lost in WhatsApp threads.</p>
+      <p><strong>Content.</strong> Orders filtered by status (new, confirmed, packed, dispatched, delivered, cancelled, returned), with customer, items, amount, payment state, delivery state and the channel the order came from. Actions: confirm, pack, mark dispatched with courier and waybill reference, mark delivered with proof, cancel with a reason.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>An order that is not confirmed within 15 minutes generates a notification to the assigned person; after 60 minutes it escalates to the owner.</li>
+        <li>Status changes are timestamped and attributed; the customer receives a message at confirm, dispatch and delivery, using templates.</li>
+        <li>An order cannot be marked delivered without either a proof-of-delivery reference or an explicit override with a reason.</li>
+        <li>The list loads the 50 most recent orders in under 2 seconds and pages older ones on demand.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Route planning, driver app, automated courier booking (the web track integrates aggregators; the app only reads the waybill reference).</p>
+    </div>
+  </details>
+  <details>
+    <summary>6. Invoices and payment links</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Turn a verbal agreement into a document with a payment path, so that collection is not a matter of memory.</p>
+      <p><strong>Content.</strong> Create an invoice from a customer and items (or from a sale), set due date, add tax where applicable, generate a payment link through a supported provider, share by WhatsApp or SMS, see viewed and paid states, send a reminder.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>The payment link is created server-side; the app never holds provider secret keys.</li>
+        <li>Invoice numbers are sequential and immutable once issued; a correction creates a credit note.</li>
+        <li>The invoice carries the fields the tax authority's e-invoicing system requires, so that the same record can be transmitted later without re-entry. <a class="ref" href="#r137">137</a></li>
+        <li>The paid state changes only on verified payment, never on link click.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Recurring invoices, multi-currency, quotes-to-invoice conversion, in-app card entry.</p>
+    </div>
+  </details>
+  <details>
+    <summary>7. Customers and debt ledger</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Replace the notebook of "who owes me" with a ledger that ages, reminds and reconciles.</p>
+      <p><strong>Content.</strong> Customer list with search; customer detail with contact details, purchase history, total owed, ageing buckets (current, 1 to 7 days, 8 to 30, 31 to 90, over 90), a statement that can be shared, and "record payment" that allocates the amount to the oldest debts first unless the user chooses otherwise.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>Every credit sale and every debt payment is an immutable ledger entry; the balance is the sum of entries, never an editable number.</li>
+        <li>Allocation is deterministic and reversible only by a reversing entry with a reason.</li>
+        <li>A reminder can be sent from the ledger with a template, and the send is logged.</li>
+        <li>The total owed on the Today screen equals the sum of customer balances; a nightly job verifies this and alerts on mismatch.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Interest on overdue debts, credit limits with automatic blocking, lending, credit scoring.</p>
+    </div>
+  </details>
+  <details>
+    <summary>8. Stock on hand, low-stock list, stock in and out</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Prevent the two most common inventory losses: running out of what sells, and losing what does not.</p>
+      <p><strong>Content.</strong> Stock list with search and filters (all, low, out, by category), product detail with movement history, quick "stock in" (with supplier and cost) and "stock out" (damage, internal use, sample), and a stock count entry that produces a variance for approval.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>Every stock change is a movement record with a reason, actor and time; the on-hand figure is derived from movements.</li>
+        <li>Low-stock notifications are generated once per product per day at most, and only for products the owner has marked as tracked.</li>
+        <li>A stock count cannot silently overwrite the balance; it creates a variance that the owner approves, and the approval is audited.</li>
+        <li>The list of 5,000 products is searchable in under 1 second from the local cache.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Purchase orders, multi-location transfers, batch and expiry tracking, serial numbers, stock valuation reports.</p>
+    </div>
+  </details>
+  <details>
+    <summary>9. Staff activity feed</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Make exceptions visible: the discounts, voids, refunds, price changes and cash variances that an owner cannot see without standing in the shop.</p>
+      <p><strong>Content.</strong> A chronological feed of exceptions with filters by type and staff member; each entry shows who, what, when, the amount and the reason given; the owner can tap to open the underlying sale or payment.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>The feed is generated from the audit trail, not from a separate log, so it cannot diverge from the record.</li>
+        <li>Exception rules are configurable per business (for example, discounts above 10%, refunds above ₦20,000, voids after a sale is closed, price changes on products with stock).</li>
+        <li>Staff cannot see the feed unless the owner grants the permission.</li>
+        <li>A refund or void always requires a reason; the reason is stored with the record.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Live staff location, time and attendance, payroll, screenshots of staff activity, keystroke or screen recording.</p>
+    </div>
+  </details>
+  <details>
+    <summary>10. Notification centre with priority tiers</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Deliver the right interruption at the right time, and prove that the product respects attention.</p>
+      <p><strong>Content.</strong> An in-app inbox of all notifications with unread count, filter by tier, mark as read, and deep links to the relevant record; a settings screen for quiet hours, digest time, per-category on or off, and thresholds.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>Every notification has a tier, a channel, a recipient rule, a deep link and an expiry; the model is defined in section 7.3.</li>
+        <li>Opening a notification takes the user to the record in at most two taps, and the record is prefetched so it opens offline.</li>
+        <li>Notifications older than their expiry are archived, not shown as unread.</li>
+        <li>The user can silence any category except security events, which can only be reduced to "silent but visible".</li>
+      </ul>
+      <p><strong>Excluded.</strong> Custom notification rules per user beyond the listed controls; marketing notifications; notification sounds chosen by the platform.</p>
+    </div>
+  </details>
+  <details>
+    <summary>11. Daily summary and end-of-day report</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Build the closing routine that makes the data trustworthy: what came in, in what form, what is owed, what is out of stock, what was voided, and whether the cash in the drawer matches.</p>
+      <p><strong>Content.</strong> A scheduled summary at the owner's chosen time; an end-of-day screen where the owner enters counted cash and sees the variance against recorded cash sales; a one-page report that can be shared.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>The summary is generated by a server job and delivered as a notification with the figures in the text, so it is useful without opening the app.</li>
+        <li>The cash variance is stored as a record with the counter's identity and time; a variance above the owner's threshold creates a notification.</li>
+        <li>The summary is not sent if there were no sales and no exceptions, unless the owner opts in to an "all quiet" message.</li>
+      </ul>
+      <p><strong>Excluded.</strong> Profit and loss, expense capture, bank reconciliation, accounting exports.</p>
+    </div>
+  </details>
+  <details>
+    <summary>12. Settings, security and subscription</summary>
+    <div class="dbody">
+      <p><strong>Purpose.</strong> Give the owner control over access and noise, and satisfy the store's account and privacy requirements.</p>
+      <p><strong>Content.</strong> Profile; change password; second factor; registered devices; notification preferences; business profile; plan and usage (read-only in the first release); privacy policy and terms; "delete my account" path; sign out everywhere.</p>
+      <p><strong>Acceptance criteria.</strong></p>
+      <ul>
+        <li>The account deletion path is available in the app and on the web, as Google Play requires, and explains what is deleted, what is retained for legal reasons and how long retention lasts. <a class="ref" href="#r4">4</a></li>
+        <li>Plan status is read from the server and shown without any in-app purchase flow or external payment link in the first release (section 7.5).</li>
+        <li>Security settings changes require re-authentication and are notified to all registered devices.</li>
+        <li>The data the app collects is listed in the Data safety form and matches the app's actual behaviour. <a class="ref" href="#r6">6</a></li>
+      </ul>
+      <p><strong>Excluded.</strong> In-app plan purchase, plan changes, add-on purchases, billing history.</p>
+    </div>
+  </details>
+
+  <h3 id="r7-notifications">7.3 Notification model</h3>
+  <p>The notification model is the heart of the product. It has four tiers. The tier decides the channel, the sound, whether it can interrupt quiet hours, and whether it appears in the digest. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Meaning</th><th>Android channel</th><th>Quiet hours</th><th>Default behaviour</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p0">T0 Critical</span></td><td>Money at risk, security event, or a failure that will cause loss if ignored</td><td>High importance; may use a time-sensitive notification where the event is genuinely time-critical <a class="ref" href="#r15">15</a></td><td>Delivered during quiet hours only for the events the owner has explicitly allowed (security events always)</td><td>Sound and vibration; appears on the lock screen without sensitive amounts unless the owner enables it</td></tr>
+        <tr><td><span class="pill p1">T1 Action today</span></td><td>Needs a decision or an action before the day ends</td><td>High importance</td><td>Held until quiet hours end</td><td>Sound; grouped by category; deep link to the record</td></tr>
+        <tr><td><span class="pill p2">T2 Informational</span></td><td>Useful to know, no action required</td><td>Default importance</td><td>Held; delivered in the daily digest</td><td>No sound by default; batched into one digest at the owner's chosen time</td></tr>
+        <tr><td><span class="pill p3">T3 Background</span></td><td>System and sync events</td><td>Low importance or in-app only</td><td>Not applicable</td><td>Silent; visible only in the in-app inbox</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.3. Tiers are assigned by the server, not the device, so that the rules can be changed without an app update.</caption>
+  </div>
+
+  <h4>Catalogue</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>Tier</th><th>Recipients</th><th>Rule and throttle</th><th>Action on tap</th></tr></thead>
+      <tbody>
+        <tr><td>Payment reversed, chargeback or dispute opened</td><td><span class="pill p0">T0</span></td><td>Owner</td><td>Immediate; no throttle</td><td>Open payment record</td></tr>
+        <tr><td>Refund or void above the owner's threshold</td><td><span class="pill p0">T0</span></td><td>Owner</td><td>Immediate; threshold configurable</td><td>Open sale and audit entry</td></tr>
+        <tr><td>Sign-in from a new device; password, second factor or role change</td><td><span class="pill p0">T0</span></td><td>Owner and the affected user</td><td>Immediate; cannot be silenced</td><td>Open security settings</td></tr>
+        <tr><td>Cash variance above threshold at close</td><td><span class="pill p0">T0</span></td><td>Owner</td><td>Immediate</td><td>Open end-of-day report</td></tr>
+        <tr><td>Verified payment received above threshold</td><td><span class="pill p1">T1</span></td><td>Owner, manager</td><td>Amount threshold configurable; below it goes to digest</td><td>Open payment record</td></tr>
+        <tr><td>Unverified transfer claim awaiting decision</td><td><span class="pill p1">T1</span></td><td>Owner, manager</td><td>One notification, then a reminder at 4 hours and 24 hours</td><td>Open payment inbox</td></tr>
+        <tr><td>New order not confirmed</td><td><span class="pill p1">T1</span></td><td>Assigned staff, then owner</td><td>At 15 minutes; escalate at 60 minutes</td><td>Open order</td></tr>
+        <tr><td>Order cancelled or returned</td><td><span class="pill p1">T1</span></td><td>Owner, manager</td><td>Immediate</td><td>Open order</td></tr>
+        <tr><td>Low stock on a tracked product</td><td><span class="pill p1">T1</span></td><td>Owner, manager</td><td>Once per product per day; top 20 products by sales only</td><td>Open product</td></tr>
+        <tr><td>Stock-out on a tracked product</td><td><span class="pill p1">T1</span></td><td>Owner, manager</td><td>Once per product per day</td><td>Open product</td></tr>
+        <tr><td>Offline queue has unsynced sales for more than 30 minutes</td><td><span class="pill p1">T1</span></td><td>The user who recorded them</td><td>Once per hour</td><td>Open sync queue</td></tr>
+        <tr><td>Debt overdue (7, 14, 30 days)</td><td><span class="pill p2">T2</span></td><td>Owner, manager</td><td>Digest; one line per customer</td><td>Open customer ledger</td></tr>
+        <tr><td>Missed customer conversation</td><td><span class="pill p2">T2</span></td><td>Assigned staff</td><td>After 30 minutes unanswered; digest thereafter</td><td>Open conversation</td></tr>
+        <tr><td>Daily summary</td><td><span class="pill p2">T2</span></td><td>Owner</td><td>At the chosen time; skipped on days with no activity unless enabled</td><td>Open Today</td></tr>
+        <tr><td>End-of-day not closed by the owner's deadline</td><td><span class="pill p2">T2</span></td><td>Owner</td><td>Once</td><td>Open end-of-day</td></tr>
+        <tr><td>Subscription expiring or renewal failed</td><td><span class="pill p1">T1</span></td><td>Owner</td><td>At 7 days, 3 days and on expiry</td><td>Open plan status</td></tr>
+        <tr><td>Sync completed, app update available, maintenance notice</td><td><span class="pill p3">T3</span></td><td>All</td><td>Silent; in-app only</td><td>As relevant</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.4. Initial catalogue. Amount thresholds are set by each business; the defaults should be chosen from the business's own average sale value rather than a national figure.</caption>
+  </div>
+
+  <h4>Rules that keep the product from becoming noise</h4>
+  <ol>
+    <li><strong>Budget.</strong> At most ten T1 notifications per user per day; anything beyond the budget is moved to the digest with a note. T0 is exempt.</li>
+    <li><strong>Cooldown per entity.</strong> A record can generate at most one notification per tier per hour, except T0.</li>
+    <li><strong>Deduplication.</strong> Repeated events about the same record are collapsed into one notification with a count ("3 payments awaiting verification").</li>
+    <li><strong>Quiet hours.</strong> A default window (22:00 to 06:00, local time) that the owner can change; T1 and T2 are held and delivered as a morning batch at 06:00.</li>
+    <li><strong>Digest.</strong> One T2 digest per day at the owner's chosen time, containing money in, debts due, low stock and missed conversations.</li>
+    <li><strong>Relevance.</strong> A notification is sent only to people whose role and branch make it relevant. Staff in one branch do not receive another branch's events.</li>
+    <li><strong>No marketing.</strong> The application never sends promotional notifications.</li>
+    <li><strong>Measurement.</strong> Delivery, open and action rates are recorded per notification type; any type with an open rate below 20% over 30 days is a candidate for removal or downgrade. <span class="b rec">Recommendation</span></li>
+  </ol>
+
+  <h4>Technical notes</h4>
+  <ul>
+    <li><strong>Permission.</strong> Android 13 (API 33) and later require the user to grant the notification permission (<code>POST_NOTIFICATIONS</code>). The prompt should be shown after the first successful sign-in, with a short explanation of what the owner will receive, and it must be re-offered from settings if denied. <a class="ref" href="#r14">14</a> <a class="ref" href="#r20">20</a></li>
+    <li><strong>Channels.</strong> Create one channel per tier plus one per category that the user can silence independently. Channels are created at first launch and their importance cannot be raised later without a reinstall, so the initial mapping matters. <a class="ref" href="#r14">14</a></li>
+    <li><strong>Payloads.</strong> Send data messages, not notification messages, for anything that must be filtered, deduplicated or deep-linked on the device; keep payloads under 4 KB and send the identifiers, not the data. <a class="ref" href="#r13">13</a> <a class="ref" href="#r172">172</a></li>
+    <li><strong>Timeliness.</strong> Firebase's AndroidConfigV2 introduces intent-driven message types with a short processing window (20 seconds as described in the announcement), so handling must be quick and must hand off work to a background queue. <a class="ref" href="#r13">13</a></li>
+    <li><strong>Token lifecycle.</strong> Register the FCM token on every sign-in and after every token refresh; delete it on sign-out and on device revocation; record the app version with the token so that stale clients can be identified.</li>
+    <li><strong>Vendor restrictions.</strong> Xiaomi, Oppo, Vivo and Realme devices commonly restrict background activity and push delivery. The onboarding flow should detect the manufacturer and show a short, honest instruction for allowing notifications and background activity, and the product must work acceptably when the user does not follow it. <a class="ref" href="#r19">19</a> <span class="b ii">Industry indication</span></li>
+    <li><strong>Background limits.</strong> Doze and App Standby restrict background work when the device is idle, so scheduled syncs must tolerate deferral and must never be relied on for time-critical delivery. <a class="ref" href="#r173">173</a></li>
+    <li><strong>Fallback for T0.</strong> If a T0 notification is not acknowledged within 10 minutes and the event is a security event, send an SMS or WhatsApp message to the owner. For money events, do not send the amount by SMS.</li>
+  </ul>
+
+  <h3 id="r7-offline">7.4 Offline behaviour and security</h3>
+  <h4>Offline matrix</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Offline</th><th>How it is handled</th></tr></thead>
+      <tbody>
+        <tr><td>View Today, orders, customers, stock (cached)</td><td>Allowed</td><td>Show cached data with the "as at" time and a banner</td></tr>
+        <tr><td>Record a cash sale</td><td>Allowed</td><td>Stored locally as pending; stock shown as "expected"; receipt marked "pending sync"</td></tr>
+        <tr><td>Record a transfer or online payment</td><td>Allowed as an unverified claim</td><td>State is "unverified"; never counted as received until the server verifies</td></tr>
+        <tr><td>Record a debt payment</td><td>Allowed as pending</td><td>Ledger entry is created locally as pending; the server confirms allocation</td></tr>
+        <tr><td>Stock in or stock out</td><td>Allowed as pending</td><td>Movement queued; server applies and may flag a conflict</td></tr>
+        <tr><td>Create or send an invoice or payment link</td><td>Not allowed</td><td>Requires the server to generate the link; the draft is saved locally</td></tr>
+        <tr><td>Verify, reject or refund a payment</td><td>Not allowed</td><td>Money decisions require the server and the provider</td></tr>
+        <tr><td>Change prices, roles, permissions or settings</td><td>Not allowed</td><td>Security-sensitive; requires the server</td></tr>
+        <tr><td>Change notification preferences</td><td>Allowed</td><td>Stored locally and synced; server applies when received</td></tr>
+        <tr><td>Delete account, sign out everywhere</td><td>Not allowed</td><td>Requires the server</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.5. The rule behind the matrix: the device may record facts, but it may not declare outcomes.</caption>
+  </div>
+
+  <h4>Sync and conflict rules</h4>
+  <ul>
+    <li>Every queued write carries a client-generated idempotency key, the device clock, the user's identity and the business identifier.</li>
+    <li>The server is authoritative for money, stock balances, order status and permissions. The client never overwrites these from a cached value.</li>
+    <li>If the server rejects a queued write (for example, a sale for a product that is out of stock), the item moves to a "needs attention" list with the reason; it is never silently dropped or silently altered.</li>
+    <li>Clock skew is handled by using the server time for all timestamps that matter; the device clock is used only for display of offline events, with the server correcting on sync.</li>
+    <li>The queue is encrypted at rest, survives app restarts, and is visible to the user with a count and an explanation.</li>
+    <li>A sync that fails repeatedly stops retrying after a bounded number of attempts and creates a T1 notification, so the user is not left with a silent queue.</li>
+  </ul>
+
+  <h4>Device security</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Token storage</td><td>Access and refresh tokens stored in the Android Keystore-backed secure storage, never in plain preferences or logs.</td></tr>
+        <tr><td>App lock</td><td>Biometric or PIN prompt on launch and after 5 minutes of inactivity; configurable; forced for owner accounts.</td></tr>
+        <tr><td>Screen capture</td><td>Disable screenshots and screen recording on screens that show customer contact details, payment references and debt balances. <span class="b rec">Recommendation</span></td></tr>
+        <tr><td>Card data</td><td>The application never collects, stores or transmits card numbers. Card payments are completed in the provider's own interface or on the provider's terminal. This keeps the product out of most card-data scope.</td></tr>
+        <tr><td>Device integrity</td><td>Use the Play Integrity API to obtain a verdict at sign-in and before sensitive actions; treat a failing verdict as a reason to require re-authentication or to block, according to the owner's policy. <a class="ref" href="#r16">16</a></td></tr>
+        <tr><td>Transport</td><td>TLS with the platform trust store; consider certificate pinning for the API host only if the team can operate a pin rotation process. <span class="b rec">Recommendation</span></td></tr>
+        <tr><td>Secrets</td><td>No API secrets in the application package. The application authenticates with its own client identifier and the user's tokens.</td></tr>
+        <tr><td>Permissions</td><td>Request only what a feature needs at the moment it is needed: camera for scanning, notifications, and nothing else in the first release. No contacts, location, microphone or storage permissions.</td></tr>
+        <tr><td>Logs</td><td>No customer data, amounts or tokens in device logs or crash reports; identifiers only.</td></tr>
+        <tr><td>Lost device</td><td>The owner can revoke the device from another device or the web; revocation clears the server session, removes the FCM token and, on next connection, wipes local data.</td></tr>
+        <tr><td>Data minimisation</td><td>Customer lists and debt balances are cached for offline use and purged on sign-out; a configurable cache window limits exposure on a shared device.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r7-play">7.5 Google Play compliance and release gates</h3>
+  <p>The following requirements were read from Google's official pages on 3 December 2026. Policy changes frequently; the release manager should re-read each page before every submission. <span class="b vf">Verified fact</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Requirement</th><th style="width:44%">What it means for this application</th><th>Action and gate</th></tr></thead>
+      <tbody>
+        <tr><td>Closed test before production (personal accounts)</td><td>New personal developer accounts must run a closed test with at least 12 testers who have opted in continuously for at least 14 days before production access is granted. Internal testing does not count. The page is titled for personal accounts; organisation accounts are not described as subject to the same rule. <a class="ref" href="#r1">1</a></td><td>Confirm the account type in Play Console. If the account is personal and was created after 13 November 2023, start the closed test at least 14 days before the intended production date, with a tester group larger than 12 to absorb dropouts. Run a closed test in either case.</td></tr>
+        <tr><td>Review time</td><td>Reviews are usually completed within 7 days, but can take longer for new accounts, new app categories or apps requiring authentication. <a class="ref" href="#r1">1</a></td><td>Provide reviewer credentials (a test account with a second-factor bypass or a pre-authenticated path) in the Play Console notes. <a class="ref" href="#r1">1</a> Do not plan a launch that depends on a review finishing on a particular day.</td></tr>
+        <tr><td>Target API level</td><td>New apps and app updates must target API level 36. The one-off extension to 1 November 2026 has passed. <a class="ref" href="#r2">2</a> <a class="ref" href="#r3">3</a></td><td>Build with Flutter 3.35 or later (or the equivalent native toolchain). <a class="ref" href="#r17">17</a> Gate: the release build reports target API 36.</td></tr>
+        <tr><td>16 KB page sizes</td><td>Apps targeting API 35 and above must support 16 KB memory page sizes. From 1 February 2027, updates to existing apps that do not support 16 KB are blocked. <a class="ref" href="#r12">12</a></td><td>Use Android Gradle Plugin 8.5.1 or later and NDK r28 or later for native code; verify every native dependency, including those bundled in plugins. <a class="ref" href="#r12">12</a> <a class="ref" href="#r18">18</a> Gate: the 16 KB check passes on the release build.</td></tr>
+        <tr><td>Data safety form</td><td>Developers must declare the data the app collects and shares, its purpose, whether it is encrypted in transit, whether users can request deletion, and the app's privacy policy. <a class="ref" href="#r6">6</a> <a class="ref" href="#r5">5</a></td><td>Complete the form from the actual data inventory, not from intentions. The declaration must match the app's behaviour. Gate: form completed and reviewed by the person accountable for privacy.</td></tr>
+        <tr><td>Account deletion</td><td>Apps that let users create accounts must let them delete the account in the app and from a web link, and must explain what is deleted and what is retained. <a class="ref" href="#r4">4</a></td><td>Implement the in-app path and publish the web link. Define the retention rules (tax records, audit trail, payment records) before launch, because a deletion request must be answered with a real answer.</td></tr>
+        <tr><td>Financial features declaration</td><td>The Developer Programme Policy effective 30 September 2026 requires apps that provide financial features to declare them and to meet the applicable financial-services rules. <a class="ref" href="#r10">10</a></td><td>Complete the declaration accurately. The BOS app instructs payment providers and does not hold funds; if the marketplace app is ever published, its position on holding funds must be declared separately and reviewed against the policy.</td></tr>
+        <tr><td>Payments policy: what must use Google Play billing</td><td>In-app purchases of digital goods and services must use Google Play's billing system. The policy names "cloud software and services (such as data storage services, business productivity software, and financial management software)" as examples. <a class="ref" href="#r7">7</a></td><td>If the BOS subscription can be bought inside the app, it must be bought through Google Play billing. A subscription bought on the web, outside the app, is a separate question addressed below.</td></tr>
+        <tr><td>Payments policy: what must not use Google Play billing</td><td>Google Play billing must not be used where payment is primarily for physical goods or physical services, and must not be used for peer-to-peer payments or online auctions. <a class="ref" href="#r7">7</a></td><td>Customer payments for goods (payment links, invoices, POS sales, marketplace orders) must never be routed through Google Play billing. They use the payment providers.</td></tr>
+        <tr><td>Payments policy: leading users elsewhere</td><td>Other than under the stated exceptions, apps may not lead users to a payment method other than Google Play billing, including through in-app webviews, buttons, links, messaging, advertisements, calls to action, or account creation and sign-up flows. <a class="ref" href="#r7">7</a></td><td>The first release contains no in-app purchase and no link or message directing the user to a web checkout. Plan status is read-only. Obtain written clarification from Google Play policy support before adding any upgrade path.</td></tr>
+        <tr><td>User choice billing eligibility</td><td>User choice billing is available only for users in listed markets: the EEA, Australia, Brazil, Indonesia, Japan, South Africa, the United Kingdom, the United States, South Korea and India. Nigeria is not on the list as read on 3 December 2026. <a class="ref" href="#r184">184</a></td><td>Do not design the Nigerian monetisation model around an alternative in-app billing option. The separate programme that allows leading users outside the app has its own eligibility list, which the research team could not retrieve; check it directly before relying on it.</td></tr>
+        <tr><td>Service fees</td><td>Google Play charges a service fee on in-app purchases: 15% on the first US$1 million of annual earnings for the 15% tier and 30% above it; a separate fee structure applies in the US, EEA and UK from 30 June 2026. <a class="ref" href="#r8">8</a> <a class="ref" href="#r9">9</a> <a class="ref" href="#r24">24</a></td><td>If the subscription is ever sold in-app, price it to absorb the fee or accept a lower margin; see Report 14.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 7.6. Play compliance gates. The two rows on payments are the most consequential for the business model and are the reason the first release has no in-app purchase flow.</caption>
+  </div>
+
+  <h4>Release gates</h4>
+  <ol>
+    <li>All twelve P0 capabilities meet their acceptance criteria on staging.</li>
+    <li>Zero duplicate sales and zero duplicate charges in a 500-sale soak test, including offline queue replay.</li>
+    <li>Payment verification cannot be bypassed by any client-side action (tested by a malicious-client test).</li>
+    <li>Notification budget and quiet hours verified on three devices, including one vendor skin with aggressive background restrictions.</li>
+    <li>Target API 36 and 16 KB checks pass on the release build; no crashes in a 48-hour soak on a low-end device.</li>
+    <li>Data safety form, financial features declaration, privacy policy, account deletion (in-app and web) and reviewer credentials are complete.</li>
+    <li>Independent penetration test of the API endpoints used by the app, with no high or critical findings open.</li>
+    <li>Support process is live: a channel for merchants to report a wrong payment, with a response target.</li>
+    <li>A rollback plan exists: the previous version remains installable from the store, and a server-side kill switch can disable each feature.</li>
+  </ol>
+
+  <h3>7.6 Explicit exclusions from the first release</h3>
+  <div class="g2">
+    <div class="card">
+      <h4>Not in the MVP</h4>
+      <ul>
+        <li>Full POS with printing, cash drawer and scanner hardware</li>
+        <li>Full customer inbox and live chat</li>
+        <li>Marketing campaigns, ads management and attribution</li>
+        <li>Bookings and appointments</li>
+        <li>Visitor intelligence and live visitors</li>
+        <li>Storefront management, reviews, bundles</li>
+        <li>Automation builder and workflow editor</li>
+        <li>Custom reports, profit and loss, expense tracking</li>
+        <li>Multi-currency and international pricing</li>
+        <li>In-app subscription purchase</li>
+        <li>Marketplace buying or selling</li>
+        <li>Staff attendance, payroll or location</li>
+      </ul>
+    </div>
+    <div class="card tint">
+      <h4>First candidates after the MVP (in order)</h4>
+      <ol>
+        <li>Camera barcode scanning for sales and stock count</li>
+        <li>WhatsApp message templates for invoices, debts and order updates</li>
+        <li>Purchase orders and goods received</li>
+        <li>Expense capture with receipt photo</li>
+        <li>Lightweight conversation reply view for assigned chats</li>
+        <li>Branch switcher and branch-level Today</li>
+        <li>Stock count mode with variance approval</li>
+        <li>Export to accountant formats</li>
+      </ol>
+      <p class="muted">The order reflects the evidence in Reports 2 and 3 and should be re-ranked by the pilot results in Report 16. <span class="b rec">Recommendation</span></p>
+    </div>
+  </div>
+
+  <h3>7.7 Android-specific risks</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Push delivery is unreliable on low-end and vendor-skinned devices</td><td>High</td><td>High: the product's core promise fails silently</td><td>Onboarding guidance per manufacturer; in-app inbox as the source of truth; digest by SMS or WhatsApp as a fallback for T0 and the daily summary; measure delivery per device model. <a class="ref" href="#r19">19</a></td></tr>
+        <tr><td>Notification fatigue leads owners to disable notifications</td><td>Medium</td><td>High</td><td>Tiering, budget, cooldown, digest, and the removal of any type with a low action rate.</td></tr>
+        <tr><td>Offline queue produces incorrect stock or duplicate sales</td><td>Medium</td><td>High</td><td>Idempotency keys, server authority, "needs attention" list, soak tests with packet loss.</td></tr>
+        <tr><td>Store review rejects the app for a policy reason</td><td>Medium</td><td>High for the launch date</td><td>Pre-submission policy review against Table 7.6; reviewer credentials; a closed test that doubles as a rehearsal; a launch plan that does not depend on a specific review date.</td></tr>
+        <tr><td>16 KB or target API requirement blocks an update</td><td>Medium</td><td>High: no security fixes can be shipped</td><td>Toolchain gate in CI; verify native dependencies before the first release and after every dependency upgrade.</td></tr>
+        <tr><td>The app is used on a shared or stolen device</td><td>Medium</td><td>High: customer and debt data exposed</td><td>App lock, token storage, remote revocation, cache purge, no sensitive amounts on the lock screen by default.</td></tr>
+        <tr><td>Backend API is not ready, so the app is built against mocks and then rebuilt</td><td>Medium</td><td>Medium</td><td>Report 6 phase 4 delivers the API contract before the app's integration phase; the app team builds against the contract with a mock server that is generated from it.</td></tr>
+        <tr><td>Team capacity is split and both tracks slip</td><td>High</td><td>High</td><td>Shared backend, feature flags, and a release train that ships the web track's fixes independently of the app.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <span class="ct">The January 2027 target</span>
+    <p>The research team cannot confirm that a production release in January 2027 is achievable, and the founder should not treat it as fixed. As of 3 December 2026 the app's readiness is unverified, the backend contract does not yet exist, and a closed test alone takes at least 14 days plus review time. The realistic plan is a closed test with real merchants in January and a production release when the gates in section 7.5 are met, not when the calendar says so. <span class="b rec">Recommendation</span></p>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

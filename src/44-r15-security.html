@@ -1,0 +1,161 @@
+<section class="report" id="r15-security">
+  <div class="report-kicker">Report 15</div>
+  <h2>Security and regulatory research</h2>
+  <p class="lede">This report states what the platform must protect, the controls that protect it, and the Nigerian legal obligations that shape the product. It is a research report, not legal advice. Every regulatory statement is tied to a source and labelled where that source is secondary. Counsel must review the obligations before launch.</p>
+
+  <h3 id="r15-threats">15.1 What must be protected</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">Asset</th><th style="width:30%">Why it is valuable</th><th>Principal threats</th></tr></thead>
+      <tbody>
+        <tr><td>Money movement</td><td>Refunds, payouts and settlement instructions move real money</td><td>Account takeover, stolen sessions, forged webhooks, changed payout accounts, fraudulent refunds</td></tr>
+        <tr><td>Business records</td><td>Sales, debts, customers and stock are the merchant's livelihood and the product's value</td><td>Ransomware, accidental deletion, insider theft, cross-tenant leakage, untested backups</td></tr>
+        <tr><td>Customer personal data</td><td>Names, phone numbers, addresses, purchase history and debt balances</td><td>Breach, excessive access, unencrypted storage, lost devices, misuse by staff</td></tr>
+        <tr><td>Credentials and keys</td><td>Provider keys, API tokens, passwords, second factors</td><td>Leaked secrets in code or logs, phishing, credential stuffing, shared accounts</td></tr>
+        <tr><td>Trust</td><td>The reason a merchant or buyer stays</td><td>A single publicised breach, fake sellers, unresolved disputes, silent data loss</td></tr>
+        <tr><td>Availability</td><td>A merchant who cannot record a sale loses money immediately</td><td>Outages, database failure, queue backlog, denial of service, a bad deployment</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Three threat actors matter most in Nigeria's context. <strong>External fraudsters</strong> use fake transfer alerts, cloned pages and impersonation to obtain goods or refunds. <a class="ref" href="#r76">76</a> <a class="ref" href="#r75">75</a> <strong>Malicious or careless insiders</strong> (a merchant's own staff) use discounts, voids, refunds and stock adjustments; this is why the staff exception feed exists. <strong>Opportunistic attackers</strong> scan for exposed admin panels, weak passwords and unpatched plugins. The platform's controls must address all three, in that order of likelihood.</p>
+
+  <h3 id="r15-controls">15.2 Control framework</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Threat</th><th style="width:40%">Controls</th><th>Evidence that the control works</th></tr></thead>
+      <tbody>
+        <tr><td>Account takeover</td><td>Strong password hashing; second factor for owners and administrators; rate-limited login; session rotation; device registration and revocation; notification of new sign-ins</td><td>Automated tests for lockout, rate limiting and revocation; a review of the authentication flow each release</td></tr>
+        <tr><td>Fake or unverified payments</td><td>Server-side verification only; payment inbox with explicit states; reconciliation against provider data</td><td>Malicious-client test that attempts to mark an order paid without paying</td></tr>
+        <tr><td>Fraudulent refunds and payouts</td><td>Role separation; reason required; owner notification above a threshold; cooling-off period and re-authentication for payout account changes; dual approval for large payouts</td><td>Audit trail entries for every refund and payout; a monthly review of refunds by staff member</td></tr>
+        <tr><td>Insider abuse by staff</td><td>Least privilege; discount and refund limits; immutable audit trail; staff exception feed; shift reconciliation</td><td>Every exception appears in the owner's feed within 60 seconds</td></tr>
+        <tr><td>Cross-tenant data leakage</td><td>Mandatory tenant scope in the data layer; separate service accounts; automated cross-tenant tests; no shared caches without a tenant key</td><td>A test suite that attempts to read another tenant's records through every endpoint</td></tr>
+        <tr><td>Application attacks</td><td>Prepared statements; output escaping; content security policy; file upload validation; dependency scanning; patching within 7 days for critical issues</td><td>Static analysis in CI; an independent penetration test before the Play production release</td></tr>
+        <tr><td>Data loss</td><td>Continuous replication; daily snapshots outside the application account; monthly restore drills; soft deletion with retention</td><td>A restore drill record with the measured recovery time</td></tr>
+        <tr><td>Device theft</td><td>Keystore-backed token storage; app lock; remote revocation; cache purge on sign-out; no sensitive amounts on the lock screen by default</td><td>A revocation test that confirms the device loses access within 60 seconds</td></tr>
+        <tr><td>Secret leakage</td><td>Secrets manager; separate keys per environment; no secrets in code or logs; rotation schedule</td><td>Secret scanning in CI; a quarterly key inventory</td></tr>
+        <tr><td>Outage</td><td>Health checks; queue and webhook monitoring; staged deployments; rollback plan; status page; runbooks</td><td>Game-day exercises; incident reviews with dated actions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r15-data">15.3 Data protection</h3>
+  <p>The Nigeria Data Protection Act 2023 and the General Application and Implementation Directives 2025 are the governing framework. The following points are drawn from the Directives and from legal commentary on them. <span class="b vf">Verified fact</span> for the items taken from the Directives; <span class="b ii">Industry indication</span> for the commentary.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">Obligation</th><th style="width:44%">What it means</th><th>Action for XPATSOFT</th></tr></thead>
+      <tbody>
+        <tr><td>Registration</td><td>An organisation that processes the personal data of more than 200 data subjects in six months, or processes data of major importance, must register with the Nigeria Data Protection Commission. <a class="ref" href="#r134">134</a> <a class="ref" href="#r135">135</a></td><td>Register before launch. A business operating system with paying merchants will exceed the threshold quickly.</td></tr>
+        <tr><td>Compliance audit return</td><td>An annual return is filed by 31 March; the 2025 return deadline was extended to 30 May 2026. <a class="ref" href="#r134">134</a> <a class="ref" href="#r136">136</a></td><td>Add to the compliance calendar; assign an owner; budget for it.</td></tr>
+        <tr><td>Data protection officer</td><td>A data protection officer is mandatory for organisations that process data of major importance. <a class="ref" href="#r134">134</a> <a class="ref" href="#r136">136</a></td><td>Appoint a DPO, internal or outsourced, before launch.</td></tr>
+        <tr><td>Lawful basis and consent</td><td>Processing needs a lawful basis; consent must be freely given, specific, informed and revocable. The Directives also address digital consent. <a class="ref" href="#r134">134</a></td><td>Document the basis for each processing purpose: account, billing, notifications, analytics, marketing, verification, visitor intelligence.</td></tr>
+        <tr><td>Data subject rights</td><td>Access, rectification, erasure, restriction, portability and objection, with a process and a response time</td><td>Build a request workflow; train support; publish the process.</td></tr>
+        <tr><td>Breach notification</td><td>The Act requires notification of a breach to the Commission and to affected data subjects within a prescribed period and in a prescribed manner. <a class="ref" href="#r134">134</a></td><td>Confirm the exact period with counsel, then build an incident playbook that meets it.</td></tr>
+        <tr><td>Cross-border transfer</td><td>Transfers outside Nigeria require an adequacy decision, appropriate safeguards or another permitted route. The Commission fined a company ₦766,242,500 in July 2025 for an unlawful cross-border transfer. <a class="ref" href="#r135">135</a></td><td>Map where data goes: cloud region, support tools, messaging providers, advertising platforms. Put transfer mechanisms in place.</td></tr>
+        <tr><td>Penalties</td><td>The greater of ₦10 million or 2% of annual gross revenue for a breach of the Act, with lower tiers for other contraventions. <a class="ref" href="#r136">136</a></td><td>Treat as a board-level risk; the revenue-based penalty scales with the company.</td></tr>
+        <tr><td>Enforcement activity</td><td>By January 2026 the Commission had concluded 246 investigations and issued 11 fines, according to a legal briefing. <a class="ref" href="#r135">135</a></td><td>Enforcement is active, not theoretical.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 15.1. Data protection obligations. Sources: the Commission's Directives <a class="ref" href="#r134">134</a>, the Commission's site <a class="ref" href="#r142">142</a>, and legal commentary. <a class="ref" href="#r135">135</a> <a class="ref" href="#r136">136</a></caption>
+  </div>
+
+  <h4>Roles: who is responsible for what</h4>
+  <ul>
+    <li><strong>The platform is a controller</strong> for account, billing, security and support data, and for marketplace buyer data.</li>
+    <li><strong>The merchant is the controller</strong> of their customers' data; the platform is a processor acting on the merchant's instructions. The merchant agreement must contain a data processing clause: purpose, duration, categories of data, security measures, sub-processors, audit rights, deletion on termination, and breach notification.</li>
+    <li><strong>Sub-processors</strong> (cloud, messaging, verification, payments, analytics, crash reporting) are listed publicly, with notice of changes and a right to object.</li>
+    <li><strong>High-risk processing needs a data protection impact assessment</strong> before launch: visitor intelligence with approximate location and device data, identity verification, debt records, and any profiling of buyers or sellers. <span class="b rec">Recommendation</span></li>
+    <li><strong>Retention is defined per data type</strong> and enforced by a job, not by policy: account data for the life of the account plus a defined period; transaction and tax records for the statutory period; logs for a limited period; marketing consent records for as long as needed to demonstrate consent.</li>
+    <li><strong>Deletion on termination:</strong> the merchant can export everything and then have it deleted, except records the platform must keep for tax, audit and dispute reasons, which are listed explicitly.</li>
+  </ul>
+
+  <h3 id="r15-tax">15.4 Tax, records and e-invoicing</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">Requirement</th><th style="width:40%">What is established</th><th>Implication for the product</th></tr></thead>
+      <tbody>
+        <tr><td>Record keeping</td><td>Section 31 of the Nigeria Tax Administration Act requires businesses to keep books and records for at least six years. The same reporting notes a 1% presumptive tax for informal businesses without detailed records and an exemption for turnover of ₦12 million or less. <a class="ref" href="#r67">67</a></td><td>Six-year retention with export; a clear statement that good records can change a merchant's tax position. This is a concrete reason to pay for the product.</td></tr>
+        <tr><td>E-invoicing timetable</td><td>Under the revenue service's Merchant Buyer Solution, large taxpayers were to be compliant by 31 July 2026; medium taxpayers (turnover ₦1 billion to ₦5 billion) went live on 1 July 2026 with enforcement from January to March 2027; emerging taxpayers (below ₦1 billion) go live on 1 July 2027 with enforcement from January to March 2028. <a class="ref" href="#r137">137</a> <a class="ref" href="#r138">138</a></td><td>Most XPATSOFT merchants are in the emerging category: they have until 2027 to go live and 2028 for enforcement. The product should be ready before they are required to be.</td></tr>
+        <tr><td>Penalties</td><td>A circular from the revenue service sets penalties for failure to fiscalise at ₦200,000 plus 100% of the tax due plus interest at the Monetary Policy Rate. <a class="ref" href="#r138">138</a></td><td>A strong argument to merchants, and a reason to get the invoice data model right early.</td></tr>
+        <tr><td>Integration route</td><td>The system uses Access Point Providers and System Integrators. <a class="ref" href="#r137">137</a></td><td>The platform should integrate through an accredited provider rather than claim to be one. The accreditation list and the technical specification were not retrieved for this report.</td></tr>
+        <tr><td>Official sources</td><td>The research team could not retrieve an official page from the revenue service describing the e-invoicing system; the official site is listed in the references. <a class="ref" href="#r180">180</a></td><td>The timetable above rests on secondary sources. Verify it against the revenue service's circulars before making any compliance claim to merchants.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 15.2. Tax and e-invoicing. <span class="b unv">Unverified</span> against primary sources as of 3 December 2026.</caption>
+  </div>
+
+  <h3 id="r15-consumer">15.5 Consumer protection</h3>
+  <p>The Federal Competition and Consumer Protection Commission published exposure drafts in April 2026 covering consumer protection, and a draft Sales Promotion Regulations 2026 was published on 30 September 2026. These are drafts, not law. Their direction is nevertheless clear and should shape the marketplace and the marketing features. <span class="b ii">Industry indication</span></p>
+  <ul>
+    <li><strong>Price display.</strong> Prices shown to consumers should be in naira and inclusive of taxes, with delivery fees disclosed separately. <a class="ref" href="#r140">140</a></li>
+    <li><strong>Digital consent.</strong> Affirmative consent should be obtained for digital transactions, with plain-language terms. <a class="ref" href="#r139">139</a> <a class="ref" href="#r140">140</a></li>
+    <li><strong>Labelling and unit pricing.</strong> The drafts address labelling, unit pricing and second-hand goods. <a class="ref" href="#r139">139</a></li>
+    <li><strong>Promotions.</strong> The draft sales promotion regulations would require promotions to be registered and would apply to apps, social media and e-commerce. <a class="ref" href="#r141">141</a> A marketing feature that runs promotions for merchants must therefore ask for the registration details, or exclude regulated promotions.</li>
+  </ul>
+  <p>Product actions: show the total price including tax and a separate delivery fee at the listing and at checkout; require affirmative consent at checkout; write terms in plain language; keep promotion records; and review the final regulations when they are gazetted. The Commission's site is the place to watch. <a class="ref" href="#r143">143</a> <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r15-payments">15.6 Payments regulation</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">Point</th><th style="width:44%">What is established</th><th>Implication</th></tr></thead>
+      <tbody>
+        <tr><td>Licence categories and capital</td><td>The Central Bank's 2020 categorisation sets minimum capital of ₦2 billion for mobile money operators and for switching and processing, ₦250 million for payment solution services, ₦100 million for payment solution service providers and for payment terminal service providers, and ₦50 million for super agents. <a class="ref" href="#r48">48</a> A 2026 secondary summary says the figures are unchanged and that only mobile money operators may hold customer funds directly. <a class="ref" href="#r49">49</a> Another 2026 source claims the payment solution service provider figure is now ₦250 million. <a class="ref" href="#r50">50</a></td><td>XPATSOFT is a technology company, not a licensed payment provider. It must not hold customer funds. The conflicting capital figure must be checked against the Central Bank's circulars if a licence is ever considered.</td></tr>
+        <tr><td>Escrow</td><td>There is no escrow-specific statute; escrow is provided by banks and fintechs under contract, and technology companies partner with them because they cannot hold customer funds. <a class="ref" href="#r47">47</a></td><td>Any protection product must be provided by a licensed partner under a written agreement, and the marketplace must describe it accurately.</td></tr>
+        <tr><td>Virtual-asset escrow rules</td><td>The Central Bank's November 2026 virtual-asset regulations require peer-to-peer platforms that hold funds in escrow to be licensed and to disclose their release rules to customers. <a class="ref" href="#r145">145</a> <a class="ref" href="#r146">146</a></td><td>Not directly applicable to a fiat marketplace, but it shows the regulator's expectation: disclosure of release rules and licensed custody. Publish the marketplace's release rules before launch.</td></tr>
+        <tr><td>Agent banking and terminals</td><td>A secondary account of 2025 and 2026 rules describes agent cash-out caps, terminal requirements, geo-fencing and market-structure caps. <a class="ref" href="#r55">55</a></td><td>Relevant only if the platform ever deploys terminals or agents. The specifics rest on one secondary source and must be verified against circulars.</td></tr>
+        <tr><td>Payment system data</td><td>The Central Bank's 2025 annual report records directives on geo-tagging and geo-fencing of terminals and migration to ISO 20022. <a class="ref" href="#r51">51</a></td><td>Relevant to partners, not to the platform directly. Useful context when evaluating providers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r15-contracts">15.7 Contracts and policies the platform needs</h3>
+  <p>The following are required before launch and were not researched. They must be drafted or reviewed by Nigerian counsel. <span class="b rec">Recommendation</span></p>
+  <div class="g2">
+    <div class="card">
+      <h4>BOS</h4>
+      <ul>
+        <li>Terms of service, including service levels, support, acceptable use and termination</li>
+        <li>Data processing agreement and sub-processor list</li>
+        <li>Privacy policy and cookie notice</li>
+        <li>Merchant agreement covering payment providers, refunds, chargebacks and the platform's role</li>
+        <li>Staff access policy and audit notice</li>
+        <li>Service level and incident communication policy</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Marketplace</h4>
+      <ul>
+        <li>Marketplace terms for buyers and sellers</li>
+        <li>Seller agreement: commission, payouts, fulfilment standards, prohibited goods, suspension</li>
+        <li>Buyer protection policy and release rules</li>
+        <li>Dispute resolution rules and appeals</li>
+        <li>Returns, refunds and cancellation policy</li>
+        <li>Verification and data-sharing consent</li>
+        <li>Content and review policy</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="r15-calendar">15.8 Compliance calendar</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Obligation</th><th>Timing</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Data protection registration with the Commission</td><td>Within six months of meeting the threshold <a class="ref" href="#r134">134</a></td><td>DPO</td><td>Not started (unverified)</td></tr>
+        <tr><td>Annual compliance audit return</td><td>By 31 March each year <a class="ref" href="#r136">136</a></td><td>DPO</td><td>Add to calendar</td></tr>
+        <tr><td>Data protection impact assessments for high-risk features</td><td>Before launch of each feature</td><td>DPO and product</td><td>Not started</td></tr>
+        <tr><td>Google Play: target API 36 and 16 KB support</td><td>Now for new apps and updates; 16 KB blocking date 1 February 2027 <a class="ref" href="#r2">2</a> <a class="ref" href="#r12">12</a></td><td>Android lead</td><td>Unverified</td></tr>
+        <tr><td>Google Play: Data safety, account deletion, financial features declaration</td><td>Before the first production release <a class="ref" href="#r4">4</a> <a class="ref" href="#r6">6</a> <a class="ref" href="#r10">10</a></td><td>Release manager</td><td>Not started</td></tr>
+        <tr><td>E-invoicing readiness for medium-taxpayer merchants</td><td>Enforcement January to March 2027 <a class="ref" href="#r137">137</a></td><td>Product</td><td>Plan required</td></tr>
+        <tr><td>E-invoicing readiness for emerging-taxpayer merchants</td><td>Go-live 1 July 2027; enforcement January to March 2028 <a class="ref" href="#r137">137</a></td><td>Product</td><td>Plan required</td></tr>
+        <tr><td>Six-year record retention</td><td>Continuous <a class="ref" href="#r67">67</a></td><td>Engineering</td><td>Design decision</td></tr>
+        <tr><td>FCCPC final regulations</td><td>Monitor; drafts published April and September 2026 <a class="ref" href="#r139">139</a> <a class="ref" href="#r141">141</a></td><td>Counsel</td><td>Watch</td></tr>
+        <tr><td>Independent penetration test</td><td>Before the Play production release and annually</td><td>Security lead</td><td>Not started</td></tr>
+        <tr><td>Restore drill</td><td>Monthly</td><td>Engineering</td><td>Not started</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r15-international">15.9 International readiness: a later problem</h3>
+  <p>The priority is Nigeria. For completeness, the research register includes the data protection regulators of Ghana, Kenya, South Africa and the United Kingdom, and the United States' federal and California privacy regimes, because a platform that expands will meet them. <a class="ref" href="#r174">174</a> <a class="ref" href="#r175">175</a> <a class="ref" href="#r176">176</a> <a class="ref" href="#r177">177</a> <a class="ref" href="#r178">178</a> <a class="ref" href="#r179">179</a> Paystack serves businesses registered in Nigeria, Ghana, South Africa and Kenya, <a class="ref" href="#r36">36</a> <a class="ref" href="#r56">56</a> <a class="ref" href="#r57">57</a> and Square's card acceptance is not available in Nigeria. <a class="ref" href="#r109">109</a> None of this changes the plan: build for Nigeria, keep the data model ready for multiple currencies and jurisdictions, and do not spend on expansion before the Nigerian product is reliable and profitable. <span class="b rec">Recommendation</span></p>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

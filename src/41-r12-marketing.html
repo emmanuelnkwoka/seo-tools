@@ -1,0 +1,140 @@
+<section class="report" id="r12-marketing">
+  <div class="report-kicker">Report 12</div>
+  <h2>Marketing and attribution</h2>
+  <p class="lede">Nigerian online trade is social commerce: buyers discover sellers on WhatsApp, Instagram and TikTok, and pay by transfer. That has two consequences for XPATSOFT. Merchants need measurement that connects a post to a paid order, which no spreadsheet can do. And the marketplace's first customers should be the merchants' existing audiences, not strangers acquired through advertising.</p>
+
+  <h3 id="r12-demand">12.1 Where demand comes from</h3>
+  <ul>
+    <li><strong>Social selling is the default.</strong> Practitioner descriptions of the Nigerian workflow are consistent: a seller posts on Instagram, TikTok or Facebook, the buyer messages on WhatsApp, the seller sends a payment link or a bank account number, and the buyer pays by transfer. <a class="ref" href="#r77">77</a> <span class="b ii">Industry indication</span></li>
+    <li><strong>Traders are being trained into it.</strong> A digital-skills booth opened in the Onitsha Main Market on 1 December 2026 teaches WhatsApp, Instagram and TikTok promotion, record keeping and product photography in English, Igbo and Pidgin; traders quoted in the report speak of moving beyond WhatsApp to Instagram and TikTok. <a class="ref" href="#r90">90</a> <span class="b vf">Verified fact</span></li>
+    <li><strong>Orders are placed on phones.</strong> One market estimate puts 83.29% of online orders on smartphones. <a class="ref" href="#r62">62</a> <span class="b ii">Industry indication</span> (proprietary estimate)</li>
+    <li><strong>Fraud follows the channel.</strong> Reported patterns include cloned pages, fake vendors, fake logistics agents and WhatsApp group scams. <a class="ref" href="#r75">75</a> <a class="ref" href="#r76">76</a> <a class="ref" href="#r78">78</a> A merchant that can show a verified order record and a verifiable payment is already differentiating.</li>
+    <li><strong>Retail media is a real business.</strong> The market leader earned advertising revenue of 1.6% of gross merchandise value in the second quarter of 2026, with sponsored products used by 26% of sellers. <a class="ref" href="#r128">128</a> <span class="b vf">Verified fact</span> This is a later-phase revenue line for the marketplace, not a launch feature.</li>
+  </ul>
+
+  <h3 id="r12-principle">12.2 What to build, and what not to build</h3>
+  <div class="g2">
+    <div class="card tint">
+      <h4>Build: measurement that survives</h4>
+      <ul>
+        <li>A single event taxonomy across web, app and server</li>
+        <li>Server-side event delivery to the platforms the merchant already uses</li>
+        <li>Order-level attribution: which link, post, chat or customer produced this paid order</li>
+        <li>A simple merchant report: orders and revenue by channel, cost per order where the merchant enters ad spend, repeat rate</li>
+        <li>WhatsApp templates for order, invoice and debt messages, with opt-in management</li>
+        <li>Consent and opt-out handling that satisfies the Nigeria Data Protection Act</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Do not build</h4>
+      <ul>
+        <li>An ad manager. Campaign creation, bidding and budget management belong to the platforms</li>
+        <li>A social scheduler. Posting tools are a crowded market with no defensible advantage</li>
+        <li>A landing-page builder. The merchant's storefront already exists</li>
+        <li>AI content generation as a headline feature</li>
+        <li>Attribution claims the data cannot support, such as "this post caused this sale" when the buyer used three channels</li>
+      </ul>
+    </div>
+  </div>
+  <p>The declared product includes Meta, Google and TikTok integrations and a marketing reporting architecture. The research team could not verify what is live. The design below is what such an integration should be, and it is the standard against which the existing implementation should be audited. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r12-architecture">12.3 Measurement architecture</h3>
+  <h4>Event taxonomy</h4>
+  <p>One taxonomy, defined once, used by the storefront, the web app, the Android app and the server. Each event has a name, a time, a unique event identifier, a source, a user or session identifier, and a small set of business properties.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>When it fires</th><th>Key properties</th><th>Sent to</th></tr></thead>
+      <tbody>
+        <tr><td><code>view_item</code></td><td>Product page or product card viewed</td><td>product id, price, currency, category</td><td>All</td></tr>
+        <tr><td><code>add_to_cart</code></td><td>Item added to cart</td><td>product id, quantity, price</td><td>All</td></tr>
+        <tr><td><code>begin_checkout</code></td><td>Checkout started</td><td>cart value, item count</td><td>All</td></tr>
+        <tr><td><code>purchase</code></td><td>Payment verified on the server</td><td>order id, value, currency, items, payment rail</td><td>All, server-side only</td></tr>
+        <tr><td><code>lead</code></td><td>Chat started, enquiry sent, RFQ sent</td><td>channel, source</td><td>All</td></tr>
+        <tr><td><code>invoice_paid</code></td><td>Invoice payment verified</td><td>invoice id, value, customer type</td><td>Server-side</td></tr>
+        <tr><td><code>debt_recovered</code></td><td>Debt payment verified</td><td>customer id hash, value, days overdue</td><td>Internal analytics only</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 12.1. Proposed taxonomy. The <code>purchase</code> event fires only on verified payment, never on checkout completion. This single rule prevents the most common measurement error in commerce products.</caption>
+  </div>
+
+  <h4>Server-side delivery</h4>
+  <p>Browser-side pixels lose events when the browser blocks them, when the page fails to load, or when the buyer pays by transfer later. Server-side delivery from the order record is the reliable path. The three platforms the merchants use are documented as follows.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:16%">Platform</th><th style="width:40%">Verified technical requirements</th><th>Design implications</th></tr></thead>
+      <tbody>
+        <tr><td>Meta Conversions API</td><td>A server-side connection between the advertiser's server and Meta, supporting web, app, messaging and offline events. <a class="ref" href="#r155">155</a> Deduplication uses <code>event_name</code> and <code>event_id</code> within 48 hours; <code>event_time</code> may be up to 7 days old; an opt-out flag is supported. <a class="ref" href="#r156">156</a> Meta recommends a redundant setup with both the Pixel and the API, and provides a test-events tool and an Event Match Quality measure. <a class="ref" href="#r157">157</a></td><td>Generate the <code>event_id</code> once on the server and send it to both the browser pixel and the server event. Send verified purchases only. Use the test tool before every release that touches events. Honour opt-out.</td></tr>
+        <tr><td>TikTok Events API</td><td>Requires an access token; TikTok recommends running the Pixel and the Events API together. <a class="ref" href="#r158">158</a> A single consolidated endpoint covers web, app and offline events. <a class="ref" href="#r159">159</a> The endpoint is <code>POST https://business-api.tiktok.com/open_api/v1.3/event/track/</code>, with <code>event_source</code>, <code>event_source_id</code> and a <code>data</code> array containing <code>event</code>, <code>event_time</code> in seconds, <code>event_id</code>, hashed user data and <code>ttclid</code>.</td><td>Same event identifier strategy as Meta. The claim that Pixel plus Events API captures 19% more events and improves cost per acquisition by 15% is a vendor claim and should not be used in a business case. <a class="ref" href="#r159">159</a></td></tr>
+        <tr><td>Google Analytics 4 Measurement Protocol</td><td>Server-to-server event ingestion that supplements gtag and Firebase; events join to sessions through <code>client_id</code> or <code>app_instance_id</code>. <a class="ref" href="#r160">160</a> Events should arrive within 48 hours for attribution, and Google recommends the Data Manager API for future-proofing. <a class="ref" href="#r161">161</a></td><td>Persist the GA client identifier with the cart and the order so that a server-side purchase joins to the session that produced it. Send events on the server within minutes, not hours.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 12.2. Platform requirements as documented at the dates cited. APIs change; the integration owner should re-read the documentation before each release.</caption>
+  </div>
+
+  <h4>Identity and deduplication</h4>
+  <ul>
+    <li>Every event carries an <code>event_id</code> generated once, on the server, at the moment the fact occurs. The same identifier is sent through every channel. This is what makes deduplication work on Meta and TikTok and what prevents double-counting in internal reports.</li>
+    <li>User identifiers sent to advertising platforms are hashed as the platforms require. Raw phone numbers and email addresses are never placed in event payloads, logs or analytics tables.</li>
+    <li>A session identifier links a chat, a cart and an order. A customer identifier links orders over time. The two are kept separate so that a merchant can see both "this order came from Instagram" and "this customer has ordered four times".</li>
+    <li>The order record is the source of truth. If an event was not sent, it can be replayed from the order record for up to the platforms' time limits (48 hours for Meta deduplication and GA4 attribution, 7 days for Meta event time).</li>
+  </ul>
+
+  <h4>Merchant report</h4>
+  <p>One screen, five numbers, per period:</p>
+  <ol>
+    <li>Orders and revenue by channel (storefront, WhatsApp link, Instagram, TikTok, walk-in, marketplace).</li>
+    <li>Cost per order by channel, where the merchant enters ad spend manually or connects an ad account later.</li>
+    <li>Repeat rate: the share of orders from customers who have ordered before.</li>
+    <li>Unverified or abandoned checkouts: the value that was lost at the payment step, with the reason.</li>
+    <li>Message and template performance: sent, delivered, read, and the orders that followed.</li>
+  </ol>
+  <p>The report states its limits in plain language: last-touch attribution, the platforms' own windows, and the share of orders with no attributable source. A report that hides its limits is worse than no report. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r12-whatsapp">12.4 WhatsApp as the primary channel</h3>
+  <p>WhatsApp is where Nigerian business conversations happen, and it is a paid channel at scale. The published rates for Nigerian numbers from 1 October 2026 are, per delivered message: marketing US$0.0516, utility US$0.0067, authentication US$0.0067, and authentication-international US$0.0750. <a class="ref" href="#r162">162</a> A second source gives the same rate card and notes that utility templates sent inside the 24-hour customer service window became chargeable from 1 October 2026. <a class="ref" href="#r163">163</a> <a class="ref" href="#r164">164</a> <span class="b ii">Industry indication</span> (secondary rate-card sources; confirm against Meta's own pricing page and the business account before relying on them)</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Published rate (US$)</th><th>Approximate naira at ₦1,382 per US$ <a class="ref" href="#r166">166</a></th><th>Appropriate use</th></tr></thead>
+      <tbody>
+        <tr><td>Utility</td><td>0.0067</td><td>About ₦9</td><td>Order confirmations, dispatch and delivery updates, invoice and debt reminders, payment receipts</td></tr>
+        <tr><td>Marketing</td><td>0.0516</td><td>About ₦71</td><td>Promotions and broadcasts, sparingly, only to opted-in recipients</td></tr>
+        <tr><td>Authentication</td><td>0.0067</td><td>About ₦9</td><td>One-time codes for sign-in</td></tr>
+        <tr><td>Authentication (international)</td><td>0.0750</td><td>About ₦104</td><td>Codes for users outside Nigeria; avoid by using app-based or SMS codes for Nigerian users</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 12.3. Naira conversions are arithmetic at the official rate reported on 3 December 2026 and will change with the exchange rate. The rates are per delivered message.</caption>
+  </div>
+  <p>The business conclusion is direct. A debt reminder or an order update at about ₦9 is affordable as part of the service. A marketing broadcast at about ₦71 per delivered message is a real cost that must be charged to the merchant or included in a plan with a cap. The product should therefore treat WhatsApp utility messages as a core feature with usage accounting, and marketing messages as a paid add-on with explicit opt-in. <span class="b rec">Recommendation</span></p>
+  <div class="callout">
+    <span class="ct">Rules for WhatsApp in the product</span>
+    <p>Obtain and record opt-in before sending marketing messages. Keep a per-tenant usage ledger and a monthly cap so that no merchant is surprised by a bill. Send order, invoice and debt messages as utility templates, and use the cheapest channel that reaches the person (in-app notification first, WhatsApp second, SMS last). Never send a customer's debt balance to a number that has not been verified as theirs. <span class="b rec">Recommendation</span></p>
+  </div>
+
+  <h3 id="r12-consent">12.5 Consent, privacy and data minimisation</h3>
+  <ul>
+    <li><strong>Lawful basis.</strong> The Nigeria Data Protection Act and its General Application and Implementation Directives require a lawful basis for processing, registration for organisations above the threshold, a data protection officer where applicable, and an annual compliance audit return. <a class="ref" href="#r134">134</a> <a class="ref" href="#r136">136</a> Marketing measurement relies on consent or legitimate interest; the platform must decide and document which, per purpose, with counsel.</li>
+    <li><strong>Consent capture.</strong> The storefront and checkout record what the person agreed to, when, and through which notice. Consent is granular (measurement, marketing messages, WhatsApp) and revocable.</li>
+    <li><strong>Opt-out.</strong> Every marketing message carries a simple opt-out. An opt-out is applied everywhere within minutes, including to queued messages.</li>
+    <li><strong>Minimisation.</strong> Event payloads carry identifiers and amounts, not names, addresses or message content. The platforms' required hashing is applied before the data leaves the server.</li>
+    <li><strong>Retention.</strong> Raw event data is retained for a defined period (for example, 13 months for analytics and the platforms' replay windows), then aggregated or deleted. <span class="b rec">Recommendation</span></li>
+    <li><strong>No sale of data.</strong> Merchant and buyer data is not sold or shared with third parties for their own marketing.</li>
+  </ul>
+
+  <h3 id="r12-marketplace">12.6 Marketplace acquisition</h3>
+  <p>The marketplace should not begin with advertising. The evidence in Report 10 points to a different first step: give each seller a protected checkout link they can share with the audience they already have on WhatsApp, Instagram and TikTok. Acquisition cost is then the cost of the seller's own marketing, which the seller already pays, and the platform's job is to make the link convert and the order arrive. Only when repeat purchase and unit economics are proven should the platform spend on consumer acquisition. <span class="b rec">Recommendation</span></p>
+  <p>When it does, the measurement requirements are stricter: channel-level cost per acquired buyer, payback period, and the share of buyers who buy from a second seller, because a marketplace that acquires buyers who buy once and leave is not building a business. No customer acquisition cost figures for Nigeria were verified for this report; they must be measured, not assumed. <span class="b unv">Unverified</span></p>
+
+  <h3 id="r12-sequence">12.7 Sequence</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Scope</th><th>Depends on</th></tr></thead>
+      <tbody>
+        <tr><td>With the BOS MVP</td><td>Order source captured on every order (storefront, WhatsApp, Instagram, walk-in, marketplace); shareable product and checkout links; verified-purchase event; basic channel report</td><td>Order model with a source field</td></tr>
+        <tr><td>After stabilisation</td><td>Server-side events to Meta, TikTok and GA4 with shared event identifiers; consent capture; the five-number merchant report</td><td>Event pipeline, consent records, platform accounts</td></tr>
+        <tr><td>With marketplace phase 2</td><td>WhatsApp utility templates for orders, invoices and debts with usage accounting; opt-in management; template performance</td><td>WhatsApp Business Platform account, template approvals</td></tr>
+        <tr><td>Later</td><td>Ad-spend import for cost per order; promoted listings for the marketplace; retail media</td><td>Sufficient order volume to make the numbers meaningful</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

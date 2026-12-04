@@ -1,0 +1,199 @@
+<footer class="docfoot no-print" style="margin:8px 0 60px;padding:18px 4px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)">
+  <p><strong>XPATSOFT Global Research &amp; Product Blueprint 2027.</strong> Prepared for XPATSOFT INNOVATION. Research date 3 December 2026. 18 reports, 190 cited sources. This document is a self-contained HTML file: it loads no external scripts, styles, fonts or images.</p>
+  <p>Evidence labels used throughout: <span class="b vf">Verified fact</span> <span class="b rf">Research finding</span> <span class="b ii">Industry indication</span> <span class="b hyp">Hypothesis</span> <span class="b rec">Recommendation</span> <span class="b unv">Unverified</span> <span class="b decl">Declared</span></p>
+  <p>Not legal, tax or investment advice. Product capabilities described as declared are unverified. Prices, fees and policies were read on the research date and change without notice.</p>
+</footer>
+</main>
+</div>
+<div class="fab no-print" id="fab" aria-label="Document controls">
+  <button type="button" id="expandAll">Expand all</button>
+  <button type="button" id="collapseAll">Collapse all</button>
+  <button type="button" id="toTop">Top</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var d=document, w=window;
+  function $(s,c){return (c||d).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s));}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+  /* progress bar */
+  var bar=$("#progress");
+  function onScroll(){
+    var h=d.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?Math.min(100,Math.max(0,(w.scrollY||h.scrollTop)/max*100)):0;
+    if(bar) bar.style.width=p+"%";
+  }
+  w.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+  /* sidebar toggle */
+  var menuBtn=$("#menuBtn"), side=$("#sidebar");
+  function closeSide(){ if(side){side.classList.remove("open");} if(menuBtn){menuBtn.setAttribute("aria-expanded","false");} }
+  if(menuBtn && side){
+    menuBtn.addEventListener("click",function(){
+      var open=side.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded",open?"true":"false");
+    });
+    side.addEventListener("click",function(e){ if(e.target.tagName==="A" && w.innerWidth<1000) closeSide(); });
+  }
+
+  /* print */
+  var printBtn=$("#printBtn");
+  if(printBtn) printBtn.addEventListener("click",function(){ w.print(); });
+  var opened=[];
+  w.addEventListener("beforeprint",function(){
+    opened=[];
+    $$("details").forEach(function(x){ if(!x.open){opened.push(x); x.open=true;} });
+  });
+  w.addEventListener("afterprint",function(){ opened.forEach(function(x){x.open=false;}); opened=[]; });
+
+  /* expand / collapse all */
+  var ex=$("#expandAll"), co=$("#collapseAll"), tt=$("#toTop");
+  if(ex) ex.addEventListener("click",function(){ $$("details").forEach(function(x){x.open=true;}); });
+  if(co) co.addEventListener("click",function(){ $$("details").forEach(function(x){x.open=false;}); });
+  if(tt) tt.addEventListener("click",function(){ if(typeof w.scrollTo==="function"){ try{ w.scrollTo({top:0,behavior:"smooth"}); }catch(err){ w.scrollTo(0,0); } } });
+
+  /* active nav highlighting */
+  var navLinks=$$("#sidebar a[href^='#']");
+  var byId={};
+  navLinks.forEach(function(a){ byId[a.getAttribute("href").slice(1)]=a; });
+  var targets=Object.keys(byId).map(function(id){return d.getElementById(id);}).filter(Boolean);
+  if("IntersectionObserver" in w && targets.length){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){a.classList.remove("active");});
+          var a=byId[en.target.id]; if(a){a.classList.add("active");}
+        }
+      });
+    },{rootMargin:"-80px 0px -70% 0px",threshold:0});
+    targets.forEach(function(t){io.observe(t);});
+  }
+
+  /* table filters */
+  function applyTableFilters(table){
+    var inputs=$$("[data-filter-table='"+table.id+"']");
+    var selects=$$("[data-filter-select='"+table.id+"']");
+    var q=inputs.map(function(i){return i.value.trim().toLowerCase();}).join(" ");
+    var rows=$$("tbody tr",table);
+    var shown=0;
+    rows.forEach(function(tr){
+      if(tr.classList.contains("tr-no-match")) return;
+      var ok=true;
+      if(q){ ok=tr.textContent.toLowerCase().indexOf(q)!==-1; }
+      selects.forEach(function(s){
+        if(!ok) return;
+        var v=s.value.trim().toLowerCase();
+        if(v){ var cell=tr.children[parseInt(s.getAttribute("data-col"),10)]; ok=!!cell && cell.textContent.toLowerCase().indexOf(v)!==-1; }
+      });
+      tr.style.display=ok?"":"none";
+      if(ok) shown++;
+    });
+    var old=table.tBodies[0].querySelector(".tr-no-match");
+    if(old) old.parentNode.removeChild(old);
+    if(shown===0 && rows.length){
+      var tr=d.createElement("tr"); tr.className="tr-no-match";
+      var td=d.createElement("td"); td.colSpan=table.tHead?table.tHead.rows[0].cells.length:1;
+      td.textContent="No rows match the current filter.";
+      tr.appendChild(td); table.tBodies[0].appendChild(tr);
+    }
+  }
+  $$("[data-filter-table]").forEach(function(inp){
+    inp.addEventListener("input",function(){ var t=d.getElementById(inp.getAttribute("data-filter-table")); if(t) applyTableFilters(t); });
+  });
+  $$("[data-filter-select]").forEach(function(sel){
+    sel.addEventListener("change",function(){ var t=d.getElementById(sel.getAttribute("data-filter-select")); if(t) applyTableFilters(t); });
+  });
+
+  /* list filter (references) */
+  $$("[data-filter-list]").forEach(function(inp){
+    var list=d.getElementById(inp.getAttribute("data-filter-list"));
+    var counter=$("#refCount");
+    if(!list) return;
+    var items=$$("li",list), total=items.length;
+    function run(){
+      var q=inp.value.trim().toLowerCase(), n=0;
+      items.forEach(function(li){
+        var ok=!q || li.textContent.toLowerCase().indexOf(q)!==-1;
+        li.style.display=ok?"":"none"; if(ok) n++;
+      });
+      if(counter) counter.textContent=n===total?total+" entries":n+" of "+total+" entries";
+    }
+    inp.addEventListener("input",run);
+  });
+
+  /* in-report search */
+  var search=$("#search"), results=$("#searchResults");
+  if(search && results){
+    var index=[];
+    var blocks=$$("main section.report");
+    blocks.forEach(function(sec){
+      var heads=$$("h2,h3,h4",sec);
+      if(!heads.length) return;
+      heads.forEach(function(h){
+        var id=h.id || sec.id;
+        if(!id) return;
+        var text="", n=h.nextElementSibling;
+        while(n && !/^H[234]$/.test(n.tagName)){
+          text+=" "+n.textContent; n=n.nextElementSibling;
+        }
+        index.push({id:id,title:h.textContent.trim(),report:(sec.querySelector("h2")||{textContent:"Document"}).textContent.trim(),text:text.replace(/\s+/g," ").trim()});
+      });
+    });
+    var timer=null;
+    function snippet(text,q){
+      var i=text.toLowerCase().indexOf(q), s=Math.max(0,i-70), e=Math.min(text.length,i+q.length+110);
+      var t=text.slice(s,e); if(s>0) t="…"+t; if(e<text.length) t=t+"…";
+      var re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+      return esc(t).replace(re,"<mark>$1</mark>");
+    }
+    function run(){
+      var q=search.value.trim();
+      if(q.length<2){ results.classList.remove("open"); results.innerHTML=""; return; }
+      var ql=q.toLowerCase(), hits=[];
+      for(var i=0;i<index.length && hits.length<40;i++){
+        var it=index[i], hay=(it.title+" "+it.text).toLowerCase();
+        if(hay.indexOf(ql)!==-1) hits.push(it);
+      }
+      if(!hits.length){
+        results.innerHTML='<div class="sr"><b>No matches</b><small>Try a different word, for example "escrow", "debt", "16 KB" or "Onitsha".</small></div>';
+      } else {
+        results.innerHTML=hits.map(function(it){
+          return '<div class="sr" role="option" data-id="'+it.id+'"><b>'+esc(it.title)+'</b><small>'+esc(it.report)+'</small><small>'+snippet(it.text||it.title,ql)+'</small></div>';
+        }).join("");
+      }
+      results.classList.add("open");
+    }
+    search.addEventListener("input",function(){ clearTimeout(timer); timer=setTimeout(run,140); });
+    search.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){ results.classList.remove("open"); search.blur(); }
+      if(e.key==="Enter"){ var f=results.querySelector(".sr[data-id]"); if(f){ go(f.getAttribute("data-id")); } }
+    });
+    function go(id){
+      var el=d.getElementById(id); if(!el) return;
+      var det=el.closest?el.closest("details"):null; if(det) det.open=true;
+      results.classList.remove("open");
+      if(history.replaceState){ try{ history.replaceState(null,"","#"+id); }catch(err){} }
+      if(typeof el.scrollIntoView==="function"){
+        try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(err){ el.scrollIntoView(); }
+      }
+    }
+    results.addEventListener("click",function(e){
+      var row=e.target.closest(".sr"); if(!row) return;
+      var id=row.getAttribute("data-id"); if(id) go(id);
+    });
+    d.addEventListener("click",function(e){ if(!results.contains(e.target) && e.target!==search) results.classList.remove("open"); });
+  }
+
+  /* open the target details when arriving by hash */
+  function openHash(){
+    var id=(location.hash||"").slice(1); if(!id) return;
+    var el=d.getElementById(id); if(!el) return;
+    var det=el.closest?el.closest("details"):null; if(det) det.open=true;
+  }
+  w.addEventListener("hashchange",openHash); openHash();
+})();
+</script>
+</body>
+</html>

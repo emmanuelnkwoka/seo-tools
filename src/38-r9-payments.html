@@ -1,0 +1,201 @@
+<section class="report" id="r9-payments">
+  <div class="report-kicker">Report 9</div>
+  <h2>Payments and transaction security</h2>
+  <p class="lede">Money is the part of the product that cannot be "mostly right". This report sets out the payment landscape, separates ten functions that are routinely confused with each other, records what could and could not be verified about OPay Shield, and designs the transaction lifecycle for a marketplace that does not hold customer funds.</p>
+
+  <h3 id="r9-landscape">9.1 The landscape the product must serve</h3>
+  <p>Nigeria's payment system is large, growing and multi-rail. The Central Bank's 2025 annual report records 47.88 billion electronic payment transactions worth ₦4,360.33 trillion, of which point-of-sale terminals accounted for 15.66 billion transactions worth ₦303.87 trillion and web channels for 21.11 billion worth ₦2,212.98 trillion. <a class="ref" href="#r51">51</a> Point-of-sale value in the first quarter of 2026 reached ₦18.78 trillion, 79% higher than a year earlier. <a class="ref" href="#r53">53</a> Digital payment fraud losses fell to ₦25.85 billion in 2025 from ₦52.26 billion in 2024, on the Bank's figures. <a class="ref" href="#r51">51</a> The Bank's payment-mode statistics show the same structure at an earlier date, with 2.94 million point-of-sale terminals deployed in the first half of 2024. <a class="ref" href="#r52">52</a> <span class="b vf">Verified fact</span></p>
+  <p>For a merchant, this means that money arrives through several rails, each with its own evidence: cash in the drawer, bank transfers (some genuine, some fabricated), terminal payments on Moniepoint, OPay or PalmPay, and online gateway payments through Paystack, Flutterwave or Monnify. The merchant's problem is rarely "accepting" a payment; it is knowing which payments are real, which sale each belongs to, and what is still owed.</p>
+
+  <h4>Provider comparison</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:12%">Provider</th><th style="width:26%">Verified fees (Nigeria)</th><th style="width:18%">Settlement</th><th style="width:22%">Splits and marketplaces</th><th>Evidence quality</th></tr></thead>
+      <tbody>
+        <tr><td>Paystack</td><td>Local: 1.5% plus ₦100, capped at ₦2,000; the ₦100 is waived for transactions under ₦2,500. International cards: 3.9% plus ₦100. Transfers: ₦10 up to ₦5,000, then 1% capped at ₦300. VAT 7.5% on fees. <a class="ref" href="#r34">34</a></td><td>T+1 <a class="ref" href="#r34">34</a></td><td>Subaccounts identified by bank code and account number, with a percentage charge per subaccount. <a class="ref" href="#r35">35</a> A secondary analysis states that Paystack does not offer true escrow, that release is one-directional, and that refunds are handled separately. <a class="ref" href="#r43">43</a></td><td><span class="b vf">Verified</span> fees and subaccount model; <span class="b ii">Industry indication</span> for the escrow characterisation</td></tr>
+        <tr><td>Flutterwave</td><td>Local: 2% (1.4% transaction fee plus 0.6% platform fee). International: 4.8%. Transfers in bands of ₦10, ₦25 and ₦50. VAT 7.5%. <a class="ref" href="#r37">37</a> <a class="ref" href="#r38">38</a></td><td>T+1 local <a class="ref" href="#r37">37</a></td><td>Split payments exist; the marketplace-specific terms were not verified.</td><td><span class="b vf">Verified</span> public pricing. A secondary source reports a 10% rolling reserve for 180 days "where applicable" and a US$38 international chargeback fee; <span class="b unv">Unverified</span> against the merchant agreement. <a class="ref" href="#r41">41</a></td></tr>
+        <tr><td>Monnify</td><td>1.5% capped at ₦2,000 for bank transfer, cards and USSD; a ₦500 flat option; international cards 4%. Payouts ₦40 under ₦10,000, ₦10 from ₦10,000, ₦20 from ₦50,000. <a class="ref" href="#r39">39</a></td><td>Same day by 22:00, including weekends; up to three express settlements a day <a class="ref" href="#r39">39</a></td><td>Split across up to five subaccounts by percentage or flat amount; activation must be requested. <a class="ref" href="#r40">40</a></td><td><span class="b vf">Verified</span> from official pages</td></tr>
+        <tr><td>Squad (HabariPay, GTCO)</td><td>1.2% plus ₦50, capped at ₦1,500 <a class="ref" href="#r42">42</a></td><td>Next business day <a class="ref" href="#r42">42</a></td><td>Not verified</td><td><span class="b ii">Industry indication</span> (secondary comparison only)</td></tr>
+        <tr><td>EscrowPay</td><td>Money in: 1.5% on the first ₦250,000, then 1.25% up to ₦50 million, plus ₦150. Payout or refund: ₦40 up to ₦50,000, ₦70 above. Identity check: ₦80 per user, ₦100 per business. No setup or monthly fee. <a class="ref" href="#r44">44</a> Its WhatsApp product was reported at 1.75% seller and 2.3% buyer. <a class="ref" href="#r45">45</a> A milestone product for services, launched in October 2026, charges 10%, split between the parties and capped at ₦50,000 per side per project, with a 72-hour review. <a class="ref" href="#r46">46</a></td><td>Conditional; buyer has 48 hours to confirm in the WhatsApp product <a class="ref" href="#r45">45</a></td><td>Live escrow API with webhooks; funds reported to be held at Rubies Microfinance Bank, a CBN-licensed institution. <a class="ref" href="#r44">44</a> <a class="ref" href="#r45">45</a></td><td><span class="b vf">Verified</span> from the provider's own product page and API documentation; the bank's role is as reported by the provider and TechCabal</td></tr>
+        <tr><td>OPay (merchant API)</td><td>No published fee schedule for Shield Pay; merchant API fees were not retrieved</td><td>Order queries return settlement and split fields <a class="ref" href="#r32">32</a></td><td>Split settlement fields exist for ordinary payments; no Shield Pay endpoint is listed. <a class="ref" href="#r31">31</a> <a class="ref" href="#r32">32</a></td><td><span class="b vf">Verified</span> API surface; <span class="b unv">Unverified</span> fees</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 9.1. Fees as published or reported at the dates cited; research date 3 December 2026. Providers change pricing and terms without notice. The "evidence quality" column is the research team's assessment of how far each claim can be relied on.</caption>
+  </div>
+  <div class="callout">
+    <span class="ct">What the product should do with this landscape</span>
+    <p>Support more than one provider so that a merchant is not trapped, but abstract them behind one internal payment model with a small set of capabilities (charge, verify, refund, transfer, split) and provider-specific adapters. Never present a provider's feature as the platform's own. Record the provider and the provider reference on every payment, because reconciliation always comes back to them. <span class="b rec">Recommendation</span></p>
+  </div>
+
+  <h3 id="r9-terms">9.2 Ten functions that must not be confused</h3>
+  <p>The brief requires that payment processing is never described as escrow. The table below defines the terms the product, the marketplace terms of service and the merchant-facing copy must use consistently. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:17%">Function</th><th style="width:34%">What it is</th><th style="width:24%">Who may perform it (evidence)</th><th>What XPATSOFT does</th></tr></thead>
+      <tbody>
+        <tr><td>Payment processing</td><td>Moving a payment instruction through a payment scheme or switch so that funds move between accounts</td><td>Licensed payment service providers and banks</td><td>Integrates licensed providers; does not process payments itself</td></tr>
+        <tr><td>Authorisation</td><td>Reserving a customer's funds or confirming that a payment instruction is valid, before the money moves</td><td>Card issuers, banks and licensed providers</td><td>Records the authorisation result as a state; never treats it as settlement</td></tr>
+        <tr><td>Collection</td><td>Receiving a payment from a buyer into a merchant or platform account</td><td>Licensed providers and banks</td><td>Initiates collection through a provider and verifies the outcome server-side</td></tr>
+        <tr><td>Holding of funds</td><td>Safeguarding customer money for a period, separately from the holder's own funds</td><td>Legal commentary states that only mobile money operators may hold customer funds directly and that technology companies partner with banks or licensed institutions because they cannot. <a class="ref" href="#r47">47</a> <a class="ref" href="#r49">49</a></td><td><strong>Does not hold funds.</strong> Any holding is done by a licensed partner under a written agreement</td></tr>
+        <tr><td>Escrow</td><td>An arrangement in which a neutral party holds funds until agreed conditions are met, then releases them</td><td>No escrow-specific statute exists; escrow is provided by banks and fintechs under contract. <a class="ref" href="#r47">47</a> The Central Bank's 2026 virtual-asset rules require platforms that hold funds in escrow to be licensed and to disclose release rules, which shows the regulator's direction even though those rules concern virtual assets. <a class="ref" href="#r145">145</a> <a class="ref" href="#r146">146</a></td><td>Does not call its own service escrow. May integrate a licensed escrow provider and describe it by the provider's own terms</td></tr>
+        <tr><td>Conditional settlement</td><td>Delaying or splitting the settlement of a collected payment until a condition (such as delivery confirmation) is satisfied</td><td>Providers that support it: for example EscrowPay's conditional settlement API <a class="ref" href="#r44">44</a>; Paystack subaccounts with manual settlement, within the limits described in a secondary analysis <a class="ref" href="#r43">43</a></td><td>Orchestrates the condition and the instruction; the partner holds and releases</td></tr>
+        <tr><td>Delivery confirmation</td><td>Evidence that goods reached the buyer: a courier's proof of delivery, a signed waybill, a pickup-station scan, or a buyer acknowledgement</td><td>Logistics providers, the marketplace, the buyer</td><td>Records the evidence, with its source, and applies the release rule</td></tr>
+        <tr><td>Refunds and reversals</td><td>Returning funds to the buyer, either by reversing a transaction or by making a new payment</td><td>The original provider; for bank transfers, the receiving bank</td><td>Requests the refund through the provider, records it, and reconciles it</td></tr>
+        <tr><td>Chargebacks</td><td>A cardholder's dispute raised through the card scheme, which can reverse a payment weeks after settlement</td><td>Card schemes, issuers and acquirers; the provider's response window applies (a secondary source reports 24 hours for local and 48 hours for international chargebacks at one provider) <a class="ref" href="#r41">41</a></td><td>Surfaces the dispute, gathers evidence, and passes it to the provider; cannot decide the outcome</td></tr>
+        <tr><td>Disputes</td><td>A disagreement between buyer and seller about an order, resolved by the platform or by a provider</td><td>The marketplace (for platform rules) or the escrow provider (for held funds)</td><td>Operates a documented dispute process for marketplace orders; defers to the provider where the provider holds the funds</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 9.2. The distinction matters legally and commercially. A platform that says "escrow" while merely delaying its own settlement of a merchant's money is making a claim it cannot support.</caption>
+  </div>
+
+  <h3 id="r9-opay">9.3 OPay Shield investigation</h3>
+  <h4>What was searched</h4>
+  <p>The research team ran the following searches and page reads between 3 and 4 December 2026: general web searches for "OPay Shield Nigeria", "OPay Shield Pay official terms", "OPay Shield Pay API" and "OPay Shield merchant product"; a site-restricted search of opayweb.com and opay.com for "Shield Pay"; a reading of OPay's merchant API documentation index; a reading of OPay's wallet terms and conditions; and searches for independent analysis. The results are below.</p>
+
+  <h4>What was found</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">Aspect</th><th>Finding</th><th style="width:20%">Source and quality</th></tr></thead>
+      <tbody>
+        <tr><td>Existence and date</td><td>OPay announced "Shield Pay" on 23 November 2026 through a press release carried by several outlets. It was introduced on 10 November and rolled out to invited users from 16 or 17 November. No date for full public access has been announced.</td><td>OPay press release via TechCabal, Nairametrics and Business Insider Africa <a class="ref" href="#r25">25</a> <a class="ref" href="#r26">26</a> <a class="ref" href="#r186">186</a>; The Trumpet <a class="ref" href="#r27">27</a>; Paylo <a class="ref" href="#r30">30</a>; independent restatements <a class="ref" href="#r182">182</a> <a class="ref" href="#r183">183</a>. <span class="b ii">Industry indication</span></td></tr>
+        <tr><td>Core mechanic</td><td>Both parties must have OPay accounts. They agree an amount, a purpose and an expected completion time. The seller sends a payment request; the buyer has 24 hours to pay. OPay holds the funds. The seller completes the transaction and uploads supporting information. The buyer has 7 days to review and confirm, and may extend once by 7 days. On confirmation OPay releases the funds to the seller's OPay wallet.</td><td>OPay press release <a class="ref" href="#r25">25</a> <a class="ref" href="#r26">26</a>. <span class="b ii">Industry indication</span> (company statement)</td></tr>
+        <tr><td>Disputes</td><td>The buyer may raise a dispute for non-delivery, late delivery, terms not matching, or scam, up to 15 days after confirming. Both parties have 48 hours to submit evidence. OPay reviews and "resolves the payment dispute".</td><td>OPay press release <a class="ref" href="#r25">25</a>. <span class="b ii">Industry indication</span></td></tr>
+        <tr><td>Published fee</td><td>None found. No buyer fee, seller fee or transaction limit is published in any source located.</td><td>TheRadar <a class="ref" href="#r28">28</a>. <span class="b unv">Unverified</span></td></tr>
+        <tr><td>Published terms</td><td>No Shield Pay-specific terms were found on OPay's own domain. The general wallet terms contain no Shield Pay fee schedule. <a class="ref" href="#r33">33</a></td><td><span class="b unv">Unverified</span></td></tr>
+        <tr><td>API or marketplace integration</td><td>OPay's merchant documentation lists checkout and cashier, bank and wallet transfers, order status queries and POS integration. Order queries return split and settlement fields for ordinary payments. <strong>No Shield Pay endpoint is listed.</strong> <a class="ref" href="#r31">31</a> <a class="ref" href="#r32">32</a></td><td><span class="b vf">Verified</span> (absence in the documentation as read)</td></tr>
+        <tr><td>Appeal route</td><td>No appeal route beyond OPay's own decision is published. Independent reporting notes the absence of an outside appeal.</td><td>TheRadar <a class="ref" href="#r28">28</a>. <span class="b unv">Unverified</span></td></tr>
+        <tr><td>Independent commentary</td><td>Analysts quoted in independent reporting make two points: escrow works only if the referee is neutral, and a 7-day review period favours buyers and strains sellers' cash flow; one suggested automatic release if no dispute is raised within 24 to 48 hours.</td><td>TheRadar, quoting Techpoint Africa <a class="ref" href="#r28">28</a>. <span class="b ii">Industry indication</span></td></tr>
+        <tr><td>Name confusion</td><td>OPay's account-security features are named Large Transaction Shield, Nightguard and Anti-Scam Shield. No evidence was found of a merchant product named "OPay Shield" distinct from Shield Pay.</td><td>TechClout Africa <a class="ref" href="#r29">29</a>. <span class="b unv">Unverified</span> for the merchant product name</td></tr>
+        <tr><td>Regulatory status</td><td>OPay is described in its press release as a CBN-licensed and NDIC-insured digital bank. The research team did not independently verify the licence category.</td><td>OPay press release <a class="ref" href="#r26">26</a>. <span class="b unv">Unverified</span></td></tr>
+      </tbody>
+    </table>
+    <caption>Table 9.3. Shield Pay findings. "Industry indication" is used where the only source is a company statement or press coverage of it.</caption>
+  </div>
+
+  <h4>Verdict</h4>
+  <div class="callout risk">
+    <span class="ct">Required statement</span>
+    <p><strong>OPay Shield functionality and integration availability could not be independently verified.</strong></p>
+    <p>What exists is a company announcement, carried by the press, of an in-app feature for OPay account holders. There is no published fee, no published limit, no terms, no API, no marketplace integration and no appeal route. The feature requires both parties to hold OPay accounts, which excludes buyers who do not use OPay. Its 7-day review period, extendable to 14 days, delays a seller's cash by up to two weeks before any dispute window is counted. <span class="b unv">Unverified</span></p>
+  </div>
+  <p><strong>Implications for the marketplace.</strong> Shield Pay is not a rail the marketplace can build on today. It cannot be integrated (no API), cannot be priced into a unit-economic model (no fee), cannot be offered to all buyers (both parties need OPay accounts), and cannot be relied on for dispute resolution (no published appeal). It is, however, a useful signal: a large Nigerian wallet provider believes that holding payment until delivery is a problem worth solving, which supports the marketplace's thesis that trust is the binding constraint. The marketplace should watch for a published API and terms, and should design its own conditional-settlement flow so that a future OPay integration is an adapter, not a rewrite. <span class="b rec">Recommendation</span></p>
+  <p><strong>What to ask OPay directly.</strong> If the founder wishes to pursue this, the questions are precise: (1) Is there a merchant API for Shield Pay, and what is the integration path for a marketplace? (2) What are the fees and who pays them? (3) What are the transaction and daily limits? (4) Can a buyer without an OPay account pay? (5) What evidence is required from the seller, and how is delivery proven? (6) Who decides a dispute, within what time, and is there an appeal? (7) Does Shield Pay support pay on delivery or partial release? (8) What happens to the funds if the buyer never responds? (9) Is the seller protected against a buyer's refusal to confirm after delivery? (10) What is the settlement instrument for a marketplace that needs to split a payment between a seller and the platform?</p>
+
+  <h3 id="r9-pod">9.4 Pay on Delivery: design without assuming it is best</h3>
+  <p>Pay on Delivery (payment when the goods arrive) is widely expected in Nigerian online trade, but the evidence is thinner than the assumption. A small 2026 qualitative study of Nigerian online buyers found that nearly all respondents preferred pay on delivery when it was available and that none reported a problem with an order paid for on delivery; one described rejecting a counterfeit item at the door and losing nothing. The same article repeats a secondary figure that cash on delivery is about 65% of payments, which should be treated as indicative only. The study is small and not representative. <a class="ref" href="#r74">74</a> <span class="b ii">Industry indication</span></p>
+  <p>Vendor-side reporting describes the other side: fake transfer alerts, overpayment-and-refund fraud, false non-receipt claims, cloned pages and fake logistics agents. <a class="ref" href="#r76">76</a> <a class="ref" href="#r77">77</a> <a class="ref" href="#r75">75</a> These are pattern reports rather than measured rates. <span class="b ii">Industry indication</span></p>
+
+  <h4>The costs and risks of each side</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Party</th><th>With full prepayment</th><th>With pay on delivery</th></tr></thead>
+      <tbody>
+        <tr><td>Buyer</td><td>Bears the risk of non-delivery, counterfeit goods and a slow refund. Avoids cash handling and the temptation to reject at the door.</td><td>Can inspect or refuse at the door. May be asked for cash or a transfer at the door, which is itself a fraud vector (fake transfer alerts). May be charged a higher price to cover the seller's risk.</td></tr>
+        <tr><td>Seller</td><td>Cash is received early, but the seller bears the full cost of refunds, returns and chargebacks and the reputational cost of a failed delivery.</td><td>Bears the cost of failed deliveries, returns and the cash-flow gap between dispatch and payment. Cash collection at the door requires a trusted rider and creates reconciliation risk.</td></tr>
+        <tr><td>Platform or marketplace</td><td>Must operate refunds and disputes; holds no funds but must make the refund process credible.</td><td>Must reconcile cash collected by riders, manage return logistics, and absorb the cost of refused deliveries. If the platform's rider collects cash, the platform is handling money, which creates accounting, security and possibly regulatory obligations.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Options</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Option</th><th style="width:30%">How it works</th><th>Best for</th><th style="width:22%">Main risk</th></tr></thead>
+      <tbody>
+        <tr><td>A. Cash on delivery</td><td>The rider collects cash and hands it to the seller or the platform</td><td>Low-value orders, buyers with no digital payment, repeat local customers</td><td>Cash handling, reconciliation, rider security, refusal at the door</td></tr>
+        <tr><td>B. Verified payment at the door</td><td>The buyer pays by transfer to a dedicated account or by terminal at the door; the rider or the app confirms verification before handing over</td><td>Most orders where the buyer wants to see the goods first</td><td>Fake transfer alerts unless verification is server-side and instant; network coverage at the door</td></tr>
+        <tr><td>C. Deposit plus balance on delivery</td><td>The buyer pays a deposit (for example, the delivery fee or a percentage) before dispatch and the balance at the door</td><td>Higher-value orders and first-time buyers</td><td>Buyer resistance; the deposit must be refundable under clear rules</td></tr>
+        <tr><td>D. Full prepayment with conditional settlement</td><td>The buyer pays in full; a licensed partner holds the funds until delivery is confirmed, then releases them to the seller</td><td>Higher-value orders, new sellers, cross-state trade</td><td>Seller cash-flow delay; cost of the partner's fee; dispute handling</td></tr>
+        <tr><td>E. Pay at pickup</td><td>The buyer pays at a pickup station when collecting the order</td><td>Cities where pickup stations are dense; buyers who distrust delivery</td><td>Requires a station network; the platform must still verify payment before release</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="ct">Recommended default</span>
+    <p>Do not make pay on delivery the platform default, and do not ban it. Let the seller choose per order, within platform guardrails: cash on delivery is limited to orders below a value threshold and to buyers with a delivery history; first-time buyers and high-value orders use a deposit or conditional settlement; every payment at the door is verified server-side before the goods are handed over; and every refusal is recorded with a reason so that the cost of refusals is measured rather than guessed. The thresholds must be set from the pilot data in Report 16, not from this report. <span class="b rec">Recommendation</span></p>
+  </div>
+  <p><strong>What the pilot must measure.</strong> Refusal rate by option; cost per failed delivery; time from dispatch to payment; share of payments that fail verification at the door; seller cash-flow impact; buyer repeat rate by option; and the share of disputes by option. Until those numbers exist, any claim that one option is "best" is an assumption. <span class="b hyp">Hypothesis</span></p>
+
+  <h3 id="r9-lifecycle">9.5 Transaction lifecycle for a marketplace order</h3>
+  <p>The lifecycle below is the marketplace's own record of an order's money. It does not move funds; it instructs licensed partners and records their evidence. Each state has one owner, one piece of evidence that sets it, and one timeout.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:17%">State</th><th style="width:22%">Set by</th><th style="width:25%">Evidence required</th><th>Timeout and next state</th></tr></thead>
+      <tbody>
+        <tr><td>Initiated</td><td>Marketplace when the buyer checks out</td><td>Order record with an idempotency key and a payment intent</td><td>Expires after 30 minutes; the order is cancelled and stock is released</td></tr>
+        <tr><td>Authorised or collected</td><td>Payment provider, confirmed server-side</td><td>Provider reference and amount; a verified webhook or a server-side query</td><td>If the provider reports failure, the order is cancelled</td></tr>
+        <tr><td>Held by partner</td><td>Licensed partner, where conditional settlement is used</td><td>Partner's funded event and its reference</td><td>Remains until release, refund or dispute; the platform records the partner's rule</td></tr>
+        <tr><td>Dispatched</td><td>Seller or logistics provider</td><td>Waybill or tracking reference</td><td>Delivery expected by the stated date plus a grace period</td></tr>
+        <tr><td>Delivered (evidence)</td><td>Logistics provider or pickup station</td><td>Proof of delivery: signature, photo, code or station scan, with timestamp</td><td>If no evidence within the expected window, the order moves to "delivery disputed"</td></tr>
+        <tr><td>Delivery confirmed</td><td>Buyer, or automatically after a review window</td><td>Buyer confirmation, or the expiry of the review window with no dispute</td><td>Review window: 48 hours by default; longer for certain categories</td></tr>
+        <tr><td>Release instructed</td><td>Marketplace</td><td>Release instruction referencing the order and the partner's rule</td><td>Partner executes; the marketplace records the partner's confirmation</td></tr>
+        <tr><td>Settled to seller</td><td>Partner</td><td>Partner's settlement confirmation and amount</td><td>Final state for a successful order</td></tr>
+        <tr><td>Disputed</td><td>Buyer or seller</td><td>Dispute record with reason, evidence from both sides, and timestamps</td><td>Evidence window 48 hours each; decision within 5 business days</td></tr>
+        <tr><td>Refunded</td><td>Partner, on instruction</td><td>Refund confirmation and amount</td><td>Final state for a cancelled or lost order</td></tr>
+        <tr><td>Chargeback or reversal</td><td>Provider or bank</td><td>Provider's notification</td><td>Evidence must be submitted within the provider's window; the seller is debited according to the partner's rules</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 9.4. Proposed lifecycle. The timeouts are recommendations to be tested in the pilot; they are not derived from a Nigerian standard. <span class="b rec">Recommendation</span></caption>
+  </div>
+
+  <h4>Who holds the money</h4>
+  <p>The marketplace must not hold customer funds. The available structures, in the research team's assessment, are:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">Structure</th><th style="width:30%">How it works</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Licensed escrow or conditional-settlement partner</td><td>The partner collects, holds and releases under an API; the marketplace instructs and records</td><td><strong>Best fit for buyer protection.</strong> EscrowPay publishes an API, fees and webhooks, and reports that funds are held at a CBN-licensed microfinance bank. <a class="ref" href="#r44">44</a> <a class="ref" href="#r45">45</a> Due diligence is required: licence category, safeguarding arrangements, the release and dispute rules, uptime, and the commercial terms for a marketplace. <span class="b rec">Recommendation</span></td></tr>
+        <tr><td>Gateway subaccounts with delayed settlement</td><td>The gateway collects into a merchant account with subaccounts; settlement to the seller is delayed until the marketplace instructs</td><td><strong>Partial fit.</strong> Paystack's subaccount model is verified, <a class="ref" href="#r35">35</a> but a secondary analysis says it is not true escrow, release is one-directional and refunds are separate. <a class="ref" href="#r43">43</a> Monnify splits across up to five subaccounts. <a class="ref" href="#r40">40</a> The buyer-protection claim would have to be described carefully. <span class="b ii">Industry indication</span></td></tr>
+        <tr><td>Bank escrow account</td><td>A corporate bank account or a bank escrow service with a tripartite agreement</td><td><strong>Strong protection, high friction.</strong> Legal commentary describes escrow as provided by banks and fintechs under contract. <a class="ref" href="#r47">47</a> Onboarding and per-transaction administration are slow; suitable for large B2B orders rather than retail.</td></tr>
+        <tr><td>Platform holds funds itself</td><td>The marketplace collects into its own account and pays sellers later</td><td><strong>Rejected.</strong> Legal commentary says technology companies cannot hold customer funds and partner with banks for that reason; only mobile money operators may hold customer funds directly. <a class="ref" href="#r47">47</a> <a class="ref" href="#r49">49</a> It would also create accounting, tax and insolvency problems. <span class="b rec">Recommendation</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Dispute process</h4>
+  <ol>
+    <li><strong>Open.</strong> Either party opens a dispute within the review window, choosing a reason and attaching evidence. The funds remain held by the partner.</li>
+    <li><strong>Evidence.</strong> Both parties have 48 hours to add evidence: order record, chat history, waybill, proof of delivery, photos, courier status. The platform does not accept evidence outside the window except in documented cases.</li>
+    <li><strong>Decision.</strong> A platform reviewer decides within 5 business days against published rules: delivered with evidence and no defect claim within the window means release; no delivery evidence means refund; partial damage means partial release where the partner supports it. The decision is written with reasons.</li>
+    <li><strong>Execution.</strong> The platform instructs the partner to release, refund or split. The partner's confirmation is recorded.</li>
+    <li><strong>Appeal.</strong> One appeal within 7 days on new evidence only, decided by a different reviewer. There is no further appeal; the terms say so plainly.</li>
+    <li><strong>Learning.</strong> Dispute outcomes feed seller and buyer scores and the platform's rules. A seller with a sustained dispute rate above a threshold is suspended; a buyer with a sustained false-claim rate loses pay-on-delivery privileges.</li>
+  </ol>
+  <p>The rules must be published before launch, in plain language, and must match what the platform actually does. Where a partner holds the funds, the partner's rules govern the release, and the platform must say so. <span class="b rec">Recommendation</span></p>
+
+  <h4>Chargebacks and reversals</h4>
+  <ul>
+    <li>Card chargebacks can arrive weeks after settlement. The platform must be able to reconstruct the order, the delivery evidence and the buyer communications for any order for at least 180 days. <span class="b rec">Recommendation</span></li>
+    <li>Bank-transfer reversals and "mistaken transfer" claims are a different process, handled by the receiving bank. The platform cannot promise a reversal; it can promise to respond with evidence.</li>
+    <li>A provider's chargeback fee, if any, should be passed to the seller only where the seller's conduct caused it, and the rule must be in the seller agreement.</li>
+    <li>Sellers should be told, at onboarding, that a payment is never final until the chargeback window has passed, and that the platform's records are the evidence.</li>
+  </ul>
+
+  <h3 id="r9-security">9.6 Payment security controls</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Server-side verification</td><td>No payment state changes on the strength of a client redirect, a screenshot or a customer message. Only a verified webhook or a server-side query can set "collected".</td></tr>
+        <tr><td>Webhook integrity</td><td>Verify the signature on the raw request body, reject stale timestamps, process idempotently, and log unknown event types without failing.</td></tr>
+        <tr><td>One intent per order</td><td>A unique constraint ties an order to a payment intent. A second successful charge on the same order is flagged automatically for refund.</td></tr>
+        <tr><td>Reconciliation</td><td>A nightly job compares local records with each provider's transaction and settlement data. Any unmatched amount creates a ticket with a named owner.</td></tr>
+        <tr><td>Card data</td><td>The platform never stores, processes or transmits card numbers. Card payments use the provider's hosted page, SDK or terminal. This keeps the platform out of most card-data scope; the exact scope under the PCI DSS standard must be confirmed with the acquiring provider. <a class="ref" href="#r144">144</a> <span class="b unv">Unverified</span> (scope not assessed)</td></tr>
+        <tr><td>Payout safety</td><td>Changes to payout accounts require re-authentication and a cooling-off period, and notify the owner on every registered device. This is the control that prevents the most expensive fraud.</td></tr>
+        <tr><td>Least privilege</td><td>Staff who can create invoices cannot change payout accounts; staff who can refund cannot change prices; every privileged action is audited.</td></tr>
+        <tr><td>Secrets</td><td>Provider keys are stored in a secrets manager, separate per environment, rotated on a schedule and immediately on suspected compromise.</td></tr>
+        <tr><td>Testing</td><td>Every money path has automated tests for success, failure, timeout, duplicate, replay and partial failure. A malicious-client test attempts to mark an order paid without paying.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r9-decisions">9.7 Decisions required</h3>
+  <ol>
+    <li>Which payment providers are integrated in the first release (recommended: two, for redundancy and price competition)?</li>
+    <li>Does the marketplace use a licensed conditional-settlement partner from launch, or start with gateway subaccounts and add a partner after the pilot?</li>
+    <li>What is the pay-on-delivery policy at launch, and who sets the thresholds?</li>
+    <li>Is the founder willing to approach OPay, Moniepoint and the escrow providers directly for commercial and technical discussions? The research team cannot do this.</li>
+    <li>Who is accountable for payment reconciliation, and what is the daily process when a mismatch is found?</li>
+  </ol>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

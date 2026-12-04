@@ -1,0 +1,85 @@
+<section class="report" id="limitations">
+  <div class="report-kicker">Back matter</div>
+  <h2>Research limitations</h2>
+  <p class="lede">This section states what the research could not establish, where the sources conflict, and what would change the conclusions. It is deliberately specific, so that a reader can judge how much weight to put on each finding.</p>
+
+  <h3 id="lim-method">Method limitations</h3>
+  <ol>
+    <li><strong>No access to the product.</strong> The research team did not inspect the XPATSOFT-BOS codebase, the WordPress plugin, the Android application, the database, the infrastructure or any running environment. Every statement about the product's capabilities is a restatement of the brief, labelled <span class="b decl">Declared</span> or <span class="b unv">Unverified</span>. The audit in section 5.6 exists to replace this limitation with facts.</li>
+    <li><strong>No field research.</strong> No merchant, association official, logistics operator or buyer was interviewed, surveyed or observed. The Onitsha report is built from published sources and government statements; the validation programme in Report 16 is the instrument for finding out what is true on the ground. <span class="b unv">Unverified</span></li>
+    <li><strong>No access to the private development environment, the Play Console account, payment provider accounts or commercial agreements.</strong> Account type, contract terms, reserves, chargeback fees and limits could not be checked.</li>
+    <li><strong>Research date.</strong> All sources were read on or shortly before 3 December 2026. Fees, policies, prices, market figures and regulations change; several of the most consequential facts (Google Play policies, payment fees, e-invoicing timetables) are time-sensitive.</li>
+    <li><strong>Language and access.</strong> Research was conducted in English. Igbo-language sources, market publications and association documents were not consulted. Some official pages could not be retrieved (see below).</li>
+    <li><strong>No primary data from the platforms.</strong> No API was called, no sandbox was used and no competitor product was tested. Capability descriptions come from published documentation and pricing pages.</li>
+  </ol>
+
+  <h3 id="lim-unverified">What could not be verified</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">Subject</th><th style="width:40%">What is missing</th><th>How to close the gap</th></tr></thead>
+      <tbody>
+        <tr><td>OPay Shield and Shield Pay</td><td>Official terms, fee schedule, limits, API, marketplace integration, appeal route, treatment of unverified or unresponsive buyers, and whether public access has begun. OPay Shield functionality and integration availability could not be independently verified.</td><td>Direct written questions to OPay; re-check the merchant documentation for a Shield Pay endpoint; obtain the terms when they are published</td></tr>
+        <tr><td>The XPATSOFT product</td><td>Everything: what works, what is partial, what is broken, performance, security posture, tenancy model, licensing enforcement, the Android build's toolchain and target API</td><td>The two-week audit (section 5.6)</td></tr>
+        <tr><td>E-invoicing</td><td>An official page from the revenue service describing the system, the technical specification and the accredited provider list. The timetable in this document rests on two secondary sources.</td><td>Obtain the circulars and the specification from the revenue service or an accredited provider</td></tr>
+        <tr><td>PCI DSS scope</td><td>The research did not assess the platform's card-data scope under the standard. The design keeps card numbers out of the platform, but the scope depends on the providers and the integration method.</td><td>Ask each acquiring provider for a scope statement; complete a self-assessment questionnaire</td></tr>
+        <tr><td>Nigerian logistics prices</td><td>No published rate card for any courier; no intra-city or inter-city prices; no cost of failed deliveries</td><td>Request quotations for a standard basket of shipments; measure realised costs in the pilot</td></tr>
+        <tr><td>Identity verification</td><td>Cost, coverage and turnaround of verification providers; the documents a marketplace may lawfully require</td><td>Request quotations; legal review</td></tr>
+        <tr><td>Interswitch, Kora and other providers</td><td>Marketplace, escrow or split-settlement APIs were not found for these providers</td><td>Direct enquiry</td></tr>
+        <tr><td>Moniepoint and Moniebook</td><td>Whether a third-party API exists for reading terminal transactions or inventory; the hardware lease terms</td><td>Partner enquiry</td></tr>
+        <tr><td>Square, Lightspeed, QuickBooks and Xero in Nigeria</td><td>Availability and local pricing</td><td>Not needed unless the company plans to compete with them in Nigeria</td></tr>
+        <tr><td>The Anambra State and Flutterwave partnership</td><td>Whether the announced payment links, invoicing, POS and storefront services were delivered, and on what terms</td><td>Public statements from either party; direct enquiry</td></tr>
+        <tr><td>ASMATA's e-commerce platform</td><td>Whether it is operating, what it offers and who uses it</td><td>Field visit; association enquiry</td></tr>
+        <tr><td>Google Play external payments programme</td><td>The list of countries where developers may lead users outside the app. The page could not be retrieved. The user choice billing list, which was retrieved, does not include Nigeria.</td><td>Read the programme page directly; ask Google Play policy support in writing</td></tr>
+        <tr><td>Competitor feature depth</td><td>Hands-on behaviour of any competitor product, including offline behaviour, notification quality and support</td><td>Sign up for trial accounts and test the three or four most relevant products</td></tr>
+        <tr><td>Merchant willingness to pay</td><td>Everything. The prices in Report 14 are proposals.</td><td>The pilot's three-price test</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="lim-conflicts">Where the sources conflict</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">Subject</th><th style="width:40%">The conflict</th><th>How this document handles it</th></tr></thead>
+      <tbody>
+        <tr><td>Nigeria's e-commerce market size</td><td>One estimate puts the market at US$10.49 billion in 2026; another puts 2025 retail e-commerce at ₦492 billion (about US$368 million) of ₦25.4 trillion in total retail. <a class="ref" href="#r62">62</a> <a class="ref" href="#r63">63</a></td><td>Both are reported with their definitions. The difference is definitional: one includes a broader set of transactions, the other counts retail e-commerce only. Neither is used as the basis for a revenue forecast.</td></tr>
+        <tr><td>Cash on delivery share</td><td>A secondary figure of about 65% of payments is repeated in a small qualitative study. <a class="ref" href="#r74">74</a></td><td>Labelled indicative. The report does not use it to justify a pay-on-delivery default.</td></tr>
+        <tr><td>Jumia's commission</td><td>Two public pages give worked examples that disagree (6% plus VAT against 6.5% VAT-inclusive); no category table is published. <a class="ref" href="#r127">127</a></td><td>The report states that a live rate could not be established and uses the shipping cost contribution, which is published, as the verified figure.</td></tr>
+        <tr><td>Shopify pricing</td><td>An earlier reading suggested lower yearly prices; the official page fetched on the research date shows US$29, US$89, US$359 and from US$2,300 per month on yearly billing. <a class="ref" href="#r110">110</a></td><td>The fetched official page is treated as authoritative. The billing toggle should be re-checked before the figures are used in a decision.</td></tr>
+        <tr><td>CBN minimum capital for payment solution service providers</td><td>Sources give ₦100 million and ₦250 million. <a class="ref" href="#r48">48</a> <a class="ref" href="#r49">49</a> <a class="ref" href="#r50">50</a></td><td>Both are reported; the conflict is flagged for verification against the Central Bank's circulars.</td></tr>
+        <tr><td>CBN agent-banking rules</td><td>Customer and agent cash caps, geo-fencing and market-structure caps rest on one secondary source. <a class="ref" href="#r55">55</a></td><td>Labelled as secondary and relevant only if the platform ever deploys terminals or agents.</td></tr>
+        <tr><td>Flutterwave reserve and chargeback fee</td><td>A 10% rolling reserve for 180 days and a US$38 international chargeback fee are reported by one secondary source. <a class="ref" href="#r41">41</a></td><td>Labelled <span class="b unv">Unverified</span>; the merchant agreement must be read.</td></tr>
+        <tr><td>16 KB page-size deadline</td><td>Different pages give 1 November 2025, 31 May 2026 and 1 February 2027. The official guide dated 30 November 2026 says 1 February 2027 for updates. <a class="ref" href="#r12">12</a></td><td>The official guide is followed. The API 36 extension date (1 November 2026) has already passed.</td></tr>
+        <tr><td>Moniepoint's Onitsha figures</td><td>The company's study claims "more than US$5 billion per month" moved from cash to digital and "over US$2 million daily", which are inconsistent with each other. <a class="ref" href="#r80">80</a></td><td>Labelled a company marketing claim and not used as a market size.</td></tr>
+        <tr><td>Onitsha trade value</td><td>Figures of "more than US$5 billion a year" and a "US$13 billion economy" are repeated by company and state sources without audit. <a class="ref" href="#r80">80</a> <a class="ref" href="#r91">91</a></td><td>Reported as claims, with their source, and not used in any calculation.</td></tr>
+        <tr><td>Onitsha River Port and cargo shares</td><td>The 60% to 65% share of inbound cargo and the port concession date are 2020 to 2022 statements. <a class="ref" href="#r96">96</a> <a class="ref" href="#r97">97</a></td><td>Treated as dated background.</td></tr>
+        <tr><td>Freight costs</td><td>Haulage figures date from 2020 and 2023. <a class="ref" href="#r98">98</a> <a class="ref" href="#r100">100</a></td><td>Treated as background; no current cost is asserted.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="lim-would-change">What would change the conclusions</h3>
+  <ul>
+    <li><strong>The audit finds that the declared capabilities are largely absent or broken.</strong> Then the 90-day stabilisation plan becomes a build plan, the Android MVP waits for a backend that does not exist, and the January closed beta is not possible. The roadmap would be rebuilt from a later start date.</li>
+    <li><strong>The pilot shows that merchants will not record sales on a phone.</strong> Then POS-lite is the wrong form, and the product needs a different capture method before anything else is built on top of it.</li>
+    <li><strong>The pilot shows that willingness to pay is below ₦3,500.</strong> Then the subscription model needs a lower entry price with usage charges, or a different revenue base (implementation, marketplace services). The break-even table would be recalculated.</li>
+    <li><strong>Field research finds that informal credit is small or already well managed.</strong> Then the debt ledger moves from a lead feature to a supporting one, and the lead message changes.</li>
+    <li><strong>A payment provider changes its terms materially</strong> (a reserve, a fee, a settlement delay). Then the collection-cost and marketplace economics in Report 14 change, and the abstraction layer allows a switch.</li>
+    <li><strong>Google clarifies that the subscription may be sold only in-app.</strong> Then the price must absorb a 15% store fee, or the app must be repositioned as a companion to a web subscription, subject to the policy on leading users.</li>
+    <li><strong>A licensed conditional-settlement partner is not available on acceptable terms.</strong> Then the marketplace's protection promise must be reduced to what gateway subaccounts can support, and the marketing must say so.</li>
+    <li><strong>The e-invoicing timetable or specification changes.</strong> Then the compliance roadmap in Report 15 moves, and the product must not have made promises it cannot keep.</li>
+  </ul>
+
+  <h3 id="lim-standards">Standards used in this document</h3>
+  <ul>
+    <li><strong>No invented figures.</strong> Every number is either taken from a cited source, or is arithmetic on cited figures, or is a clearly labelled proposal or assumption. No market figure was generated.</li>
+    <li><strong>No invented references.</strong> Every reference entry points to a URL that the research team opened or that appeared in a search result it read. Entries that were superseded or redundant were removed from the register.</li>
+    <li><strong>Arithmetic is labelled.</strong> Naira conversions, monthly equivalents and unit-economics tables state their inputs and are not presented as published prices.</li>
+    <li><strong>Proposals are labelled.</strong> Prices, thresholds, timeouts, targets and plan structures are recommendations or hypotheses, not findings.</li>
+    <li><strong>Payment terms are used precisely.</strong> Processing, authorisation, collection, holding, escrow, conditional settlement, delivery confirmation, refunds, chargebacks and disputes are treated as distinct functions throughout (Table 9.2).</li>
+    <li><strong>Limitations are stated where they apply.</strong> Each report ends with what could not be verified.</li>
+  </ul>
+
+  <h3 id="lim-thanks">A note on what this document is</h3>
+  <p>This is a research and product blueprint prepared from public sources on 3 December 2026. It is not legal, tax or investment advice, and it is not a statement that any capability described in the brief exists or works. It is intended to be read alongside the product audit and the field programme, which will replace its hypotheses with evidence. <span class="b rec">Recommendation</span></p>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

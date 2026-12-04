@@ -1,0 +1,227 @@
+<section class="report" id="r10-marketplace">
+  <div class="report-kicker">Report 10</div>
+  <h2>B2C and B2B marketplace blueprint</h2>
+  <p class="lede">The marketplace is a second product, not a feature of the business operating system. It has a different customer (the buyer), a different economic model (a commission on completed trade) and a different risk profile (it intermediates between strangers). This report defines what is shared with XPATSOFT-BOS, what must never be shared, and how the B2C and B2B modes should be built and phased.</p>
+
+  <h3 id="r10-distinct">10.1 One company, two products</h3>
+  <p>The brief requires the marketplace to remain distinct in identity, model, user experience and commercial operations, while sharing infrastructure. The distinction is not cosmetic. A merchant who uses BOS is buying a tool to run their own business; a merchant who joins the marketplace is buying access to demand and is accepting rules about pricing, fulfilment and disputes. Mixing the two produces a product that is confusing to buyers, unfair to merchants and impossible to price.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Dimension</th><th style="width:34%">XPATSOFT-BOS</th><th>Marketplace</th></tr></thead>
+      <tbody>
+        <tr><td>Primary user</td><td>The merchant and their staff</td><td>The buyer (consumer or business) and the seller as a supplier</td></tr>
+        <tr><td>Value proposition</td><td>Run the business: sell, track money, stock, debts, staff</td><td>Trade safely: find, verify, buy, receive, resolve</td></tr>
+        <tr><td>Revenue model</td><td>Subscription, per-branch and usage fees</td><td>Commission on completed orders, fulfilment and payment fees, later promoted listings</td></tr>
+        <tr><td>Identity</td><td>XPATSOFT-BOS brand, merchant-facing</td><td>Separate marketplace brand, buyer-facing; the BOS brand should not appear in the buyer's journey</td></tr>
+        <tr><td>User experience</td><td>Dense, task-oriented, owner and staff workflows</td><td>Simple, trust-first, mobile-first shopping or procurement</td></tr>
+        <tr><td>Data owned by</td><td>The merchant</td><td>Order data is shared between buyer, seller and platform; the platform is a controller of buyer data</td></tr>
+        <tr><td>Trust model</td><td>The merchant trusts the platform with their records</td><td>Buyer and seller trust the platform to be a fair intermediary</td></tr>
+        <tr><td>Support</td><td>Product support for the merchant</td><td>Order support for both sides, dispute resolution, seller performance management</td></tr>
+        <tr><td>Commercial operations</td><td>Subscription billing, plan management</td><td>Seller onboarding and verification, category rules, commission policy, buyer protection policy, fraud and risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Shared infrastructure and the isolation rules</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18%">Shared service</th><th style="width:30%">What is shared</th><th>Isolation rule</th></tr></thead>
+      <tbody>
+        <tr><td>Authentication</td><td>One identity provider; a person can have a BOS account and a marketplace account</td><td>Separate credentials and sessions per product. A marketplace session must never grant a BOS token. Linking accounts is opt-in and revocable.</td></tr>
+        <tr><td>Payments</td><td>Provider relationships, the internal payment model, reconciliation tooling</td><td>Separate merchant accounts and provider credentials per product. A BOS merchant's payment credentials are never used for a marketplace order.</td></tr>
+        <tr><td>Notifications</td><td>The notification service, channel infrastructure and delivery tooling</td><td>Separate templates, categories and preferences. Marketplace messages to a buyer never include BOS data. A merchant's BOS notification settings do not apply to marketplace messages.</td></tr>
+        <tr><td>Security</td><td>Platform security controls, logging, incident response, vulnerability management</td><td>Separate service accounts and API scopes per product; cross-product access is denied by default and logged when explicitly granted.</td></tr>
+        <tr><td>Analytics</td><td>The analytics pipeline and reporting tools</td><td>Marketplace analytics about a seller are limited to marketplace orders. Cross-product reporting is aggregated and anonymised, or requires the merchant's explicit consent.</td></tr>
+        <tr><td>API</td><td>The API gateway, versioning and rate limiting</td><td>Separate API namespaces and scopes for BOS and marketplace; no endpoint returns BOS data to a marketplace caller.</td></tr>
+        <tr><td>Verification</td><td>Identity and business verification providers and the verification workflow</td><td>Verification facts are reused only with consent and only to the extent needed (for example, "business verified" rather than the underlying documents). Verification documents are stored once, encrypted, with access logged.</td></tr>
+        <tr><td>Licensing and entitlements</td><td>The entitlement engine</td><td>A marketplace seller plan and a BOS subscription are separate entitlements. A lapsed BOS subscription must not suspend marketplace selling, and vice versa.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 10.1. The principle: share plumbing, never data. The test for every shared service is "would a merchant be surprised that this crossed the boundary?"</caption>
+  </div>
+
+  <h4>The data boundary in detail</h4>
+  <div class="g2">
+    <div class="card tint">
+      <h4>The marketplace may receive</h4>
+      <ul>
+        <li>Product details the merchant explicitly publishes: name, description, images, price, unit, minimum order quantity</li>
+        <li>Stock availability, only if the merchant turns on stock sync, and only as a quantity or an in-stock flag</li>
+        <li>Order data for marketplace orders: items, quantities, price, delivery address, buyer contact</li>
+        <li>Fulfilment status for marketplace orders</li>
+        <li>Payout account details for marketplace settlements</li>
+        <li>Seller performance metrics computed from marketplace orders</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>The marketplace must never receive</h4>
+      <ul>
+        <li>BOS sales that did not take place on the marketplace</li>
+        <li>The merchant's customer list, purchase history or debt ledger</li>
+        <li>Staff identities, roles, activity or audit records</li>
+        <li>BOS payment credentials, provider keys or settlement data for non-marketplace payments</li>
+        <li>Customer conversations, saved replies or message content</li>
+        <li>Cost prices, margins, supplier details or purchase orders</li>
+        <li>Visitor intelligence, marketing attribution or analytics for the merchant's own channels</li>
+      </ul>
+    </div>
+  </div>
+  <p>Consent for the permitted items is explicit, granular and revocable, and every cross-product data flow is logged so that it can be audited. The boundary is enforced by separate service accounts and API scopes, not by convention. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r10-modes">10.2 Two modes, one platform</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18%">Dimension</th><th style="width:38%">B2C mode</th><th>B2B mode</th></tr></thead>
+      <tbody>
+        <tr><td>Who buys</td><td>An individual consumer</td><td>A business: retailer, distributor, institution, contractor</td></tr>
+        <tr><td>Discovery</td><td>Search, categories, recommendations, social links</td><td>Search by product and supplier, supplier directories, category lists, "request a quote" from a known supplier</td></tr>
+        <tr><td>Pricing</td><td>Fixed price per unit</td><td>Price tiers by quantity, negotiated prices, quotations, credit terms (later)</td></tr>
+        <tr><td>Minimum order</td><td>Usually one unit</td><td>Minimum order quantity per product or per supplier; minimum order value for delivery</td></tr>
+        <tr><td>Order flow</td><td>Cart, checkout, pay, delivery</td><td>Enquiry or RFQ, quotation, negotiation, purchase order or order confirmation, delivery, invoice, payment</td></tr>
+        <tr><td>Payment</td><td>Prepayment with protection, or pay on delivery under rules</td><td>Verified transfer, pay on delivery after inspection, conditional settlement, later credit terms through a licensed partner</td></tr>
+        <tr><td>Logistics</td><td>Parcel delivery, pickup stations</td><td>Waybill, haulage, dispatch riders, cargo vans, warehouse pickup; delivery to shop premises</td></tr>
+        <tr><td>Returns</td><td>Consumer return window, refund</td><td>Inspection on delivery, rejection of defective or short supply, credit notes, replacement</td></tr>
+        <tr><td>Disputes</td><td>Non-delivery, wrong or defective item, counterfeit</td><td>Quality, quantity, specification, delivery time, documentation (waybill, invoice)</td></tr>
+        <tr><td>Unit economics</td><td>Small basket, higher frequency, higher cost per order</td><td>Large basket, lower frequency, thin margin</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 10.2. The modes share accounts, catalogue, payments, logistics and dispute tooling, but the pricing, order flow and UI differ. A B2B buyer should never be shown a consumer checkout.</caption>
+  </div>
+
+  <h3 id="r10-b2c">10.3 B2C mode</h3>
+  <h4>Buyer journey</h4>
+  <ol>
+    <li><strong>Arrive.</strong> From a seller's social media link, a marketplace search, or a shared product link. The first screen shows the item, the price including tax, the delivery fee, the estimated delivery time and the protection that applies.</li>
+    <li><strong>Check the seller.</strong> Seller name, verification level, location, time on the platform, completed orders, on-time rate, dispute rate, and reviews that only verified buyers can leave.</li>
+    <li><strong>Order.</strong> Cart with a clear total. The payment options are shown with their consequences: pay now with protection; pay on delivery (if the seller and the order qualify); pay at pickup.</li>
+    <li><strong>Pay.</strong> Through a licensed provider. Where conditional settlement applies, the buyer is told plainly that the payment is held by a licensed partner until delivery is confirmed.</li>
+    <li><strong>Track.</strong> Order status, courier and waybill reference, expected delivery date, and a direct way to contact the seller and the platform.</li>
+    <li><strong>Receive.</strong> Inspect; confirm or raise an issue within the review window. Proof of delivery is recorded.</li>
+    <li><strong>After.</strong> Release or dispute; review; return if needed.</li>
+  </ol>
+
+  <h4>Listing and catalogue rules</h4>
+  <ul>
+    <li>Every listing has: title, photos taken by the seller or the platform, category, price in naira including tax, unit, stock status, delivery options and fees, handling time, and return rules.</li>
+    <li>Prohibited categories are published and enforced: counterfeit goods, prescription medicines, weapons, currency, adult content, and anything the platform cannot verify or deliver safely. The list must be reviewed against Nigerian law by counsel before launch. <span class="b rec">Recommendation</span></li>
+    <li>Price changes are versioned. An order is always at the price shown at the time of checkout.</li>
+    <li>Counterfeit and prohibited-item detection combines seller verification, listing review for high-risk categories, buyer reports and spot checks.</li>
+  </ul>
+
+  <h4>Reviews</h4>
+  <p>Only buyers who completed an order can review it. Reviews are tied to the order, not to the seller, so a seller cannot delete a bad review but can respond once. Review text is moderated for personal data and abuse. Ratings are shown with the number of reviews and the time window, because a 5.0 from three orders is not the same as 4.6 from four hundred. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r10-b2b">10.4 B2B mode</h3>
+  <h4>Verified business accounts</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">Level</th><th style="width:34%">What is checked</th><th>What the level permits</th></tr></thead>
+      <tbody>
+        <tr><td>Registered seller</td><td>Phone number, business name, business address, bank account in the business name, identity of the owner or director</td><td>List products, receive enquiries, sell up to a value limit</td></tr>
+        <tr><td>Verified seller</td><td>Company registration, tax identification, physical address confirmation (a visit, a utility document or a video walkthrough), trade references or association membership where relevant</td><td>Higher limits, wholesale tiers, promoted listings, conditional settlement</td></tr>
+        <tr><td>Preferred seller</td><td>Sustained performance: on-time delivery, low dispute rate, accurate stock, response time</td><td>Highest limits, featured placement, lower commission</td></tr>
+        <tr><td>Registered buyer</td><td>Phone number, delivery address</td><td>Buy up to a value limit; pay on delivery subject to rules</td></tr>
+        <tr><td>Verified business buyer</td><td>Business registration or tax identification, delivery address, trade reference</td><td>Request quotations, higher limits, credit terms when they exist</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 10.3. Verification levels. The specific documents and checks must be agreed with a licensed identity-verification provider and reviewed against the Nigeria Data Protection Act, because identity documents are sensitive personal data. <a class="ref" href="#r134">134</a> <a class="ref" href="#r136">136</a> <span class="b rec">Recommendation</span></caption>
+  </div>
+  <p>One verified example shows the direction: a Nigerian escrow provider verifies users by national identification number through a third-party identity service and holds funds at a licensed microfinance bank. <a class="ref" href="#r45">45</a> The marketplace should use a comparable licensed provider rather than collecting and storing identity documents itself. The cost of verification is a real unit cost; it was not verified for this report.</p>
+
+  <h4>Wholesale pricing</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td>Price tiers</td><td>Each product has up to five quantity bands, for example 1 to 9, 10 to 49, 50 to 199, 200 and above, each with a unit price. Tiers can be hidden from retail buyers. Tiers are versioned, and an order uses the tier in force at confirmation.</td></tr>
+        <tr><td>Minimum order quantity</td><td>Per product and per supplier. A product with an MOQ cannot be added to a cart below the MOQ. A supplier-level minimum order value applies to delivery.</td></tr>
+        <tr><td>Units and packs</td><td>Carton, pack and piece with fixed conversion factors, so that a retailer can order "5 cartons" and the seller can dispatch in pieces. The invoice and waybill show both.</td></tr>
+        <tr><td>Negotiated prices</td><td>A seller may grant a named buyer a private price for a product for a period. Private prices are visible only to that buyer and are audited.</td></tr>
+        <tr><td>Quotations</td><td>A quotation is a document with line items, quantities, prices, validity period, delivery terms and payment terms. Accepting a quotation creates an order at the quoted price. Expired quotations cannot be accepted.</td></tr>
+        <tr><td>Credit terms</td><td><strong>Not in phase one.</strong> The B2B platforms that failed in Nigeria carried credit and asset risk; the marketplace should not lend. When credit is introduced, it must be through a licensed lender with the lender's own underwriting. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a> <span class="b rec">Recommendation</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Request for quotation flow</h4>
+  <ol>
+    <li><strong>Enquiry.</strong> The buyer selects products and quantities, or describes a need, and sends an RFQ to one seller or to several verified sellers in a category. The RFQ states the delivery location, the required date and any specification.</li>
+    <li><strong>Response.</strong> Each seller responds with a quotation: price per unit, MOQ, lead time, delivery terms, payment terms and validity. The platform records response time as a seller metric.</li>
+    <li><strong>Comparison.</strong> The buyer compares quotations side by side on price, lead time, seller verification level and performance. The platform does not rank by price alone.</li>
+    <li><strong>Negotiation.</strong> A short message thread on the quotation allows clarification and a revised quotation. All versions are kept.</li>
+    <li><strong>Order.</strong> The buyer accepts one quotation. The order is created at the quoted price with the quoted terms. The other quotations are closed.</li>
+    <li><strong>Fulfilment.</strong> The seller confirms stock, states the dispatch date, generates a waybill, and the logistics partner or the seller's own vehicle delivers.</li>
+    <li><strong>Inspection and acceptance.</strong> The buyer inspects on delivery and records acceptance, partial rejection or rejection with reasons and evidence. This record drives payment release or dispute.</li>
+    <li><strong>Invoice and payment.</strong> The invoice is generated with the order reference, the waybill and the tax fields required for e-invoicing. <a class="ref" href="#r137">137</a> Payment follows the agreed terms and the platform's protection rules.</li>
+  </ol>
+
+  <h3 id="r10-protection">10.5 Buyer and seller protection</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Protection</th><th>Buyer receives</th><th>Seller receives</th></tr></thead>
+      <tbody>
+        <tr><td>Payment protection</td><td>Funds are held by a licensed partner until delivery is confirmed, for orders that qualify</td><td>Funds are released on confirmation or automatically when the review window expires without a dispute</td></tr>
+        <tr><td>Delivery protection</td><td>Evidence-based delivery confirmation; refund if there is no delivery evidence</td><td>Proof of delivery protects against false non-receipt claims</td></tr>
+        <tr><td>Quality protection</td><td>Right to reject defective, counterfeit or misdescribed goods within the inspection window</td><td>Rejection requires evidence and a reason; a pattern of false claims reduces a buyer's privileges</td></tr>
+        <tr><td>Price protection</td><td>The price shown at checkout or in the accepted quotation is final</td><td>No unilateral price changes after confirmation</td></tr>
+        <tr><td>Account protection</td><td>Verification levels shown on every listing; no unverified seller above a value limit</td><td>Verified badge and higher limits; identity documents are held by the verification provider, not by the platform</td></tr>
+        <tr><td>Dispute protection</td><td>Documented process, evidence window, written decision with reasons, one appeal</td><td>The same, plus protection against claims made after the inspection window has closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Protection costs money: the partner's fee, the cost of refunds that cannot be recovered, and the staff to decide disputes. The commission must cover it. A marketplace that promises protection without pricing it will either lose money or fail to honour the promise. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r10-commercial">10.6 Commercial model</h3>
+  <p>The evidence from the market leader is sobering. Jumia's gross profit was 14.2% of gross merchandise value in the second quarter of 2026 and 13.7% in the third, on revenue of US$52 million in the second quarter, with adjusted EBITDA guidance of negative US$25 million to US$30 million for the year. <a class="ref" href="#r128">128</a> <a class="ref" href="#r127">127</a> Its public commission pages disagree with each other on worked examples, its shipping cost contribution starts at ₦400 for its own delivery and ₦650 for dropshipping, and it charges storage after 15 days. <a class="ref" href="#r127">127</a> A secondary seller guide reports category commissions of 5% to 20%, an uplift for low seller scores and a six-month exclusivity rule for its local-seller programme. <a class="ref" href="#r130">130</a> Jiji takes no commission but offers no protection or fulfilment. <a class="ref" href="#r129">129</a> In B2B, the distribution business runs on gross margins of 2% to 5%, and several funded platforms have shut, pivoted or sold assets. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a> <span class="b vf">Verified fact</span> for the Jumia figures; <span class="b ii">Industry indication</span> for the B2B margin</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Revenue line</th><th>Design</th><th>Phase</th></tr></thead>
+      <tbody>
+        <tr><td>Commission</td><td>A single, published percentage by category, charged to the seller on a completed order. No hidden logistics mark-ups. No storage fees in phase one.</td><td>Phase 1</td></tr>
+        <tr><td>Payment costs</td><td>Passed through at the provider's published rate, shown separately on the seller's statement, or absorbed into the commission.</td><td>Phase 1</td></tr>
+        <tr><td>Fulfilment service</td><td>An optional fee when the seller uses the platform's logistics partners, at a published rate card from the partner.</td><td>Phase 2</td></tr>
+        <tr><td>Seller tools</td><td>Optional paid tools (promoted listings, analytics, bulk listing tools). Kept separate from the commission so that the core trade stays simple.</td><td>Phase 3</td></tr>
+        <tr><td>Credit</td><td>None. If introduced, it is a licensed lender's product with the lender's risk.</td><td>Not planned</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Principle:</strong> one price, published, in naira, with tax shown. The platform's own research found that the market leader's public fee pages are inconsistent; the marketplace's fee page should be a single, unambiguous table that a seller can calculate with a calculator. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r10-phasing">10.7 Phasing</h3>
+  <p>The marketplace is not a January 2027 deliverable. It requires seller supply, buyer demand, logistics, dispute operations and a protection budget, none of which can be built in parallel with the BOS stabilisation and the Android MVP by the same small team. The sequence below is designed so that each phase tests one risky assumption. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:12%">Phase</th><th style="width:22%">Scope</th><th style="width:26%">What it tests</th><th>Entry condition</th></tr></thead>
+      <tbody>
+        <tr><td>0. Discovery (Q1 2027)</td><td>Field research in Onitsha and one other market: interviews with wholesalers, retailers and associations; a manual concierge pilot using WhatsApp and a spreadsheet</td><td>Whether buyers and sellers will use a platform for wholesale trade, what they pay for, and what the real fulfilment cost is</td><td>Report 16 programme approved</td></tr>
+        <tr><td>1. Verified wholesale directory and RFQ (Q2 to Q3 2027)</td><td>Two or three wholesale categories in one city. Verified sellers, product lists with tiers and MOQ, RFQ and quotations, order capture, payment by verified transfer or pay on delivery after inspection, no platform-held funds</td><td>Whether RFQ and order capture create value before any payment protection exists</td><td>At least 30 verified sellers and 100 buyers recruited through associations; dispute rules published</td></tr>
+        <tr><td>2. Protected checkout for merchants' own customers (Q4 2027)</td><td>A merchant-branded checkout that a seller can share on WhatsApp, Instagram and TikTok, with platform-grade payment protection, waybill and tracking, and a dispute process</td><td>Whether the marketplace can add value to trade that already happens, without paying for consumer acquisition</td><td>A licensed conditional-settlement partner integrated and tested; logistics aggregator integrated</td></tr>
+        <tr><td>3. Open B2C marketplace (2028)</td><td>Search and discovery for consumers, categories beyond the launch set, pickup stations, promoted listings</td><td>Whether the platform can acquire consumers at a sustainable cost</td><td>Phase 2 repeat-purchase rate and unit economics above the thresholds in Report 14</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 10.4. Phasing. Dates are indicative and depend on the outcomes of Report 16 and on the team's capacity after the Android release.</caption>
+  </div>
+  <div class="callout">
+    <span class="ct">Why phase 2 matters more than phase 3</span>
+    <p>Nigeria's online trade is dominated by social selling: buyers find sellers on WhatsApp, Instagram and TikTok and pay by transfer. <a class="ref" href="#r77">77</a> <a class="ref" href="#r90">90</a> The expensive part of a marketplace is acquiring buyers who do not already know the seller. Phase 2 makes the marketplace the protected checkout and fulfilment layer for trade that already exists, which is where the research team believes a new marketplace can win its first thousand orders without a consumer marketing budget. <span class="b hyp">Hypothesis</span></p>
+  </div>
+
+  <h3 id="r10-risks">10.8 Risks, kill criteria and what must be validated</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Early warning</th><th>Response or kill criterion</th></tr></thead>
+      <tbody>
+        <tr><td>No supply: sellers will not list</td><td>Fewer than 30 verified sellers after 8 weeks of recruitment</td><td>Stop building; return to discovery. A marketplace without supply is a directory.</td></tr>
+        <tr><td>No demand: RFQs do not convert</td><td>Fewer than 10% of RFQs result in an order after 3 months</td><td>Investigate pricing, trust and fulfilment; if unchanged after a further 3 months, stop.</td></tr>
+        <tr><td>Unit economics are negative</td><td>Contribution per order negative after logistics, payment and dispute costs for 3 consecutive months</td><td>Raise commission, renegotiate logistics, or stop. Do not subsidise indefinitely.</td></tr>
+        <tr><td>Fraud and counterfeit erode trust</td><td>Dispute rate above 5% of orders, or a single counterfeit incident in the press</td><td>Tighten verification, suspend the category, publish the action taken.</td></tr>
+        <tr><td>Dispute operations overwhelm the team</td><td>More than 20 open disputes per week per reviewer, or decisions later than 10 business days</td><td>Slow order growth; hire; simplify the rules. Never let the queue grow silently.</td></tr>
+        <tr><td>Regulatory or licensing exposure from holding funds</td><td>Any proposal to hold customer money in a platform account</td><td>Absolute red line. Use a licensed partner only.</td></tr>
+        <tr><td>The marketplace distracts from BOS and Android</td><td>BOS stabilisation milestones slip for two consecutive months</td><td>Pause marketplace work until the web track is stable.</td></tr>
+        <tr><td>Association or government relationship becomes a dependency</td><td>Onboarding is blocked by a single gatekeeper</td><td>Recruit through multiple associations and direct field agents; never rely on one relationship.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Still to be validated before any marketplace build.</strong> The legal and tax treatment of commissions and marketplace services; the identity-verification provider's cost and coverage; the conditional-settlement partner's licence category and commercial terms; the real cost of intra-city and inter-city delivery for wholesale orders; and whether wholesale buyers will accept payment protection or prefer the trust they already have. These are field and legal questions, not research questions. <span class="b unv">Unverified</span></p>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

@@ -1,0 +1,189 @@
+<section class="report" id="r14-revenue">
+  <div class="report-kicker">Report 14</div>
+  <h2>Revenue and monetisation</h2>
+  <p class="lede">This report sets out how XPATSOFT makes money, what the market's prices imply for the plan structure, and what the verified fee schedules do to the unit economics. Every price proposed here is a proposal to be tested, not a finding. Every cost that could not be verified is shown as an input to be measured.</p>
+
+  <h3 id="r14-model">14.1 Revenue model</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Line</th><th style="width:34%">What it is</th><th>Principle</th></tr></thead>
+      <tbody>
+        <tr><td>BOS subscription</td><td>A monthly or annual fee per business, with tiers by staff, branches and usage</td><td>Priced per business, not per user, so that adding staff does not punish growth</td></tr>
+        <tr><td>Usage</td><td>WhatsApp messages beyond the included allowance, extra branches, extra devices</td><td>Passed through at cost plus a stated margin, with a cap the merchant controls</td></tr>
+        <tr><td>Marketplace commission</td><td>A published percentage on completed marketplace orders, by category and mode</td><td>One rate, published, no hidden mark-ups</td></tr>
+        <tr><td>Buyer protection fee</td><td>A separately stated fee on orders that use a licensed conditional-settlement partner</td><td>Charged to the party who benefits, shown before payment</td></tr>
+        <tr><td>Fulfilment service</td><td>An optional fee when a seller uses the platform's logistics partners</td><td>At the partner's published rate card; no platform mark-up hidden in the delivery fee</td></tr>
+        <tr><td>Implementation and training</td><td>Paid onboarding for multi-branch businesses: data migration, staff training, setup</td><td>A service, not a discount; it funds the field work that makes adoption stick</td></tr>
+        <tr><td>Seller tools (later)</td><td>Promoted listings, analytics, bulk listing tools</td><td>Separate from the commission; never required to trade</td></tr>
+        <tr><td><strong>Not revenue</strong></td><td>Customer data, lending, payment float</td><td>The platform does not sell data, does not lend, and does not hold funds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r14-pricing">14.2 Pricing architecture</h3>
+  <h4>What the market charges</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Entry</th><th>Mid</th><th>Upper</th><th>Implication</th></tr></thead>
+      <tbody>
+        <tr><td>Bumpa <a class="ref" href="#r102">102</a></td><td>About ₦5,000 per month (Starter, quarterly billing)</td><td>About ₦10,000 (Pro, quarterly)</td><td>About ₦20,800 to ₦62,500 (Growth and Scale, yearly)</td><td>Naira pricing is expected; POS and barcode scanning sit behind the Growth tier</td></tr>
+        <tr><td>Moniebook <a class="ref" href="#r106">106</a></td><td>₦6,000 (Core)</td><td>₦8,500 (Pro)</td><td>Add-ons per branch and device</td><td>₦6,000 to ₦8,500 is the reference point for a serious Nigerian retail tool with payments</td></tr>
+        <tr><td>Zoho Books Nigeria <a class="ref" href="#r113">113</a> <a class="ref" href="#r114">114</a></td><td>Free (limited)</td><td>₦4,320 (Standard, monthly billing)</td><td>₦13,920 (Premium) and above</td><td>Accounting alone is priced at ₦4,320; a full operating system can justify more</td></tr>
+        <tr><td>Loyverse <a class="ref" href="#r107">107</a></td><td>Free</td><td>US$7 to US$32 per store with add-ons</td><td>US$57 per store</td><td>The free floor means basic POS cannot be the paid product</td></tr>
+        <tr><td>Shopify <a class="ref" href="#r110">110</a></td><td>US$29 (yearly billing)</td><td>US$89</td><td>US$359</td><td>At about ₦1,382 per US dollar <a class="ref" href="#r166">166</a> the entry plan is about ₦40,000 per month, which is a different segment</td></tr>
+        <tr><td>Odoo <a class="ref" href="#r117">117</a></td><td>Free (one app)</td><td>US$31.10 per user</td><td>US$61.00 per user</td><td>Per-user pricing is the pattern to avoid for micro-businesses</td></tr>
+        <tr><td>Tidio <a class="ref" href="#r121">121</a>, Smartsupp <a class="ref" href="#r123">123</a></td><td>Free (50 and 25 conversations)</td><td>US$24.17; €14 to €21</td><td>From US$300; €69 and above</td><td>Messaging tools are priced by volume, which makes cost unpredictable for a small merchant</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.1. Verified prices as published or reported at the dates cited; research date 3 December 2026. Monthly equivalents are arithmetic conversions.</caption>
+  </div>
+  <p><span class="b rf">Research finding</span> The Nigerian band for serious business software is roughly ₦4,000 to ₦10,000 per month for a single location, with a free floor. A new entrant must be cheaper than Moniebook or visibly more valuable. The research team's position is that the debt ledger, payment verification and owner exception feed are worth more than a till, but this must be demonstrated in the field before it is priced.</p>
+
+  <h4>Proposed plans</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:14%">Plan</th><th style="width:12%">Proposed price</th><th style="width:26%">Includes</th><th>Limits</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>₦0</td><td>Record sales, payment inbox with verification, customers and debt ledger, stock on hand, Today screen</td><td>Owner plus 1 staff member, 1 branch, 50 WhatsApp utility messages a month, no automation beyond receipts, no exports beyond CSV</td></tr>
+        <tr><td>Starter</td><td>₦3,500 per month</td><td>Everything in Free, plus invoices and payment links, orders, low-stock alerts, daily summary</td><td>Owner plus 2 staff, 1 branch, 100 messages</td></tr>
+        <tr><td>Business</td><td>₦7,500 per month</td><td>Everything in Starter, plus full POS (web), staff activity feed, stock counts, the eight reports, the first five automations, accountant exports</td><td>Owner plus 5 staff, 1 branch, 200 messages</td></tr>
+        <tr><td>Growth</td><td>₦15,000 per month</td><td>Everything in Business, plus 3 branches, purchase orders, batch and expiry, API access, WhatsApp debt reminders, priority support</td><td>Owner plus 15 staff, 3 branches, 500 messages</td></tr>
+        <tr><td>Multi-branch</td><td>From ₦30,000 per month</td><td>Everything in Growth, plus more branches and staff, implementation and training, a named account manager</td><td>Agreed per contract</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.2. Proposed plans. These prices are <strong>proposals for testing</strong>, not findings. <span class="b rec">Recommendation</span> The Free tier exists because the free floor set by Loyverse and the accounting vendors makes a paid-only entry hard for a new brand, and because a merchant who records sales and debts for three months is far more likely to pay. The research team could not verify the support cost of a free tier; it must be measured before the tier is made permanent.</caption>
+  </div>
+  <h4>Packaging rules</h4>
+  <ol>
+    <li><strong>Never paywall protection.</strong> Payment verification, security controls, backups, data export, account deletion and the audit trail are in every tier, including Free. A merchant who cannot verify a payment because of their plan will not trust the platform.</li>
+    <li><strong>Gate on scale and convenience, not on safety.</strong> More staff, more branches, more messages, more automation, more reports.</li>
+    <li><strong>Price per business.</strong> Staff seats are generous. A merchant who adds a staff member to the system is a better customer, not a larger invoice.</li>
+    <li><strong>Annual discount of 15% to 20%</strong>, paid by transfer. Inflation was 14.06% year on year in October 2026, <a class="ref" href="#r165">165</a> so annual pricing must be reviewed at least yearly; an annual plan at a fixed price transfers inflation risk to the platform.</li>
+    <li><strong>Usage at cost plus a stated margin, with a cap.</strong> WhatsApp messages are the clearest case (section 14.3).</li>
+    <li><strong>No feature is removed from a plan</strong> once merchants depend on it. If a change is unavoidable, it is announced at least 90 days ahead with a migration path.</li>
+  </ol>
+
+  <h4>How the subscription is collected</h4>
+  <p>Collection cost differs by rail, and for a ₦7,500 subscription the difference is material. On the verified schedules, Paystack's local rate of 1.5% plus ₦100 (waived under ₦2,500) costs ₦212.50 on ₦7,500, or 2.83%. <a class="ref" href="#r34">34</a> Monnify's 1.5% capped at ₦2,000 costs ₦112.50, or 1.5%. <a class="ref" href="#r39">39</a> Both add 7.5% VAT to the fee. Card penetration is limited and bank transfer is the dominant online payment method, <a class="ref" href="#r63">63</a> so the subscription flow should offer transfer and USSD first. Whether either provider supports recurring collection by mandate was not verified and must be confirmed before the billing design is fixed. <span class="b unv">Unverified</span></p>
+  <p><strong>Google Play.</strong> If the subscription is ever sold inside the Android app, Google Play billing is required for cloud and business software, <a class="ref" href="#r7">7</a> and the service fee is 15% on the first US$1 million of annual earnings. <a class="ref" href="#r8">8</a> User choice billing is not available for Nigerian users. <a class="ref" href="#r185">185</a> The first release therefore sells nothing in the app (Report 7). When in-app purchase is added, a plan priced at ₦7,500 would net about ₦6,375 after a 15% fee, before the cost of the Play billing integration. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r14-economics">14.3 Unit economics</h3>
+  <p>The models below are arithmetic on verified fee schedules and clearly stated assumptions. They are not forecasts. Inputs marked <em>assumed</em> were not verified and must be replaced with measured values.</p>
+
+  <h4>Cost of WhatsApp messages</h4>
+  <p>At the published Nigerian rate of US$0.0067 per delivered utility message <a class="ref" href="#r162">162</a> and an exchange rate of about ₦1,382 per US dollar, <a class="ref" href="#r166">166</a> a utility message costs about ₦9.26. A marketing message at US$0.0516 costs about ₦71.31.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Utility messages per month</th><th>Cost at about ₦9.26 each</th><th>Share of a ₦7,500 plan</th><th>Comment</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>₦463</td><td>6.2%</td><td>A quiet shop: receipts and a few reminders</td></tr>
+        <tr><td>200</td><td>₦1,852</td><td>24.7%</td><td>A busy shop: order updates, invoices, debt reminders</td></tr>
+        <tr><td>500</td><td>₦4,630</td><td>61.7%</td><td>Unsustainable inside the plan price</td></tr>
+        <tr><td>1,000</td><td>₦9,260</td><td>123.5%</td><td>Loss-making: the messages cost more than the plan</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.3. This is the single most important pricing insight in the report: message volume must be capped and charged, not bundled generously. The proposed allowances (50, 100, 200, 500) are set so that the included cost stays under about a quarter of the plan price. <span class="b rf">Research finding</span></caption>
+  </div>
+
+  <h4>BOS contribution per merchant</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Line</th><th>Business plan, 200 messages</th><th>Business plan, 100 messages</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Average revenue per merchant</td><td>₦7,500</td><td>₦7,500</td><td>Proposed price</td></tr>
+        <tr><td>Less collection fee (Monnify 1.5%)</td><td>−₦112.50</td><td>−₦112.50</td><td>Verified schedule <a class="ref" href="#r39">39</a></td></tr>
+        <tr><td>Less WhatsApp utility messages</td><td>−₦1,852</td><td>−₦926</td><td>Verified rate <a class="ref" href="#r162">162</a> at ₦1,382 per US dollar <a class="ref" href="#r166">166</a></td></tr>
+        <tr><td>Less infrastructure per tenant</td><td>−₦800</td><td>−₦800</td><td><em>Assumed</em>; must be measured</td></tr>
+        <tr><td>Less support</td><td>−₦1,000</td><td>−₦1,000</td><td><em>Assumed</em>: half a ticket a month at ₦2,000 a ticket</td></tr>
+        <tr><td><strong>Contribution per merchant</strong></td><td><strong>₦3,735.50 (49.8%)</strong></td><td><strong>₦4,661.50 (62.2%)</strong></td><td>Arithmetic</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.4. Excludes VAT on fees, customer acquisition cost, churn, bad debt and the cost of the free tier. The two assumed lines are the ones to measure first: they are 24% of revenue in this model.</caption>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Monthly fixed cost (team, office, tools, compliance)</th><th>Merchants needed at ₦3,735.50 contribution</th><th>Merchants needed at ₦4,661.50 contribution</th></tr></thead>
+      <tbody>
+        <tr><td>₦2,000,000</td><td>536</td><td>429</td></tr>
+        <tr><td>₦5,000,000</td><td>1,339</td><td>1,073</td></tr>
+        <tr><td>₦10,000,000</td><td>2,677</td><td>2,145</td></tr>
+        <tr><td>₦20,000,000</td><td>5,354</td><td>4,291</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.5. Break-even arithmetic. The fixed-cost levels are inputs, not estimates; the founder should substitute the real monthly cost. The conclusion is that a subscription business of this kind needs between several hundred and a few thousand paying merchants to cover a small team's fixed costs, which is a multi-year sales problem, not a launch problem.</caption>
+  </div>
+
+  <h4>Marketplace contribution per order</h4>
+  <p>Payment and protection costs are verifiable, and they are large relative to a commission. On Paystack's schedule a ₦25,000 order costs ₦475 to collect (1.5% plus ₦100), and on a ₦250,000 order the fee is capped at ₦2,000. <a class="ref" href="#r34">34</a> EscrowPay's schedule charges 1.5% on the first ₦250,000 plus ₦150 to receive, and ₦40 or ₦70 to pay out. <a class="ref" href="#r44">44</a></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Scenario</th><th>Order value</th><th>Commission</th><th>Collection cost</th><th>Protection cost</th><th>Contribution before logistics, disputes and support</th></tr></thead>
+      <tbody>
+        <tr><td>B2C small, gateway only</td><td>₦10,000</td><td>8% = ₦800</td><td>₦250</td><td>None</td><td>₦550 (69% of commission)</td></tr>
+        <tr><td>B2C typical, gateway only</td><td>₦25,000</td><td>8% = ₦2,000</td><td>₦475</td><td>None</td><td>₦1,525 (76%)</td></tr>
+        <tr><td>B2C typical, with protection</td><td>₦25,000</td><td>8% = ₦2,000</td><td>₦475</td><td>₦525 to receive, ₦40 to pay out</td><td>₦960 (48%)</td></tr>
+        <tr><td>B2B, gateway only</td><td>₦250,000</td><td>2% = ₦5,000</td><td>₦2,000 (cap)</td><td>None</td><td>₦3,000 (60%)</td></tr>
+        <tr><td>B2B, with protection paid by the platform</td><td>₦250,000</td><td>2% = ₦5,000</td><td>₦2,000</td><td>₦3,900 to receive, ₦70 to pay out</td><td><strong>−₦970 (negative)</strong></td></tr>
+        <tr><td>B2B, with protection paid by the buyer</td><td>₦250,000</td><td>2% = ₦5,000</td><td>₦2,000</td><td>Paid by the buyer: ₦3,970</td><td>₦3,000 (60%)</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.6. Commission rates of 8% for B2C and 2% for B2B are illustrative. Excludes VAT on fees, logistics, verification, disputes, refunds, fraud and support. <span class="b rf">Research finding</span> Protection is expensive relative to a commission: at 2% it turns a B2B order negative.</caption>
+  </div>
+  <div class="callout">
+    <span class="ct">Three conclusions from the arithmetic</span>
+    <ol>
+      <li><strong>Price protection separately.</strong> The party who benefits from protection should pay for it, and the fee should be shown before payment. A "free protection" promise is a subsidy that the commission cannot carry on thin B2B margins.</li>
+      <li><strong>Use protection selectively.</strong> Apply conditional settlement above a value threshold and for new buyers or sellers; use gateway subaccounts with clear rules for low-value orders. The threshold must come from the pilot's dispute data.</li>
+      <li><strong>In B2B, monetise software and services, not commission.</strong> Distribution margins of 2% to 5% leave no room for a platform commission on top. <a class="ref" href="#r131">131</a> The B2B marketplace should earn from seller subscriptions, fulfilment services and a small commission, and it should say so plainly.</li>
+    </ol>
+    <p><span class="b rec">Recommendation</span></p>
+  </div>
+
+  <h4>What must be measured</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Input</th><th>Why it matters</th><th>How to obtain it</th></tr></thead>
+      <tbody>
+        <tr><td>Willingness to pay</td><td>Determines the plan prices and the Free tier's role</td><td>Pilot pricing tests in Report 16: three price points, real payment, not surveys</td></tr>
+        <tr><td>Support cost per merchant and per ticket</td><td>Second-largest variable cost in the BOS model</td><td>Helpdesk tracking from day one</td></tr>
+        <tr><td>Infrastructure cost per tenant</td><td>Assumed at ₦800; could be higher or lower</td><td>Cloud bills divided by active tenants, monthly</td></tr>
+        <tr><td>Churn and retention by plan</td><td>Determines lifetime value and the break-even horizon</td><td>Cohort tracking from the first paying merchant</td></tr>
+        <tr><td>Customer acquisition cost</td><td>Determines whether field sales or digital acquisition is viable</td><td>Track spend and time per acquired merchant by channel</td></tr>
+        <tr><td>Average order value by mode</td><td>Drives marketplace economics</td><td>Marketplace phase 1 data</td></tr>
+        <tr><td>Dispute rate and cost per dispute</td><td>Determines whether protection is sustainable</td><td>Dispute records with time and outcome</td></tr>
+        <tr><td>Logistics cost per delivered order</td><td>The largest unknown in the marketplace model</td><td>Live quotes and realised costs (Report 11)</td></tr>
+        <tr><td>Verification cost per user</td><td>Onboarding cost for the marketplace</td><td>Provider quotation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r14-risks">14.4 Commercial risks</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Effect</th><th>Response</th></tr></thead>
+      <tbody>
+        <tr><td>Foreign-currency inputs</td><td>WhatsApp messages, cloud infrastructure and any dollar-priced tool rise with the exchange rate; the naira was about ₦1,382 per US dollar on 3 December 2026 and the parallel rate about ₦1,457 <a class="ref" href="#r166">166</a></td><td>Review prices at least annually; keep a buffer in usage pricing; avoid fixed naira prices for high-usage plans</td></tr>
+        <tr><td>Inflation</td><td>Headline inflation was 14.06% in October 2026, with food inflation at 19.13% <a class="ref" href="#r165">165</a>; merchants' own margins are squeezed, which makes software a harder sell</td><td>Lead with recovered money and avoided losses, not with features; keep the entry price low</td></tr>
+        <tr><td>Cost of capital</td><td>The Monetary Policy Rate was 23% <a class="ref" href="#r166">166</a>; a long payback period is expensive</td><td>Shorten the path to revenue: paid onboarding services and the Business plan first</td></tr>
+        <tr><td>Free tier support burden</td><td>Free users generate support cost without revenue</td><td>Self-service documentation, in-app guidance, community; measure the cost before making the tier permanent</td></tr>
+        <tr><td>Discounting pressure</td><td>Field sales discount to close deals, eroding the price band</td><td>Published prices; discounts only for annual payment or multi-branch contracts, with approval</td></tr>
+        <tr><td>Channel conflict with partners</td><td>A partner that resells BOS or supplies payments may see the marketplace as a competitor</td><td>Clear product separation; partner programme with defined boundaries</td></tr>
+        <tr><td>Marketplace subsidy trap</td><td>Free delivery and free protection used to win volume</td><td>Every subsidy has a named budget, an end date and a success measure</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r14-roadmap">14.5 Revenue roadmap</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Period</th><th>Revenue focus</th><th>Target (hypothesis, to be revised)</th></tr></thead>
+      <tbody>
+        <tr><td>Q1 to Q2 2027</td><td>Paid pilot: 20 to 40 merchants on Starter and Business, with implementation fees where a multi-branch setup is involved</td><td>First ₦1 million in monthly recurring revenue; a measured support cost; a validated price</td></tr>
+        <tr><td>Q3 to Q4 2027</td><td>Repeatable field sales in Onitsha and one other city; annual plans; marketplace phase 1 with a small commission</td><td>200 to 400 paying merchants; churn under 5% a month; first marketplace orders</td></tr>
+        <tr><td>2028</td><td>Growth and Multi-branch plans; marketplace phase 2 with protection fees and fulfilment services; partner channel</td><td>1,000 or more paying merchants; marketplace contribution positive per order</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 14.7. Targets are hypotheses for planning, not commitments. <span class="b hyp">Hypothesis</span></caption>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

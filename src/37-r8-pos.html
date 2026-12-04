@@ -1,0 +1,148 @@
+<section class="report" id="r8-pos">
+  <div class="report-kicker">Report 8</div>
+  <h2>Point of sale and inventory blueprint</h2>
+  <p class="lede">The counter is already contested. Moniebook sells a terminal with payments, inventory and staff controls for ₦6,000 to ₦8,500 a month, and Loyverse gives away a capable till for free. XPATSOFT-BOS should not try to beat them at the till. It should be the system that sits above every till, terminal and payment rail, keeps the stock and debt records true, and gives the owner the exceptions that no till shows.</p>
+
+  <h3 id="r8-position">8.1 Strategic position</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>What it means</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Compete head-on for the till</td><td>Build a full POS with hardware support, printing, cash drawer and card acceptance</td><td><strong>Rejected.</strong> Hardware, acquiring and support costs are high; incumbents bundle payments; the owner's problem is not the till. <span class="b rec">Recommendation</span></td></tr>
+        <tr><td>Ignore POS</td><td>Leave counter sales to other products and capture only online orders</td><td><strong>Rejected.</strong> Counter sales are the majority of most merchants' revenue; without them the Today screen, stock and debt data are incomplete.</td></tr>
+        <tr><td>Own the record, integrate the rails</td><td>A reliable web POS and an Android POS-lite that record sales and stock; accept that card acceptance happens on existing terminals; import or reconcile those transactions</td><td><strong>Recommended.</strong> The merchant keeps their terminal and their acquirer; XPATSOFT-BOS becomes the place where every sale, payment, stock movement and debt is reconciled. <span class="b rec">Recommendation</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two practical consequences follow. First, the product must be able to record a sale that was paid on someone else's terminal, with a reference that can be reconciled later. Second, the product should treat Moniepoint, OPay, PalmPay, Paystack, Flutterwave and Monnify as partners and integration targets, not enemies. The existing OPay merchant documentation already exposes a POS Integration surface alongside checkout, transfers and order queries. <a class="ref" href="#r31">31</a></p>
+
+  <h3 id="r8-spec">8.2 Point-of-sale functional specification</h3>
+  <h4>Sale flow</h4>
+  <ol>
+    <li><strong>Start.</strong> Staff member signs in to a till or device, selects the branch, and opens a shift (optional cash float entry).</li>
+    <li><strong>Build the basket.</strong> Search by name, SKU or barcode; scan with a camera or a USB or Bluetooth scanner; adjust quantity; apply a line or basket discount within the user's limit; select a customer (required for credit sales).</li>
+    <li><strong>Take payment.</strong> Choose one or more forms: cash, bank transfer, card or terminal, online gateway, credit. For split payment, allocate amounts across forms; the sale completes only when the allocated amounts equal the total. For card or terminal payments, record the terminal reference; the payment state is "pending reconciliation" until confirmed.</li>
+    <li><strong>Complete.</strong> The server creates the sale, the payment records, the stock movements and the receipt in one transaction. The receipt is displayed and can be printed or shared.</li>
+    <li><strong>After the sale.</strong> Returns, refunds, voids and exchanges are separate documents that reference the original sale. None of them edits the original.</li>
+  </ol>
+
+  <h4>Rules that prevent the common failures</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">Rule</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td>Idempotency</td><td>Every sale submission carries a client-generated key. A repeat submission returns the original sale. The till disables the "complete" button until the server responds or the sale is queued offline.</td></tr>
+        <tr><td>Sequential receipts</td><td>Receipt numbers are issued by the server per business and branch and are never reused. Offline sales receive a provisional number that is replaced at sync, with both numbers shown on the receipt record.</td></tr>
+        <tr><td>Price authority</td><td>The server is authoritative for price, tax and discount limits. A client cannot submit a price below the allowed floor; a manager can authorise an exception with a reason that is audited.</td></tr>
+        <tr><td>Discount limits</td><td>Per-role maximum discount percentage and maximum absolute amount. Above the limit, a manager authorises by entering their credentials or approving on their own device.</td></tr>
+        <tr><td>Credit sales</td><td>Require a customer. Create a debt ledger entry in the same transaction as the sale. Show the customer's current balance and overdue status before the sale is completed. An owner-set credit limit can warn but should not hard-block without the owner's explicit choice.</td></tr>
+        <tr><td>Part payment</td><td>Creates a sale with a balance; the balance is a debt entry. The receipt states the amount paid and the balance.</td></tr>
+        <tr><td>Refunds and voids</td><td>Require a reason and a role with refund permission. Refunds are paid through the original rail where possible; cash refunds from the drawer are recorded against the shift. A void is allowed only before the shift is closed, and is shown as a void, never as a deletion.</td></tr>
+        <tr><td>Returns and exchanges</td><td>Reference the original sale and line. Stock is returned through a movement with the reason "customer return". An exchange is a return plus a new sale, linked.</td></tr>
+        <tr><td>Negative stock</td><td>Default policy: allow the sale and flag the product as "oversold" for the owner, because blocking a sale in a busy shop costs more than a stock correction. Owners who prefer a hard block can enable it per business. <span class="b rec">Recommendation</span></td></tr>
+        <tr><td>Offline sales</td><td>Cash sales may be queued. Any payment that is not cash is recorded as unverified. The receipt prints "payment pending verification" for those sales.</td></tr>
+        <tr><td>Shift close</td><td>The cashier counts the cash; the system shows recorded cash sales, cash refunds and the float; the variance is recorded with the counter's identity. A variance above the owner's threshold notifies the owner.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Hardware</h4>
+  <p>The product should run on the hardware merchants already own: an Android phone, a tablet, or a laptop with a browser. Printing is through the browser's print dialog to a 58 mm or 80 mm thermal printer where the operating system supports it. Direct ESC/POS control through WebUSB or Web Bluetooth depends on the browser and device and must be tested on the models merchants actually use; it should not be a launch dependency. <span class="b rec">Recommendation</span></p>
+  <div class="callout warn">
+    <span class="ct">Not researched</span>
+    <p>The research team did not obtain verified prices or availability for POS hardware (tablets, thermal printers, barcode scanners, cash drawers) in Nigeria. Any hardware recommendation or bundled offer must be based on a current quotation, not on this report. The same applies to Moniebook's hardware lease terms beyond the monthly software prices that were verified. <a class="ref" href="#r106">106</a></p>
+  </div>
+
+  <h3 id="r8-inventory">8.3 Inventory blueprint</h3>
+  <h4>Model</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Entity</th><th>Key fields and rules</th></tr></thead>
+      <tbody>
+        <tr><td>Product</td><td>Name, SKU, barcode, category, unit of measure, selling price, cost price, tax rate, status. Prices are stored as integers in kobo. A product can be tracked or untracked (for example, a service or a loose item sold by weight).</td></tr>
+        <tr><td>Variant</td><td>Size, colour, pack size. A variant has its own SKU, barcode and stock. Variants are optional; most micro-merchants should start with simple products.</td></tr>
+        <tr><td>Unit and pack conversion</td><td>Carton, pack and piece with conversion factors, so that a wholesaler can sell a carton and record stock in pieces. Conversions are fixed per product and versioned.</td></tr>
+        <tr><td>Stock location</td><td>Branch, shop floor, store room, van. Transfers between locations are movements with a transit state.</td></tr>
+        <tr><td>Stock movement</td><td>Immutable ledger entry: product, location, quantity delta, reason (sale, return, purchase, adjustment, count, transfer, damage, internal use), reference document, actor, time. The on-hand figure is the sum of movements.</td></tr>
+        <tr><td>Supplier</td><td>Name, contact, lead time, payment terms, products supplied, last price paid.</td></tr>
+        <tr><td>Purchase order and goods received</td><td>Ordered, received and invoiced quantities are separate, so that short deliveries and price differences are visible. Receiving creates stock movements and updates cost.</td></tr>
+        <tr><td>Reorder point</td><td>Per product and location: minimum level, reorder quantity, preferred supplier. The default is a simple minimum; a suggested reorder quantity based on recent sales is an upgrade for products with steady demand.</td></tr>
+        <tr><td>Stock count</td><td>A count session freezes the expected quantity, records the counted quantity and produces a variance that an owner or manager approves. Approval creates an adjustment movement with the reason "count variance".</td></tr>
+        <tr><td>Batch and expiry</td><td>Optional per product: batch number, expiry date, quantity. Sales consume the earliest expiry first. Expiry alerts at 30 and 7 days. Priority P2; it matters for food, cosmetics and pharmaceuticals, and Moniebook already markets expiry tracking. <a class="ref" href="#r105">105</a></td></tr>
+        <tr><td>Valuation</td><td>Weighted average cost as the default, because it is the simplest to explain and to reconcile; first-in-first-out as an option for businesses that need it. The method is set per business and cannot be changed after the first transaction without a migration.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Inventory accuracy</h4>
+  <p>Inventory accuracy is a behaviour, not a feature. The product should make counting easy and make discrepancies visible:</p>
+  <ul>
+    <li><strong>Rolling counts.</strong> Each week, the system proposes the 20 products with the highest value or the most movements for a count. Full counts are scheduled monthly or quarterly for small shops.</li>
+    <li><strong>Variance reporting.</strong> Variance by product, category, branch and staff member, in quantity and value, with a trend.</li>
+    <li><strong>Reason codes.</strong> Damage, expiry, theft suspected, internal use, sample, data entry error, supplier short delivery. Reason codes make patterns visible.</li>
+    <li><strong>Target.</strong> A stock accuracy of 98% by value for tracked products within 90 days of onboarding. <span class="b rec">Recommendation</span></li>
+  </ul>
+
+  <h3 id="r8-data">8.4 Data model sketch</h3>
+  <p>The following is a conceptual model for the core tables. It is a starting point for the engineering team, not a final schema. Every table carries the tenant identifier and creation and update timestamps; money is stored as an integer in the currency's minor unit. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Table</th><th>Important columns</th><th>Constraints and indexes</th></tr></thead>
+      <tbody>
+        <tr><td><code>products</code></td><td>id, tenant_id, name, sku, barcode, category_id, unit, price, cost, tax_rate, tracked, status</td><td>Unique (tenant_id, sku); index (tenant_id, barcode); index (tenant_id, name) for search</td></tr>
+        <tr><td><code>stock_movements</code></td><td>id, tenant_id, product_id, location_id, qty_delta, reason, ref_type, ref_id, actor_id, created_at</td><td>Append-only; index (tenant_id, product_id, location_id, created_at); no updates or deletes</td></tr>
+        <tr><td><code>stock_balances</code></td><td>tenant_id, product_id, location_id, qty, updated_at</td><td>Cached balance; recomputed nightly and compared with the ledger</td></tr>
+        <tr><td><code>sales</code></td><td>id, tenant_id, branch_id, receipt_no, customer_id, status, subtotal, discount, tax, total, created_by, created_at, idempotency_key</td><td>Unique (tenant_id, branch_id, receipt_no); unique (tenant_id, idempotency_key)</td></tr>
+        <tr><td><code>sale_lines</code></td><td>sale_id, product_id, qty, unit_price, discount, tax, line_total</td><td>Foreign key to sales; index on product_id for movement history</td></tr>
+        <tr><td><code>payments</code></td><td>id, tenant_id, sale_id or invoice_id, rail, amount, currency, state, provider, provider_ref, verified_at, verified_by</td><td>Unique (tenant_id, provider, provider_ref); index (tenant_id, state)</td></tr>
+        <tr><td><code>ledger_entries</code></td><td>id, tenant_id, customer_id, type (debit or credit), amount, ref_type, ref_id, created_at, reverses_id</td><td>Append-only; balance is the sum; index (tenant_id, customer_id, created_at)</td></tr>
+        <tr><td><code>shifts</code></td><td>id, tenant_id, branch_id, opened_by, opened_at, closed_by, closed_at, float, counted_cash, variance</td><td>One open shift per till at a time</td></tr>
+        <tr><td><code>audit_log</code></td><td>id, tenant_id, actor_id, action, entity_type, entity_id, before, after, reason, ip, device_id, created_at</td><td>Append-only; index (tenant_id, entity_type, entity_id)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r8-integrations">8.5 Integration with existing terminals and competitors</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>What is verified</th><th>What is not verified</th><th>Recommended approach</th></tr></thead>
+      <tbody>
+        <tr><td>OPay merchant API</td><td>The documentation lists checkout or cashier, bank and wallet transfers, order status queries and a POS Integration surface; order queries return split and settlement fields. <a class="ref" href="#r31">31</a> <a class="ref" href="#r32">32</a></td><td>Whether POS Integration supports third-party software, its onboarding requirements and its fees</td><td>Apply for merchant API access and evaluate POS Integration as a way to ingest terminal transactions. Treat as a partnership conversation.</td></tr>
+        <tr><td>Moniepoint and Moniebook</td><td>Moniebook's software prices and its feature set (inventory with reorder and expiry, staff roles, multi-branch, offline mode, credit sales). <a class="ref" href="#r105">105</a> <a class="ref" href="#r106">106</a></td><td>Whether Moniepoint exposes an API for third-party software to read terminal transactions or inventory</td><td>Ask for a partner or data-access arrangement. Until then, merchants record terminal sales in BOS with the terminal reference, and reconcile against the Moniepoint statement.</td></tr>
+        <tr><td>PalmPay and other terminals</td><td>Nothing verified</td><td>API availability</td><td>Same manual reference-and-reconcile approach until an integration exists.</td></tr>
+        <tr><td>Paystack, Flutterwave, Monnify</td><td>Public pricing, split and subaccount models and country availability. <a class="ref" href="#r34">34</a> <a class="ref" href="#r35">35</a> <a class="ref" href="#r37">37</a> <a class="ref" href="#r39">39</a> <a class="ref" href="#r40">40</a></td><td>Whether any of them offers a terminal product in Nigeria with a third-party API</td><td>Use for online and payment-link flows; see Report 9.</td></tr>
+        <tr><td>Loyverse and other software POS</td><td>Loyverse's free core and add-on prices. <a class="ref" href="#r107">107</a></td><td>Export formats and API limits</td><td>Offer a CSV import for merchants migrating from another till, mapped to products and customers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r8-kpi">8.6 Measures of success and acceptance tests</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Measure</th><th>Target</th><th>Acceptance test</th></tr></thead>
+      <tbody>
+        <tr><td>Sale completion time</td><td>Under 20 seconds for a three-item cash sale on a mid-range device</td><td>Timed test on a 3G profile and offline</td></tr>
+        <tr><td>Duplicate sales</td><td>Zero</td><td>Double-tap, retry and offline replay tests</td></tr>
+        <tr><td>Receipt number continuity</td><td>No gaps other than documented voids</td><td>Nightly check of the sequence per branch</td></tr>
+        <tr><td>Cash variance</td><td>Recorded for 100% of shifts; variance under 1% of cash sales for a well-run shop</td><td>Shift-close test with deliberate variance</td></tr>
+        <tr><td>Stock accuracy</td><td>98% by value for tracked products within 90 days</td><td>Rolling count results</td></tr>
+        <tr><td>Reconciliation</td><td>100% of terminal and online payments matched to a sale or flagged within 24 hours</td><td>Daily reconciliation job report</td></tr>
+        <tr><td>Staff exception visibility</td><td>100% of discounts above the limit, voids and refunds appear in the owner's feed within 60 seconds</td><td>End-to-end test with notification</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r8-sequence">8.7 Build sequence</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Scope</th><th>Why this order</th></tr></thead>
+      <tbody>
+        <tr><td>P0 (with the MVP)</td><td>Sale with cash, transfer (unverified), terminal reference and credit; discounts with limits; receipts; returns and refunds with reasons; stock movements on sale; Android POS-lite with offline queue; shift close with variance</td><td>These are the minimum for the Today screen, debt ledger and stock to be true</td></tr>
+        <tr><td>P1</td><td>Split payments; part payments; exchanges; stock in and out with suppliers; stock count with variance approval; purchase orders and goods received; multi-location stock</td><td>Needed by shops with staff and by wholesalers</td></tr>
+        <tr><td>P2</td><td>Barcode scanner hardware support; direct thermal printing; batch and expiry; serial numbers; pack and unit conversions beyond a single level; suggested reorder quantities</td><td>Needed by specific verticals; each adds support burden</td></tr>
+        <tr><td>P3 (conditional)</td><td>Terminal transaction ingestion through partner APIs; customer-facing display; kitchen or order screens</td><td>Depends on partner agreements that do not yet exist</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

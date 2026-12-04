@@ -1,0 +1,108 @@
+<section class="report" id="r1-exec">
+  <div class="report-kicker">Report 1</div>
+  <h2>Executive research summary</h2>
+  <p class="lede">XPATSOFT-BOS should become the operating system for owner-operated businesses in cash-and-transfer economies: the place where a merchant's money, stock, debts and customer conversations are recorded, verified and turned into timely decisions on an Android phone. The first Android release should be a small, notification-first command centre built around verified payments, sales capture, customer debts and stock. The marketplace should start as a wholesale catalogue and order-routing layer for Onitsha, not as a consumer super-app.</p>
+
+  <h3 id="r1-understanding">1.1 Project understanding</h3>
+  <p>XPATSOFT INNOVATION is building two products that must remain commercially and architecturally distinct. XPATSOFT-BOS is a business operating system for many kinds of business, delivered today as a WordPress plugin and being restructured into a reliable web application, with a separate native Android application under development. The marketplace is a separate B2C and B2B commerce business that may share selected infrastructure but must not gain access to confidential merchant data held inside BOS. The company wants a globally downloadable Android application on Google Play in January 2027 and intends to validate the product with real merchants in Onitsha, Anambra State.</p>
+  <p>The research team treated every capability listed in the brief as declared rather than proven. The conclusions below therefore rest on market, regulatory, payment and competitive evidence, and on the structure of the product as described, not on an inspection of code or a running system.</p>
+
+  <h3 id="r1-findings">1.2 Ten findings that should shape the next twelve months</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:4%">#</th><th style="width:44%">Finding</th><th>Evidence and implication</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>A January 2027 production release is not achievable; the binding constraints are the unverified state of the product and the Google Play closed test.</strong></td>
+          <td><span class="b vf">Verified fact</span> Personal developer accounts created after 13 November 2023 must run a closed test with at least 12 testers opted in continuously for at least 14 days before they can apply for production access; review "usually takes seven days or less, but can occasionally take longer"; Google may require continued testing for low engagement. <a class="ref" href="#r1">1</a> New apps and updates must also target API 36, and 16 KB page-size support becomes a blocking condition for updates on 1 February 2027. <a class="ref" href="#r2">2</a> <a class="ref" href="#r12">12</a> <span class="b rf">Research finding</span> As of the research date the audit of the product has not started, the Android app's state is unverified and the backend API contract does not exist, so a release-ready build by mid-December is not realistic. The plan is a January closed beta and a spring production release (Report 17). Organisation accounts and older personal accounts are outside the closed-test rule, which must be checked in Play Console. <a class="ref" href="#r23">23</a></td></tr>
+        <tr><td>2</td><td><strong>Nigeria's payments are already digital at the rail level but still informal at the record level.</strong></td>
+          <td><span class="b vf">Verified fact</span> In 2025 Nigerian payment channels processed 47.9 billion transactions worth ₦4,360.33 trillion (₦4.36 quadrillion), including 15.66 billion POS transactions. <a class="ref" href="#r51">51</a> <span class="b ii">Industry indication</span> Yet in a large company-sponsored survey of informal businesses, 38% of owners track income and expenses mentally and only 16% say digital transactions are more than half of revenue. <a class="ref" href="#r65">65</a> <span class="b rf">Research finding</span> The gap is not acceptance; it is reconciliation, records and proof.</td></tr>
+        <tr><td>3</td><td><strong>Record keeping is becoming a legal and financial requirement, which creates willingness to pay.</strong></td>
+          <td><span class="b vf">Verified fact</span> Section 31 of the Nigeria Tax Administration Act requires every business to keep books for at least six years; the 2025 World Bank Enterprise Survey found 94.8% of SMEs banked but only 20.2% with bank loans, and 23.1% of small firms had loan applications rejected. <a class="ref" href="#r67">67</a> Electronic invoicing enforcement for medium taxpayers (turnover ₦1bn to ₦5bn) runs January to March 2027 and for emerging taxpayers from January to March 2028. <a class="ref" href="#r137">137</a></td></tr>
+        <tr><td>4</td><td><strong>Onitsha is mid-way through a physical and digital restructuring that makes it unusually open to new tools and unusually unstable.</strong></td>
+          <td><span class="b vf">Verified fact</span> Demolition of parts of Onitsha Main Market began on 1 March 2026; reconstruction started on 24 June 2026 and was reported 72% complete on 27 October 2026 with a December 2026 target and more than 6,000 shops. <a class="ref" href="#r82">82</a> <a class="ref" href="#r85">85</a> <a class="ref" href="#r86">86</a> <a class="ref" href="#r87">87</a> The traders' association launched its own e-commerce platform in May 2026, and the state government announced a payments partnership with Flutterwave in April 2026. <a class="ref" href="#r88">88</a> <a class="ref" href="#r91">91</a> <span class="b rf">Research finding</span> Fieldwork must be planned around relocation, the December carnival and Monday closures. <a class="ref" href="#r81">81</a></td></tr>
+        <tr><td>5</td><td><strong>The real competitive set is Moniepoint, Bumpa, Loyverse and the merchant's notebook and WhatsApp, not Shopify.</strong></td>
+          <td><span class="b vf">Verified fact</span> Moniebook is priced at ₦6,000 and ₦8,500 per month with leased terminals, integrated payments, inventory, expiry tracking, offline mode and staff roles. <a class="ref" href="#r104">104</a> <a class="ref" href="#r106">106</a> Bumpa's plans run from ₦15,000 per quarter to ₦750,000 per year, with POS and barcode scanning only from its Growth tier. <a class="ref" href="#r102">102</a> Loyverse's core POS is free with paid add-ons. <a class="ref" href="#r107">107</a> <span class="b rf">Research finding</span> BOS should sit above whatever rail the merchant already uses rather than compete to acquire payments.</td></tr>
+        <tr><td>6</td><td><strong>OPay Shield Pay has been announced, but it is not marketplace infrastructure and cannot be verified.</strong></td>
+          <td><span class="b ii">Industry indication</span> OPay announced Shield Pay on 23 November 2026 as an in-app feature that holds a buyer's payment until the seller provides proof and the buyer confirms; both parties must hold OPay accounts; rollout began with invited users. The description rests on a company statement carried by the press. <a class="ref" href="#r25">25</a> <a class="ref" href="#r27">27</a> <a class="ref" href="#r28">28</a> <span class="b vf">Verified fact</span> No fee, limit, terms or API has been published, and no Shield Pay endpoint appears in OPay's merchant API documentation. <a class="ref" href="#r31">31</a> <span class="b unv">Unverified</span> OPay Shield functionality and integration availability could not be independently verified.</td></tr>
+        <tr><td>7</td><td><strong>Conditional settlement for the marketplace requires a regulated partner; ordinary payment processing is not escrow.</strong></td>
+          <td><span class="b vf">Verified fact</span> There is no escrow-specific statute; technology companies cannot hold customer funds and partner with banks or licensed institutions; only mobile money operators may hold customer funds directly under the CBN's licence categories. <a class="ref" href="#r47">47</a> <a class="ref" href="#r48">48</a> <a class="ref" href="#r49">49</a> A Nigerian escrow provider offers a live API with funds held at a licensed microfinance bank. <a class="ref" href="#r44">44</a> Paystack's delayed settlement approximates escrow but is one-directional and is not a licensed escrow service. <a class="ref" href="#r43">43</a></td></tr>
+        <tr><td>8</td><td><strong>Nigerian B2B commerce has destroyed capital; the marketplace must be asset-light.</strong></td>
+          <td><span class="b ii">Industry indication</span> One analysis describes FMCG distribution as a 2% to 5% gross-margin business and records Alerzo's debt and fleet sale, MarketForce closing its B2B platform, Sabi pivoting and Vendease abandoning warehouses; the surviving OmniRetail runs on third-party vehicles and partner warehouses. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a> <a class="ref" href="#r133">133</a> <span class="b rec">Recommendation</span> No owned inventory, no merchant credit and no owned fleet in the first phase.</td></tr>
+        <tr><td>9</td><td><strong>Google Play treats a BOS subscription as digital software and physical goods as the opposite.</strong></td>
+          <td><span class="b vf">Verified fact</span> Play Billing is required for in-app purchase of cloud software and business productivity software, and must not be used for physical goods or services. <a class="ref" href="#r7">7</a> In Nigeria the standard service fee is 15% for subscriptions and for the first US$1M of annual earnings. <a class="ref" href="#r8">8</a> <span class="b rf">Research finding</span> Any in-app plan upgrade would have to use Play Billing, and user choice billing is not available for Nigerian users. <a class="ref" href="#r185">185</a> The first Android release therefore contains no in-app purchase and no link to an external checkout (Report 7; decision D5). Customer payments for physical goods use the payment providers and never Play Billing.</td></tr>
+        <tr><td>10</td><td><strong>WordPress can remain the web foundation, but the money paths must be rebuilt to bank-grade patterns first.</strong></td>
+          <td><span class="b rf">Research finding</span> The platform risks are not the choice of framework but transaction integrity, webhook verification, idempotency, background processing and tenant isolation. Practitioner experience with WordPress SaaS shows that real cron, a dedicated job queue, tenant context in every job and a tenant resolver are what make it workable. <a class="ref" href="#r167">167</a> <a class="ref" href="#r168">168</a> <a class="ref" href="#r169">169</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r1-direction">1.3 What XPATSOFT-BOS must become</h3>
+  <div class="callout good">
+    <span class="ct">Positioning statement</span>
+    <p><strong>XPATSOFT-BOS is the operating system for owner-operated businesses in cash-and-transfer economies.</strong> It records every sale, payment, debt and stock movement in one place; verifies money against the payment provider rather than a screenshot; tells the owner what needs attention today; and produces the records that tax, banks and suppliers increasingly require. It works with the payment rails the merchant already has, tolerates poor connectivity, and is operated from an Android phone.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h4>Strongest competitive position</h4><p>Reconciliation and the debt ledger. No competitor in the Nigerian set combines verified multi-rail payments, customer credit and stock in a mobile-first owner console that is independent of any single terminal or gateway. <span class="b rf">Research finding</span></p></div>
+    <div class="card"><h4>Problems solved first</h4><p>Fake payment alerts and unverified transfers; money owed by customers; stock that disappears or expires; staff activity the owner cannot see; invoices that are late, uncollected or non-compliant. <span class="b rec">Recommendation</span></p></div>
+    <div class="card"><h4>What it is not</h4><p>Not a payment acquirer, not a bank, not a lender in phase one, not a website builder, and not a chat widget company. Those are partnerships or later modules. <span class="b rec">Recommendation</span></p></div>
+  </div>
+
+  <h3 id="r1-mvp">1.4 The Android MVP in one page</h3>
+  <p>The first release is a command centre, not a dashboard. Twelve capabilities make up P0. Everything else is deferred. Full specifications, acceptance criteria and exclusions are in Report 7.</p>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>P0 capability</th><th>Problem it solves</th><th>Why it is in the first release</th></tr></thead>
+      <tbody>
+        <tr><td>Sign-in, device registration, business switcher</td><td>Owner and staff access the right business securely</td><td>Foundation for permissions, audit and multi-business support</td></tr>
+        <tr><td>Today screen</td><td>"How much did we really make today, and in what form?"</td><td>The single most frequent owner question; drives daily opens</td></tr>
+        <tr><td>Payment inbox with verification</td><td>Fake transfer alerts; unverified bank transfers</td><td>Directly protects money; the core differentiator</td></tr>
+        <tr><td>Record a sale (mobile POS-lite, offline queue)</td><td>Sales recorded on paper or not at all</td><td>Creates the data everything else depends on</td></tr>
+        <tr><td>Orders list and status actions</td><td>Social and online orders lost in WhatsApp</td><td>High frequency for online and hybrid merchants</td></tr>
+        <tr><td>Invoices and payment links</td><td>Late collection; no record of what was billed</td><td>Links to e-invoicing readiness and cash flow</td></tr>
+        <tr><td>Customers and debt ledger</td><td>Informal credit with no record or follow-up</td><td>High value, low competition, strong retention</td></tr>
+        <tr><td>Stock on hand, low-stock list, stock in and out</td><td>Stock-outs, expired goods, theft</td><td>Reorder decisions are frequent and expensive</td></tr>
+        <tr><td>Staff activity feed</td><td>Discounts, voids and refunds the owner cannot see</td><td>Accountability is a buying trigger for owners</td></tr>
+        <tr><td>Notification centre with priority tiers</td><td>Owner misses critical events or is overwhelmed</td><td>The product philosophy: notify, do not ask the owner to check</td></tr>
+        <tr><td>Daily summary and end-of-day report</td><td>No closing routine; cash never reconciled</td><td>Builds the habit that makes the data trustworthy</td></tr>
+        <tr><td>Settings, security and subscription</td><td>Control over noise, access and plan</td><td>Required for trust, Play compliance and revenue</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r1-marketplace">1.5 The marketplace thesis</h3>
+  <p>Start B2B, in Onitsha, with a catalogue and order-routing layer rather than a consumer storefront. Onitsha merchants already sell wholesale to buyers across Nigeria and West Africa and already move goods by road and barge; what they lack is a dependable digital catalogue, a way to quote and confirm bulk orders without losing the thread in WhatsApp, verified payment before dispatch, and a waybill and delivery record that both sides trust. <span class="b hyp">Hypothesis</span> The marketplace should therefore begin as: verified merchant profiles; a wholesale catalogue with price tiers and minimum order quantities; request-for-quotation and order confirmation; payment by transfer or virtual account with optional conditional settlement through a regulated partner; delivery booking through aggregated carriers; and a dispute process with evidence rules. Consumer B2C follows once the merchant base and the transaction-assurance machinery exist, starting with a small number of categories and verified merchants only. <span class="b rec">Recommendation</span></p>
+  <p>Marketplace and BOS share authentication infrastructure, payment adapters, notification infrastructure, logistics adapters, verification providers, analytics infrastructure and the entitlement engine, each with an isolation rule (Table 10.1). They do not share brand, user experience, merchant customers, debts, margins, conversations or unpublished stock. The marketplace may read only what a merchant explicitly publishes through a listing API. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r1-risks">1.6 Critical risks</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Why it matters</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Google Play timing</strong></td><td>Closed test, application and review can consume 3 to 6 weeks after the build is ready; engagement may be judged insufficient. <a class="ref" href="#r1">1</a></td><td>Verify the account type now; freeze scope; follow the Report 17 sequence (internal testing, closed test with 20 to 25 testers rather than the minimum 12, policy review, submission, staged rollout); do not plan a launch that depends on a particular review date.</td></tr>
+        <tr><td><strong>Unverified product foundations</strong></td><td>Declared features may be partial, insecure or unmaintained; roadmap built on them may slip.</td><td>Run a two-week verification audit of every declared capability against the running system before committing the MVP backlog (Report 5).</td></tr>
+        <tr><td><strong>Transaction integrity in the web app</strong></td><td>Duplicate sales, unverified webhooks and failed jobs corrupt the ledger that the whole product depends on.</td><td>Idempotency keys, signature verification, an append-only payment ledger, reconciliation jobs and restore drills before any new feature (Report 6).</td></tr>
+        <tr><td><strong>Merchant adoption and trust</strong></td><td>Informal merchants have low tolerance for complexity and for tools that look like tax exposure.</td><td>Field validation first; onboarding in person; plain-language value ("know what you made and who owes you"); no surprise fees.</td></tr>
+        <tr><td><strong>Pay on Delivery fraud</strong></td><td>Fake orders, refusals at delivery and false non-receipt claims are the main cost of Nigerian social commerce. <a class="ref" href="#r76">76</a></td><td>Default to prepaid transfer with delivery OTP; deposit-backed POD only for verified buyers; never treat screenshots as payment proof (Report 9).</td></tr>
+        <tr><td><strong>Escrow partner dependency</strong></td><td>Conditional settlement depends on a third party's licence, solvency and API stability.</td><td>Contractual protections, a second provider path, and a design that degrades to prepaid-with-OTP when escrow is unavailable.</td></tr>
+        <tr><td><strong>B2B marketplace economics</strong></td><td>Thin margins and the failure of well-funded peers. <a class="ref" href="#r131">131</a></td><td>Asset-light model; monetise software, payments and leads before inventory or credit.</td></tr>
+        <tr><td><strong>Regulatory exposure</strong></td><td>NDPA registration and audit returns, e-invoicing, consumer protection rules and Play's financial-features declaration. <a class="ref" href="#r134">134</a> <a class="ref" href="#r137">137</a> <a class="ref" href="#r139">139</a> <a class="ref" href="#r11">11</a></td><td>Appoint a data protection officer, register with the NDPC when thresholds are crossed, obtain counsel on payments and consumer rules, complete Play declarations early.</td></tr>
+        <tr><td><strong>Team capacity</strong></td><td>Web stabilisation, Android MVP and marketplace preparation are three workstreams competing for the same people.</td><td>Strict scope control: P0 only on Android; marketplace work limited to design and a concierge pilot until after launch.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r1-approval">1.7 Decisions that require founder approval</h3>
+  <ol>
+    <li>Confirm the Play Console account type and age, and whether the 12-tester rule applies. Everything in the release timeline depends on this.</li>
+    <li>Approve the P0 scope in Report 7 and the explicit exclusions, including the decision not to ship live chat, bookings, marketing tools or a full POS in the first Android release.</li>
+    <li>Approve the positioning: reconciliation and debt ledger first; no payment acquiring; partner with existing rails.</li>
+    <li>Approve the two-week product verification audit before further feature work on the web application.</li>
+    <li>Approve the pricing architecture (Report 14) and the decision to sell no subscription inside the first Android release (decision D5).</li>
+    <li>Approve the marketplace sequencing: B2B catalogue and order routing in Onitsha first; B2C later; no inventory, credit or fleet.</li>
+    <li>Approve the transaction-assurance approach: prepaid with delivery OTP by default; escrow only through a regulated partner; OPay Shield Pay monitored, not depended on.</li>
+    <li>Approve the Onitsha field programme and its budget, including association engagement and a paid pilot.</li>
+    <li>Appoint a data protection officer and commission legal review of payments, consumer protection and data processing.</li>
+    <li>Accept the Report 17 finding that a January 2027 production release is not achievable, and approve a January closed beta with a spring production release gated by criteria.</li>
+  </ol>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

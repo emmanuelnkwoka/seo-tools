@@ -1,0 +1,401 @@
+<section class="report" id="r18-decisions">
+  <div class="report-kicker">Report 18</div>
+  <h2>Final strategic recommendations</h2>
+  <p class="lede">The research points in one direction: build the system of record for the owner's money, debts, stock and staff; make it reachable from an Android command centre with intelligent notifications; earn the right to build a marketplace by validating it first; and never hold customer funds. This report states that position, answers 22 decisions, and lists what the founder must approve.</p>
+
+  <h3 id="r18-position">18.1 The recommendation, in the order the brief sets</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">Order</th><th style="width:22%">Priority</th><th>What it means here</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Genuine business problems</td><td>Start with verified money received, the debt ledger, low stock and staff exceptions. These are the problems the evidence shows are frequent, expensive and unsolved by the tools merchants already have.</td></tr>
+        <tr><td>2</td><td>Merchant adoption</td><td>Free tier, naira pricing, per-business plans, Igbo and Pidgin onboarding, field agents. A merchant who records sales for three months is the best sales argument there is.</td></tr>
+        <tr><td>3</td><td>Trust</td><td>Never show "paid" without verification. Publish dispute and release rules. Keep the data boundary between BOS and the marketplace. Register with the data protection regulator and say so.</td></tr>
+        <tr><td>4</td><td>Reliability</td><td>A 90-day stabilisation programme with a feature freeze, measurable service levels, nightly reconciliation and tested restores, before any new feature.</td></tr>
+        <tr><td>5</td><td>Simplicity</td><td>Twelve capabilities on the phone, five questions on the Today screen, one published fee table on the marketplace. Explicit exclusion lists for every release.</td></tr>
+        <tr><td>6</td><td>Security</td><td>Server-side verification, idempotency, tenant isolation, least privilege, device revocation, an independent penetration test before production.</td></tr>
+        <tr><td>7</td><td>Revenue</td><td>Subscription first, validated with real payment in the pilot; usage charges for messages; marketplace commission only where the margin allows; protection priced separately.</td></tr>
+        <tr><td>8</td><td>Automation</td><td>Automate the repetitive and reversible; require a person for the irreversible. Every rule has a cap, an audit and a kill switch.</td></tr>
+        <tr><td>9</td><td>Scalability</td><td>Shared backend, versioned API, queues, tenant-scoped caches, asset-light logistics, city-aware design from the start.</td></tr>
+        <tr><td>10</td><td>International readiness</td><td>Multi-currency and multi-jurisdiction data model, but no expansion before Nigeria is reliable and profitable.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r18-answers">18.2 The 22 decisions, answered</h3>
+  <p>Each answer gives a recommendation, the evidence behind it, the business reason, the technical and revenue implications, the risk and a priority. The questions are the decisions this research found to be consequential; where the founder's own phrasing differs, the answers cover the same ground. Priorities: <span class="pill p0">P0</span> decide now, <span class="pill p1">P1</span> decide before the pilot or the release, <span class="pill p2">P2</span> decide in 2027, <span class="pill p3">P3</span> later.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:5%">#</th><th style="width:36%">Decision</th><th>Recommendation</th><th style="width:8%">Priority</th></tr></thead>
+      <tbody>
+        <tr><td>D1</td><td>Should BOS and the marketplace remain separate products?</td><td>Yes. Separate brands, user experiences, data and commercial operations; shared plumbing only.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D2</td><td>Stabilise the WordPress application or rewrite it?</td><td>Stabilise. Rewrite only if the audit shows a specific constraint that cannot be fixed incrementally.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D3</td><td>What is the Android MVP scope?</td><td>The twelve P0 capabilities in Report 7, with the stated exclusions.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D4</td><td>Is a January 2027 production release achievable?</td><td>No. Target a January closed beta and an April to June production release, gated by criteria.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D5</td><td>Should the Android app sell the subscription in-app?</td><td>No in the first release. No in-app purchase and no link to an external checkout.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D6</td><td>Which payment providers should BOS integrate?</td><td>Two at launch behind one abstraction: one for breadth of acceptance, one for same-day settlement and low collection cost.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D7</td><td>Should the marketplace use a licensed conditional-settlement partner?</td><td>Yes for qualifying orders, priced separately to the buyer. Not in marketplace phase 1.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D8</td><td>Should the marketplace offer pay on delivery?</td><td>As a seller choice under guardrails, not as the default. Verified payment at the door is preferred to cash.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D9</td><td>Can the marketplace depend on OPay Shield?</td><td>No. Monitor it; do not depend on it or imply a partnership.</td><td><span class="pill p2">P2</span></td></tr>
+        <tr><td>D10</td><td>Should the marketplace start with B2B or B2C?</td><td>B2B directory and RFQ in Onitsha first, then protected checkout for merchants' own customers, then open B2C.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D11</td><td>Should the marketplace launch in Onitsha only?</td><td>Start there, design for many cities, and include a second city in the research.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D12</td><td>Should XPATSOFT own logistics assets?</td><td>No. Aggregator first, partner pickup points, seller self-delivery with platform waybills. No fleet, no warehouses.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D13</td><td>What should BOS cost, and is there a free tier?</td><td>Test ₦3,500, ₦7,500 and ₦15,000 in the pilot, with a limited free tier and usage charges for messages.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D14</td><td>Build CRM, chat, marketing and bookings, or integrate?</td><td>Build the essential subset; integrate WhatsApp; defer ticketing, AI chat, flow builders and marketing tools.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D15</td><td>Should BOS include a full POS with hardware?</td><td>No hardware in the MVP. Web POS and Android POS-lite; record and reconcile payments made on existing terminals.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D16</td><td>How should notifications work?</td><td>Four tiers, a daily budget, per-entity cooldown, a digest, quiet hours, and pruning of any type that is not acted on.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D17</td><td>What data protection and security work is needed now?</td><td>Register with the regulator, appoint a data protection officer, assess high-risk processing, test before release, drill restores monthly.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D18</td><td>Should BOS pursue e-invoicing integration now?</td><td>Prepare the data model and exports now; integrate through an accredited provider in 2027; make no compliance claims until verified.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D19</td><td>What team shape, and what to outsource?</td><td>The minimum shape in section 17.6. Outsource design, legal review, penetration testing and translation; never outsource money-path correctness.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D20</td><td>What are the first 90 days?</td><td>Audit, stop the bleeding, harden the core, make it observable, expose the Android API, with a feature freeze.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>D21</td><td>What are the go or no-go criteria for the marketplace?</td><td>The kill criteria in section 10.8 and the phase 0 metrics in workstream C, agreed in advance.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>D22</td><td>When should international expansion be considered?</td><td>Not before Nigeria is reliable, profitable and validated. Keep the data model ready; do not spend on it in 2027.</td><td><span class="pill p3">P3</span></td></tr>
+      </tbody>
+    </table>
+    <caption>Table 18.1. Summary of the 22 decisions. Each is expanded below.</caption>
+  </div>
+
+  <details>
+    <summary>D1. Should XPATSOFT-BOS and the marketplace remain separate products?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Yes.</strong> Separate brands, user experiences, data boundaries and commercial operations. Share only authentication, payment plumbing, notification infrastructure, security tooling, analytics infrastructure, the API gateway, verification providers and the entitlement engine, each with an isolation rule (Table 10.1).</td></tr>
+        <tr><td>Evidence</td><td>The brief requires it. The two products have different customers, economics and risks (Report 10). Data protection law treats the platform as controller for buyer data and as processor for the merchant's customer data, which requires a clear boundary (Report 15).</td></tr>
+        <tr><td>Business reason</td><td>A buyer should never see the BOS brand in a checkout, and a merchant should never wonder whether the marketplace can see their books. Separation also allows each product to be priced, sold and supported on its own terms.</td></tr>
+        <tr><td>Technical implications</td><td>Separate API namespaces and scopes, separate service accounts, separate storage boundaries, separate notification templates and preferences, consent records for every cross-product flow, and automated tests that prove the boundary.</td></tr>
+        <tr><td>Revenue implications</td><td>Two independent revenue lines: subscription and usage for BOS, commission and service fees for the marketplace. Neither has to be discounted to fit the other.</td></tr>
+        <tr><td>Risk</td><td>Duplication cost and slower delivery. Mitigation: a small platform team owns the shared services; product teams own their own surfaces.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span> Foundational; every later decision depends on it.</td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D2. Stabilise the WordPress application or rewrite it?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Stabilise.</strong> Do not rewrite or migrate before the Android MVP is in test. Take the decision to migrate only if the audit (section 5.6) shows a specific constraint that cannot be met on the current platform.</td></tr>
+        <tr><td>Evidence</td><td>The declared feature set is wide; a rewrite would have to reproduce it before it could replace the current product. The Android app needs a stable API, which can be built on the existing data model. The team is small and is running two tracks (Report 6).</td></tr>
+        <tr><td>Business reason</td><td>A rewrite resets every reliability lesson, delays the Android app by quarters and produces a second unstable system. Stabilisation preserves the features that already work and gets to a dependable product sooner.</td></tr>
+        <tr><td>Technical implications</td><td>Versioned REST API; tenant scoping in the data layer; custom tables for transactional data; Action Scheduler with system cron; transactional outbox; Redis for locks and rate limits; observability; tested backups.</td></tr>
+        <tr><td>Revenue implications</td><td>Faster path to first revenue and no migration cost for existing merchants. A rewrite would also risk merchant churn during migration.</td></tr>
+        <tr><td>Risk</td><td>WordPress constraints at scale, plugin vulnerabilities and hiring. Mitigation: modular architecture, custom tables, strict dependency management, and a documented trigger for the migration decision.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D3. What is the Android MVP scope?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>The twelve P0 capabilities in Report 7</strong>, with the exclusions in section 7.6: no full POS with hardware, no full inbox, no marketing tools, no bookings, no visitor intelligence, no storefront management, no automation builder, no custom reports, no in-app purchase, no marketplace.</td></tr>
+        <tr><td>Evidence</td><td>The product philosophy (operate and monitor from Android with intelligent notifications) requires a small, fast, trustworthy command centre. The evidence on record keeping, credit and payment verification points to the twelve capabilities chosen (Reports 2, 3 and 7).</td></tr>
+        <tr><td>Business reason</td><td>A release small enough to finish and reliable enough to trust builds the daily habit that the subscription depends on. A large release that is slow and buggy destroys it.</td></tr>
+        <tr><td>Technical implications</td><td>Feature modules, local-first reads, server-authoritative writes, offline queue, notification service, Play compliance, target API 36 and 16 KB support.</td></tr>
+        <tr><td>Revenue implications</td><td>Supports the subscription. Does not itself generate in-app revenue in the first release (see D5).</td></tr>
+        <tr><td>Risk</td><td>Scope creep and merchant expectations of a full POS. Mitigation: explicit exclusions, feature flags, and a published "what is next" list.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D4. Is a January 2027 production release achievable?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>No.</strong> Target a January closed beta with real merchants and a production release between April and June 2027, released when the gates in section 7.5 are met. Do not promise a January production release to anyone.</td></tr>
+        <tr><td>Evidence</td><td>As of 3 December 2026 the app's state is unverified, the API contract does not exist and the audit has not started. Google Play requires target API 36 for new apps and updates, <a class="ref" href="#r2">2</a> 16 KB support with updates blocked from 1 February 2027, <a class="ref" href="#r12">12</a> and, for new personal accounts, a closed test with at least 12 testers for at least 14 continuous days. <a class="ref" href="#r1">1</a> Review usually takes up to 7 days. <a class="ref" href="#r1">1</a></td></tr>
+        <tr><td>Business reason</td><td>A rushed release of a money-handling application risks the trust that the whole strategy depends on. A credible date is worth more to partners and merchants than a missed one.</td></tr>
+        <tr><td>Technical implications</td><td>The release sequence in Table 17.1: internal testing, closed test, policy review, submission, staged rollout, post-release train.</td></tr>
+        <tr><td>Revenue implications</td><td>Delays in-app subscription revenue by roughly a quarter, but avoids the refund, support and reputational cost of a failed launch.</td></tr>
+        <tr><td>Risk</td><td>Competitive pressure and merchant expectations. Mitigation: a supervised closed beta in January so that real merchants are using the product while the gates are completed.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D5. Should the Android app sell the subscription in-app?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Not in the first release.</strong> The app contains no in-app purchase and no link, button or message directing the user to an external checkout. Plan status is read-only. Obtain written clarification from Google Play policy support before adding any upgrade path, and decide by the second quarter of 2027.</td></tr>
+        <tr><td>Evidence</td><td>Google Play's payments policy requires Play billing for in-app purchases of digital features, naming cloud software, business productivity software and financial management software as examples, and prohibits leading users to another payment method except under stated programmes. <a class="ref" href="#r7">7</a> User choice billing is offered only in listed markets; Nigeria is not among them. <a class="ref" href="#r185">185</a> The service fee is 15% on the first US$1 million of annual earnings. <a class="ref" href="#r8">8</a></td></tr>
+        <tr><td>Business reason</td><td>A policy breach risks the app's listing. Selling on the web avoids the 15% fee and keeps the subscription economics intact.</td></tr>
+        <tr><td>Technical implications</td><td>Entitlement checks through the API; a read-only plan screen; no payment SDK in the app; a documented path for adding Play Billing later if the founder chooses.</td></tr>
+        <tr><td>Revenue implications</td><td>A ₦7,500 plan sold on the web yields ₦7,500 less collection cost; sold in-app it would yield about ₦6,375 after the store fee, before integration cost.</td></tr>
+        <tr><td>Risk</td><td>Merchants expect to upgrade in the app; the boundary between "showing plan status" and "leading users to pay" is a policy grey area. Mitigation: written clarification from Google; clear onboarding on the web.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D6. Which payment providers should BOS integrate?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Two at launch, behind one internal payment model:</strong> one for breadth of acceptance (Paystack or Flutterwave) and one for same-day settlement and low collection cost (Monnify). Evaluate Squad and the OPay merchant API after the pilot. Do not build provider-specific features into the product surface.</td></tr>
+        <tr><td>Evidence</td><td>Table 9.1: verified fee schedules and settlement terms for Paystack, Flutterwave and Monnify; Squad from a secondary source; OPay's documented API surface. <a class="ref" href="#r34">34</a> <a class="ref" href="#r37">37</a> <a class="ref" href="#r39">39</a> <a class="ref" href="#r42">42</a> <a class="ref" href="#r31">31</a></td></tr>
+        <tr><td>Business reason</td><td>Redundancy if a provider fails, price competition, and coverage of the rails merchants actually use: transfer, USSD, cards and terminals.</td></tr>
+        <tr><td>Technical implications</td><td>Provider adapters; idempotency and webhook verification per provider; a reconciliation job per provider; a single payment state model.</td></tr>
+        <tr><td>Revenue implications</td><td>Collection cost on a ₦7,500 subscription is ₦112.50 through Monnify and ₦212.50 through Paystack. <a class="ref" href="#r39">39</a> <a class="ref" href="#r34">34</a> The platform earns no payment margin unless it becomes a licensed provider, which is not recommended.</td></tr>
+        <tr><td>Risk</td><td>Provider downtime or term changes, including any reserve or chargeback fee reported by secondary sources. <a class="ref" href="#r41">41</a> Mitigation: two providers, contract review, and no dependence on a single provider's feature.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D7. Should the marketplace use a licensed conditional-settlement partner?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Yes, for qualifying orders, priced separately to the buyer.</strong> Use it above a value threshold and for new buyers or sellers; use gateway subaccounts with clear rules for low-value orders. Do not make it part of marketplace phase 1. Apply it in phase 2 after due diligence on the partner's licence, safeguarding, release rules, uptime and commercial terms.</td></tr>
+        <tr><td>Evidence</td><td>Table 14.6: at a 2% commission, a ₦250,000 order with protection paid by the platform is negative by ₦970. EscrowPay publishes an API, fees and webhooks, and reports funds held at a licensed microfinance bank. <a class="ref" href="#r44">44</a> <a class="ref" href="#r45">45</a> Legal commentary states that technology companies cannot hold customer funds. <a class="ref" href="#r47">47</a> <a class="ref" href="#r49">49</a></td></tr>
+        <tr><td>Business reason</td><td>Protection is the marketplace's differentiator, but it is a service with a real cost that must be paid by the party who benefits from it.</td></tr>
+        <tr><td>Technical implications</td><td>Partner API and webhooks, a release-rule engine, dispute tooling, evidence storage, and a reconciliation job for held funds.</td></tr>
+        <tr><td>Revenue implications</td><td>A buyer protection fee at the partner's cost plus a stated margin, shown before payment. Higher conversion on higher-value orders; lower contribution on small orders if protection is applied to them.</td></tr>
+        <tr><td>Risk</td><td>Partner failure or licence problem; dispute volume; seller cash-flow delay of days. Mitigation: due diligence, a second partner over time, published release rules, and automatic release when the review window expires.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span> (marketplace phase 2)</td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D8. Should the marketplace offer pay on delivery?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Offer it as a seller choice under platform guardrails, not as the default.</strong> Cash on delivery is limited to low-value orders and buyers with a delivery history. Verified payment at the door (transfer to a dedicated account or a terminal, confirmed server-side) is preferred to cash. Every refusal is recorded with a reason.</td></tr>
+        <tr><td>Evidence</td><td>A small 2026 study found a strong preference for pay on delivery among its respondents, and repeats an indicative 65% figure; it is not representative. <a class="ref" href="#r74">74</a> Vendor-side reporting describes fake transfer alerts, false non-receipt claims and fake logistics agents. <a class="ref" href="#r76">76</a> <a class="ref" href="#r75">75</a></td></tr>
+        <tr><td>Business reason</td><td>Meets a real buyer expectation without making the platform a cash handler or absorbing the cost of refusals.</td></tr>
+        <tr><td>Technical implications</td><td>Payment verification at the door, refusal and exception logging, rider reconciliation where cash is collected, and thresholds configurable per seller and category.</td></tr>
+        <tr><td>Revenue implications</td><td>Higher conversion at the cost of failed deliveries and returns. The cost must be measured in the pilot and either priced into the delivery fee or limited by the guardrails.</td></tr>
+        <tr><td>Risk</td><td>Refusals at the door, fake transfers at the door, rider security, and cash leakage. Mitigation: server-side verification before handover, rider identity visible to the buyer, and a rule that payment is never made to a personal account.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D9. Can the marketplace depend on OPay Shield?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>No.</strong> Monitor it. Do not depend on it, integrate it, price it into a model, or describe it as the platform's protection. OPay Shield functionality and integration availability could not be independently verified.</td></tr>
+        <tr><td>Evidence</td><td>Report 9.3: a company announcement carried by the press; no published fee, limit, terms, API, marketplace integration or appeal route; both parties need OPay accounts; a 7-day review extendable to 14 days; the merchant documentation lists no Shield Pay endpoint. <a class="ref" href="#r25">25</a> <a class="ref" href="#r27">27</a> <a class="ref" href="#r28">28</a> <a class="ref" href="#r31">31</a></td></tr>
+        <tr><td>Business reason</td><td>A marketplace cannot build its trust promise on a feature it cannot integrate, price or appeal.</td></tr>
+        <tr><td>Technical implications</td><td>None now. Design the conditional-settlement flow so that a future OPay integration would be an adapter.</td></tr>
+        <tr><td>Revenue implications</td><td>None. If a published API and fee schedule appear, re-evaluate the protection economics in Table 14.6.</td></tr>
+        <tr><td>Risk</td><td>Reputational, if the platform implies a partnership that does not exist. Mitigation: accurate language in all materials; direct questions to OPay if the founder chooses to pursue it.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p2">P2</span> (monitor)</td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D10. Should the marketplace start with B2B or B2C?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>B2B first, in three steps:</strong> a verified wholesale directory with RFQ and quotations in Onitsha; then a protected checkout that merchants can share with their own customers on WhatsApp, Instagram and TikTok; then an open B2C marketplace with search and discovery.</td></tr>
+        <tr><td>Evidence</td><td>Several funded B2B platforms have shut, pivoted or sold assets, and distribution margins are 2% to 5%. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a> The survivor among them is asset-light. <a class="ref" href="#r133">133</a> Nigerian online trade is dominated by social selling, <a class="ref" href="#r77">77</a> <a class="ref" href="#r90">90</a> so the cheapest first orders are those where the buyer already knows the seller.</td></tr>
+        <tr><td>Business reason</td><td>Phase 2 gives the marketplace orders without a consumer acquisition budget. B2B creates supply density in one place. Open B2C is the most expensive and most competitive step, and should come last.</td></tr>
+        <tr><td>Technical implications</td><td>RFQ and quotation engine, price tiers and MOQ, waybills and inspection; later a checkout with protection and logistics integration.</td></tr>
+        <tr><td>Revenue implications</td><td>In B2B, earn from seller subscriptions, fulfilment services and a small commission, because the margin cannot carry a large commission. In B2C, a commission of around 8% is the illustrative starting point for testing.</td></tr>
+        <tr><td>Risk</td><td>B2B is slow and relationship-driven; thin margins; the directory may not convert. Mitigation: phase 0 concierge test, gates and kill criteria (D21).</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D11. Should the marketplace launch in Onitsha only?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Start in Onitsha, design for many cities, and research a second city.</strong> Onitsha is the validation territory and a wholesale hub, but it is not the only market and it is not a stable environment.</td></tr>
+        <tr><td>Evidence</td><td>Onitsha's wholesale role and the 2026 disruption: demolition from 1 March 2026, a rebuild reported at 72% complete on 27 October, and Monday closures for more than 260 weeks. <a class="ref" href="#r82">82</a> <a class="ref" href="#r86">86</a> <a class="ref" href="#r81">81</a> The brief requires that Onitsha not be treated as the only market.</td></tr>
+        <tr><td>Business reason</td><td>Concentration in one city gives supply density and a place to learn, but a single-city marketplace carries the risk of that city's disruptions.</td></tr>
+        <tr><td>Technical implications</td><td>City-aware logistics coverage, market calendars, address models that support landmarks, and per-city configuration of fees and service levels.</td></tr>
+        <tr><td>Revenue implications</td><td>City-level unit economics must be measured separately; a model that works in Onitsha may not work where delivery costs are higher.</td></tr>
+        <tr><td>Risk</td><td>Onitsha-specific disruption; association gatekeeping. Mitigation: multi-channel recruitment, a second city in the research, and a launch plan that does not depend on one market's calendar.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D12. Should XPATSOFT own logistics assets?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>No.</strong> Integrate an aggregator first, add partner pickup points, and support seller self-delivery with a platform waybill. No fleet, no warehouses, no rider employment in 2027.</td></tr>
+        <tr><td>Evidence</td><td>Asset-heavy B2B platforms ran into debt and asset sales; the asset-light model has been more resilient. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a> <a class="ref" href="#r133">133</a> Aggregators publish usable APIs for labels, courier status and coverage. <a class="ref" href="#r149">149</a> <a class="ref" href="#r150">150</a> <a class="ref" href="#r151">151</a> One courier has already exited through bankruptcy protection. <a class="ref" href="#r153">153</a></td></tr>
+        <tr><td>Business reason</td><td>Owning assets turns a software business into a transport business with fixed costs, utilisation risk and safety obligations.</td></tr>
+        <tr><td>Technical implications</td><td>A logistics abstraction layer with provider adapters, normalised statuses, waybills, proof of delivery and exception handling.</td></tr>
+        <tr><td>Revenue implications</td><td>An optional fulfilment service fee at the partner's rate card. Capital stays available for product and field sales.</td></tr>
+        <tr><td>Risk</td><td>Service quality varies by courier; partner failure; no rate-card transparency. Mitigation: two partners per city, measured performance per courier, and a published policy on delivery fees.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D13. What should BOS cost, and is there a free tier?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Test three prices in the pilot: ₦3,500, ₦7,500 and ₦15,000 a month</strong>, with a limited free tier (owner plus one staff member, 50 messages), per-business pricing, and usage charges for WhatsApp messages beyond the allowance. Never paywall payment verification, security, export or deletion.</td></tr>
+        <tr><td>Evidence</td><td>The Nigerian band for serious business software is roughly ₦4,000 to ₦10,000 a month, with a free floor. <a class="ref" href="#r102">102</a> <a class="ref" href="#r106">106</a> <a class="ref" href="#r113">113</a> <a class="ref" href="#r107">107</a> A utility message costs about ₦9.26, so 1,000 messages would cost more than a ₦7,500 plan (Table 14.3). <a class="ref" href="#r162">162</a> <a class="ref" href="#r166">166</a></td></tr>
+        <tr><td>Business reason</td><td>Price must be validated with real payment, not surveys. A free tier converts merchants into users; a merchant who records sales and debts for three months is the best sales argument.</td></tr>
+        <tr><td>Technical implications</td><td>Entitlement engine, usage metering with caps and alerts, annual plans, and collection by transfer and USSD.</td></tr>
+        <tr><td>Revenue implications</td><td>At ₦7,500 with 200 messages, contribution is about 50% under the stated assumptions, or about 62% with 100 messages (Table 14.4). The assumed infrastructure and support lines must be measured.</td></tr>
+        <tr><td>Risk</td><td>Free-tier support cost; discounting pressure; inflation of 14.06% year on year. <a class="ref" href="#r165">165</a> Mitigation: measure support cost before making the free tier permanent; published prices; annual review.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span> (pilot decision)</td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D14. Build CRM, chat, marketing and bookings, or integrate?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Build the essential subset; integrate the rest.</strong> Build a customer record with conversation history, assignment, saved replies, missed-conversation tracking and a mobile alert. Integrate WhatsApp Business Platform first, then Instagram and email. Defer ticketing with service levels, knowledge bases, AI chat priced by conversation, session recording, flow builders, and marketing tools. Keep bookings if they already work; do not extend them in the MVP.</td></tr>
+        <tr><td>Evidence</td><td>Table 4.3: the engagement platforms are priced for businesses with dedicated support staff; their core value is the customer record and the inbox. <a class="ref" href="#r120">120</a> <a class="ref" href="#r122">122</a> <a class="ref" href="#r123">123</a> WhatsApp is the dominant business channel, and Nigerian utility messages cost about ₦9.26 each. <a class="ref" href="#r162">162</a></td></tr>
+        <tr><td>Business reason</td><td>Messaging is where Nigerian commerce happens. A micro-merchant needs the conversation attached to the customer, the debt and the order, not a helpdesk.</td></tr>
+        <tr><td>Technical implications</td><td>Conversation model attached to the customer; WhatsApp templates and opt-in management; a lightweight reply view on Android; permissions so that staff see only their own conversations.</td></tr>
+        <tr><td>Revenue implications</td><td>Message usage revenue at cost plus a margin; retention through the daily habit of the inbox alert.</td></tr>
+        <tr><td>Risk</td><td>WhatsApp template approval and policy changes; support load; message cost surprises. Mitigation: caps and alerts; templates reviewed before submission; in-app notification first, WhatsApp second, SMS last.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D15. Should BOS include a full POS with hardware?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>No hardware in the MVP.</strong> Provide a web POS and an Android POS-lite that run on devices merchants already own, record and reconcile payments made on existing terminals, and generate receipts through the browser. Treat Moniepoint, OPay, PalmPay and the gateways as partners.</td></tr>
+        <tr><td>Evidence</td><td>Moniebook bundles payments, inventory and a leased terminal for ₦6,000 to ₦8,500 a month; <a class="ref" href="#r105">105</a> <a class="ref" href="#r106">106</a> Loyverse's core POS is free. <a class="ref" href="#r107">107</a> Hardware prices and availability in Nigeria were not verified for this report.</td></tr>
+        <tr><td>Business reason</td><td>Hardware adds cost, support and supply-chain risk, and the till is already well served. The owner's problem is what happens above the till.</td></tr>
+        <tr><td>Technical implications</td><td>Sale flow with idempotency, discounts with limits, credit sales, receipts, shifts and cash variance; terminal reference recording and reconciliation; optional camera barcode scanning later.</td></tr>
+        <tr><td>Revenue implications</td><td>Subscription revenue rather than hardware margin. A free competitor sets the floor for basic POS, so the paid value must be the owner intelligence.</td></tr>
+        <tr><td>Risk</td><td>Merchants expect printing and scanner support. Mitigation: browser printing where the operating system supports it; a clear roadmap for camera scanning; no promise of hardware support until it is tested.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D16. How should notifications work?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Four tiers assigned on the server</strong> (critical, action today, informational, background), with a daily budget of ten action notifications, per-record cooldown, a daily digest, quiet hours, per-category controls that cannot silence security events, and a rule that any notification type with an open rate below 20% over 30 days is removed or downgraded.</td></tr>
+        <tr><td>Evidence</td><td>The product philosophy requires the system to decide what deserves interruption. Android requires a notification permission from API 33 and channel-based importance. <a class="ref" href="#r14">14</a> Vendor skins restrict background delivery. <a class="ref" href="#r19">19</a> Firebase's AndroidConfigV2 requires quick handling. <a class="ref" href="#r13">13</a></td></tr>
+        <tr><td>Business reason</td><td>The notification model is the product's promise and its main churn risk. An owner who turns notifications off has effectively stopped using the product.</td></tr>
+        <tr><td>Technical implications</td><td>Notification service with tiers, preferences, digests and expiry; FCM data messages with identifiers only; token lifecycle tied to devices; an in-app inbox as the source of truth.</td></tr>
+        <tr><td>Revenue implications</td><td>Retention and daily use, which drive subscription renewal and referrals.</td></tr>
+        <tr><td>Risk</td><td>Permission denial, vendor restrictions, fatigue. Mitigation: explain the permission after sign-in, manufacturer-specific guidance, a fallback channel for critical events, and measurement of opt-in, open and disable rates in the pilot.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D17. What data protection and security work is needed now?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Do the following before launch:</strong> register with the Nigeria Data Protection Commission; appoint a data protection officer; document the lawful basis for each processing purpose; complete impact assessments for visitor intelligence, identity verification and debt records; publish the sub-processor list; build the data-subject request and deletion workflows; commission an independent penetration test before the Play production release; run a restore drill every month.</td></tr>
+        <tr><td>Evidence</td><td>Table 15.1: registration above the 200-data-subject threshold, an annual compliance audit return by 31 March, a mandatory data protection officer for major processing, and penalties of the greater of ₦10 million or 2% of gross revenue. <a class="ref" href="#r134">134</a> <a class="ref" href="#r135">135</a> <a class="ref" href="#r136">136</a> The Commission has fined a company ₦766,242,500 for an unlawful cross-border transfer. <a class="ref" href="#r135">135</a></td></tr>
+        <tr><td>Business reason</td><td>Compliance is a condition of selling to larger businesses and of operating a marketplace; a breach is a revenue-based penalty and a permanent loss of trust.</td></tr>
+        <tr><td>Technical implications</td><td>Consent records, retention jobs, deletion workflow, audit logs, encryption, access reviews, sub-processor inventory, and transfer mechanisms for data leaving Nigeria.</td></tr>
+        <tr><td>Revenue implications</td><td>Enables multi-branch and B2B sales; avoids fines and the cost of a breach. The cost is a fixed overhead that should be budgeted, not absorbed.</td></tr>
+        <tr><td>Risk</td><td>Time and cost; process overhead on a small team. Mitigation: a part-time or outsourced data protection officer; a compliance calendar with named owners.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D18. Should BOS pursue e-invoicing integration now?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Prepare now, integrate in 2027, claim nothing until verified.</strong> Build the invoice data model and exports with the fields the system requires; integrate through an accredited Access Point Provider or System Integrator before the emerging-taxpayer go-live; verify the timetable and specification against official circulars before making any compliance claim to merchants.</td></tr>
+        <tr><td>Evidence</td><td>Table 15.2: medium taxpayers face enforcement from January to March 2027 and emerging taxpayers go live on 1 July 2027 with enforcement in early 2028, with penalties of ₦200,000 plus 100% of the tax due plus interest. <a class="ref" href="#r137">137</a> <a class="ref" href="#r138">138</a> The official page could not be retrieved, so the timetable rests on secondary sources. <a class="ref" href="#r180">180</a> The six-year record-keeping duty is in section 31 of the Tax Administration Act. <a class="ref" href="#r67">67</a></td></tr>
+        <tr><td>Business reason</td><td>Compliance is a concrete reason to pay that does not depend on a merchant's enthusiasm for record keeping, and a competitor has already moved into Nigerian tax localisation. <a class="ref" href="#r113">113</a></td></tr>
+        <tr><td>Technical implications</td><td>Invoice fields, an invoice reference workflow, an API to an accredited provider, immutable issued invoices with credit notes for corrections, and six-year retention.</td></tr>
+        <tr><td>Revenue implications</td><td>A premium feature for the Growth and Multi-branch plans and a retention lever for accountants and bookkeepers who influence software choice.</td></tr>
+        <tr><td>Risk</td><td>The specification and timetable may change; an inaccurate compliance claim is a legal and reputational risk. Mitigation: verify against official sources; make no claim until the integration is tested end to end.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D19. What team shape, and what to outsource?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>The minimum shape in section 17.6:</strong> a backend lead and engineer, a web front-end engineer, an Android engineer, a product owner, a field research lead with two researchers, and part-time security, legal and design support. Outsource design, legal review, penetration testing and translation. Never outsource or rush money-path correctness.</td></tr>
+        <tr><td>Evidence</td><td>The workstream dependencies in section 17.5 show that one backend team must serve both clients and that field research needs people who speak the merchants' languages and are trusted in the market.</td></tr>
+        <tr><td>Business reason</td><td>Capacity is the binding constraint on the whole plan. Hiring in the wrong order delays revenue.</td></tr>
+        <tr><td>Technical implications</td><td>One backend team owns the API contract; the web and Android engineers work against it in parallel; the product owner protects the exclusions.</td></tr>
+        <tr><td>Revenue implications</td><td>The team shape is the largest fixed cost in the break-even model (Table 14.5); every hire should be tied to a workstream deliverable.</td></tr>
+        <tr><td>Risk</td><td>Key-person dependency and hiring delays. Mitigation: documented architecture and runbooks; cross-training on the money path; contractors for bounded work.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D20. What are the first 90 days?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Audit, stop the bleeding, harden the core, make it observable, expose the Android API.</strong> Two weeks each for the first, second and fourth phases, four weeks for the third, with a feature freeze for the whole period (Table 6.1).</td></tr>
+        <tr><td>Evidence</td><td>Nothing in this blueprint is based on an inspection of the product. The audit converts assumptions into facts; every later estimate depends on it.</td></tr>
+        <tr><td>Business reason</td><td>A known product can be planned. An unknown one produces surprises at the worst moment, usually during a release.</td></tr>
+        <tr><td>Technical implications</td><td>Money-path fixes, idempotency, webhook verification, rate limiting, versioned API, tenant scoping, Action Scheduler with system cron, audit trail, reconciliation, observability, restore drill, token authentication.</td></tr>
+        <tr><td>Revenue implications</td><td>No direct revenue for 90 days. It is the precondition for the pilot, the Android release and the first paying merchants.</td></tr>
+        <tr><td>Risk</td><td>The feature freeze breaks; the audit finds a structural problem. Mitigation: the freeze is a founder decision with a visible date; if the audit finds a critical defect, all other work stops until it is fixed.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p0">P0</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D21. What are the go or no-go criteria for the marketplace?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Agree the kill criteria in section 10.8 and the phase 0 metrics in workstream C before any marketplace build begins.</strong> In summary: fewer than 30 verified sellers after 8 weeks, fewer than 10% of RFQs converting after 3 months, or negative contribution per order for 3 consecutive months each trigger a stop or a redesign.</td></tr>
+        <tr><td>Evidence</td><td>The B2B platforms that failed raised large sums and scaled assets and credit before unit economics were proven. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a></td></tr>
+        <tr><td>Business reason</td><td>Pre-committed criteria prevent sunk-cost escalation and protect the BOS and Android tracks from distraction.</td></tr>
+        <tr><td>Technical implications</td><td>Instrument the metrics from the first concierge order: RFQ conversion, contribution per order, dispute rate, decision time, delivery cost and failure rate.</td></tr>
+        <tr><td>Revenue implications</td><td>Protects capital. A marketplace that is stopped early returns the team to the subscription business, which is the nearer source of revenue.</td></tr>
+        <tr><td>Risk</td><td>Emotional attachment to the marketplace idea. Mitigation: a written decision at each gate, with the reasons, reviewed by the founder and the product owner.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p1">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+  <details>
+    <summary>D22. When should international expansion be considered?</summary>
+    <div class="dbody">
+      <div class="table-wrap"><table class="matrix"><tbody>
+        <tr><td style="width:17%">Recommendation</td><td><strong>Not before Nigeria is reliable, profitable and validated.</strong> Keep the data model ready for multiple currencies and jurisdictions, and treat Paystack's country coverage as the natural first expansion path when the time comes. Spend nothing on expansion in 2027.</td></tr>
+        <tr><td>Evidence</td><td>Paystack serves businesses registered in Nigeria, Ghana, South Africa and Kenya. <a class="ref" href="#r36">36</a> <a class="ref" href="#r56">56</a> <a class="ref" href="#r57">57</a> Each additional market adds a data protection regime, a tax system and a payments landscape. <a class="ref" href="#r174">174</a> <a class="ref" href="#r175">175</a> <a class="ref" href="#r176">176</a> <a class="ref" href="#r177">177</a> <a class="ref" href="#r178">178</a> <a class="ref" href="#r179">179</a> The brief places international readiness last in the priority order.</td></tr>
+        <tr><td>Business reason</td><td>Nigeria is a large market with an unmet need for the product described here. Expansion multiplies compliance cost and divides a small team.</td></tr>
+        <tr><td>Technical implications</td><td>Money stored as integer minor units with an explicit currency; tax and invoice models configurable per jurisdiction; no hard-coded Nigerian assumptions in the domain layer.</td></tr>
+        <tr><td>Revenue implications</td><td>No revenue contribution in the 2027 plan. The cost of readiness is small if it is designed in now and large if it is retrofitted later.</td></tr>
+        <tr><td>Risk</td><td>Distraction and premature localisation. Mitigation: a written trigger for expansion, such as 12 months of profitable Nigerian operations and a stable product.</td></tr>
+        <tr><td>Priority</td><td><span class="pill p3">P3</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </details>
+
+  <h3 id="r18-approval">18.3 Founder approval list</h3>
+  <p>The following require the founder's decision. Each is stated so that it can be answered with a yes or a no, and each has a consequence if it is not answered.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:5%">☐</th><th style="width:42%">Approval</th><th>Consequence of not deciding</th></tr></thead>
+      <tbody>
+        <tr><td>☐</td><td><strong>Confirm the Google Play account type and age</strong>, and whether the 12-tester closed-test rule applies.</td><td>The release timeline cannot be planned. <a class="ref" href="#r1">1</a></td></tr>
+        <tr><td>☐</td><td><strong>Approve the two-week product verification audit</strong> and a 90-day feature freeze.</td><td>The stabilisation plan has no authority; the team continues to add features to an unmeasured system.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the Android P0 scope and exclusions</strong> (Report 7), including no live chat, bookings, marketing tools, full POS or in-app purchase in the first release.</td><td>Scope creep delays the release; a policy breach risks the listing.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the positioning:</strong> reconciliation and debt ledger first; no payment acquiring; partner with existing rails.</td><td>The product tries to compete with terminals and gateways, which it cannot win.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the pricing test</strong> (₦3,500, ₦7,500, ₦15,000 with a limited free tier) and the usage charge for messages.</td><td>The pilot cannot test willingness to pay; the first price becomes a guess.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the marketplace sequencing:</strong> B2B directory and RFQ first, protected checkout second, open B2C last; no inventory, credit or fleet.</td><td>Build money is spent before the model is validated.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the transaction-protection approach:</strong> protected prepayment through a licensed partner for qualifying orders, pay on delivery under guardrails, and no dependence on OPay Shield.</td><td>The marketplace either holds funds it must not hold or makes a protection promise it cannot fund.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the Onitsha field programme and its budget</strong>, including association engagement, a second city, and a paid pilot.</td><td>The hypotheses in this blueprint remain hypotheses; the product is built on them.</td></tr>
+        <tr><td>☐</td><td><strong>Appoint a data protection officer and commission legal review</strong> of payments, consumer protection, data processing and marketplace terms.</td><td>Launch proceeds with unmitigated regulatory risk.</td></tr>
+        <tr><td>☐</td><td><strong>Accept that a January 2027 production release is not achievable</strong> and approve the January closed beta and spring production plan.</td><td>The team ships to a date rather than to a standard, in a product that handles money.</td></tr>
+        <tr><td>☐</td><td><strong>Approve the decision to approach partners directly</strong> (payment providers, logistics aggregators, an identity-verification provider, a conditional-settlement partner, and optionally OPay and Moniepoint).</td><td>Integrations and commercial terms remain unverified; the research team cannot obtain them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r18-monday">18.4 What to do first</h3>
+  <div class="callout good">
+    <span class="ct">The first week</span>
+    <ol>
+      <li>Answer the eleven approvals above. They take an afternoon and unblock everything.</li>
+      <li>Start the two-week audit on Monday. It is the cheapest and most valuable work available.</li>
+      <li>Confirm the Play Console account type and the app's current build state.</li>
+      <li>Put the interview guide and survey into translation and testing, and recruit two field researchers.</li>
+      <li>Write to two payment providers, one logistics aggregator and one conditional-settlement provider to request commercial terms. These conversations take weeks and can run in parallel.</li>
+    </ol>
+  </div>
+  <p>Everything else in this document depends on those five actions. The strategy is sound in its direction, but its timing, its prices and its feature choices are hypotheses until the audit and the field programme replace them with facts. <span class="b rec">Recommendation</span></p>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

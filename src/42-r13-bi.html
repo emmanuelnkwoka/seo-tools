@@ -1,0 +1,118 @@
+<section class="report" id="r13-bi">
+  <div class="report-kicker">Report 13</div>
+  <h2>Business intelligence and automation</h2>
+  <p class="lede">A micro-merchant does not need a dashboard. They need answers to five questions, delivered before they think to ask. This report defines those questions, the data model that answers them truthfully, the reports that are worth building, and an automation engine that cannot run away with a merchant's business.</p>
+
+  <h3 id="r13-questions">13.1 The five questions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">#</th><th style="width:28%">Question</th><th style="width:32%">The answer, as the product should give it</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>How much money did we really receive today, and in what form?</td><td>Verified total, split by cash, transfer, terminal and online, with unverified claims shown separately</td><td>The owner's most frequent question; the basis of trust in every other number</td></tr>
+        <tr><td>2</td><td>Who owes me, and for how long?</td><td>Total owed, ageing buckets, the five largest debtors, and what has become overdue since yesterday</td><td>Informal credit is common and unrecorded; the evidence on record keeping and credit access suggests that this is where money is lost. <a class="ref" href="#r65">65</a> <a class="ref" href="#r67">67</a> <a class="ref" href="#r70">70</a></td></tr>
+        <tr><td>3</td><td>What is running out, and what is not moving?</td><td>Low-stock and out-of-stock lists for tracked products; slow-moving items by value</td><td>Stock-outs lose sales; slow stock ties up cash</td></tr>
+        <tr><td>4</td><td>What did my staff do that I would not have done?</td><td>Discounts, voids, refunds, price changes, cash variances and stock adjustments, with reasons</td><td>Accountability is a buying trigger for owners with staff</td></tr>
+        <tr><td>5</td><td>Who are my best customers, and are they coming back?</td><td>Repeat rate, customers by spend and frequency, and those whose ordering has stopped</td><td>Retention is cheaper than acquisition, and most micro-merchants do not know their repeat rate</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 13.1. Everything else in business intelligence is secondary for this segment. A product that answers these five questions well will be used daily; a product with forty charts will not.</caption>
+  </div>
+
+  <h3 id="r13-model">13.2 A data model that answers truthfully</h3>
+  <p>Business intelligence fails when the numbers are computed in different places from different data. The rules below make the numbers defensible.</p>
+  <ul>
+    <li><strong>Ledgers, not counters.</strong> Money, stock and debt are append-only ledgers. A balance is the sum of entries. A report reads the same ledger that the operational screens read, so the numbers cannot diverge.</li>
+    <li><strong>One definition per metric.</strong> "Sales" means the value of completed sales excluding voids, in the period of the sale's completion time, in the business's time zone. "Received" means verified payments, not payment claims. The dictionary is versioned, and a change to a definition creates a new version with an effective date.</li>
+    <li><strong>Server-side computation.</strong> No business metric is computed on the device. The device displays values and the time they were computed.</li>
+    <li><strong>Daily snapshots.</strong> A nightly job stores per-business, per-branch and per-product aggregates: sales, verified payments by rail, debt balances by ageing bucket, stock on hand and value, exceptions by type. Reports read snapshots for history and the ledger for today.</li>
+    <li><strong>Time zones and periods.</strong> All timestamps are stored in UTC and reported in the business's time zone (West Africa Time). A business day ends at the owner's chosen closing time, not at midnight, because a shop that closes at 21:00 does not think in calendar days.</li>
+    <li><strong>Reconciliation as a data-quality gate.</strong> The nightly job verifies that the sum of payment records equals the sum of verified payments, that the stock ledger equals the stock balances, and that debt entries sum to customer balances. Any mismatch blocks the report and raises an alert, rather than showing a wrong number quietly.</li>
+    <li><strong>No silent backfills.</strong> If a historical record is corrected, the correction is a new entry with a reason, and the report shows the effect.</li>
+  </ul>
+
+  <h3 id="r13-reports">13.3 The reports worth building</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Report</th><th style="width:30%">Contents</th><th style="width:16%">Frequency</th><th>Audience</th></tr></thead>
+      <tbody>
+        <tr><td>Daily cash-up</td><td>Sales, verified payments by rail, unverified claims, refunds, cash expected against cash counted, variance</td><td>Daily, at close</td><td>Owner, manager</td></tr>
+        <tr><td>Sales by product</td><td>Units and value by product and category, margin where cost is known, comparison with the previous period</td><td>Daily and weekly</td><td>Owner, manager</td></tr>
+        <tr><td>Debt ageing</td><td>Balances by bucket, movement in the period, promises to pay, reminders sent, recovered amounts</td><td>Daily list; weekly summary</td><td>Owner, manager</td></tr>
+        <tr><td>Stock movement and variance</td><td>Movements by reason, count variances by product and staff member, slow-moving stock by value, expiry risk</td><td>Weekly</td><td>Owner, manager</td></tr>
+        <tr><td>Staff exceptions</td><td>Discounts, voids, refunds, price changes, cash variances, stock adjustments by staff member and reason</td><td>Daily feed; weekly summary</td><td>Owner only</td></tr>
+        <tr><td>Channel performance</td><td>Orders and revenue by source, cost per order where spend is known, repeat rate, abandoned checkouts</td><td>Weekly</td><td>Owner</td></tr>
+        <tr><td>Customer cohorts</td><td>New and returning customers, retention by month, top customers by spend, customers whose ordering has stopped</td><td>Monthly</td><td>Owner</td></tr>
+        <tr><td>Compliance pack</td><td>Sales and payment records in the format an accountant or the tax authority needs, with the six-year retention rule applied <a class="ref" href="#r67">67</a> <a class="ref" href="#r137">137</a></td><td>On demand and monthly</td><td>Owner, accountant</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 13.2. Eight reports. Each one answers a question an owner actually asks; none requires a chart to be understood. A competitor already reports by branch, staff, product and payment method, so these are table stakes, not differentiators. <a class="ref" href="#r105">105</a></caption>
+  </div>
+  <p><strong>Presentation rules.</strong> Numbers first, in naira with thousands separators; comparisons with the previous period in small text; one chart only where a trend is the point (seven-day sales, debt ageing). Every report shows the period, the time zone and the time it was generated. Exports are CSV and PDF. Nothing requires a mouse hover to read.</p>
+
+  <h3 id="r13-automation">13.4 Automation</h3>
+  <p>Automation is where a business operating system earns the word "intelligent", and where it can do damage. The design principle is: automate the repetitive and the reversible; require a person for the irreversible.</p>
+  <h4>What to automate first</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">Automation</th><th style="width:26%">Trigger and action</th><th>Guardrail</th></tr></thead>
+      <tbody>
+        <tr><td>Payment received</td><td>On verified payment: mark the sale or invoice paid, send a receipt, update the customer's ledger</td><td>Fires only on verified payment; receipt is sent once per payment</td></tr>
+        <tr><td>Unverified claim follow-up</td><td>If a transfer claim is unverified after 4 hours: notify the owner; after 24 hours: notify again and message the customer with a template</td><td>Maximum two messages; stops when resolved</td></tr>
+        <tr><td>Order acknowledgement</td><td>If an order is not confirmed within 15 minutes: notify the assignee; at 60 minutes: notify the owner</td><td>One escalation chain per order; stops when confirmed</td></tr>
+        <tr><td>Low stock</td><td>When a tracked product falls below its reorder point: notify the owner and manager; optionally draft a purchase order</td><td>Once per product per day; drafts require approval before sending</td></tr>
+        <tr><td>Debt reminders</td><td>When a debt reaches 7, 14 or 30 days overdue: queue a reminder message for approval or send it under the owner's rule</td><td>Never more than one reminder per customer per 7 days; the owner can pause all reminders</td></tr>
+        <tr><td>Daily summary</td><td>At the owner's chosen time: generate and deliver the daily summary</td><td>Skipped when there is no activity, unless enabled</td></tr>
+        <tr><td>End-of-day reminder</td><td>If the day is not closed by the deadline: notify the owner</td><td>Once per day</td></tr>
+        <tr><td>Reconciliation</td><td>Nightly: reconcile payments, stock and debt; raise an alert on mismatch</td><td>Read-only; cannot change records</td></tr>
+        <tr><td>Inactive customer</td><td>When a repeat customer has not ordered for 60 days: add to a "win back" list for the owner</td><td>Creates a task, never sends a message automatically</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>What never runs without a person</h4>
+  <ul>
+    <li>Moving money: refunds, payouts, transfers, changes to payout accounts.</li>
+    <li>Changing prices or discounts beyond the owner's own rule.</li>
+    <li>Changing permissions, roles or security settings.</li>
+    <li>Deleting or merging customer records, or writing off a debt.</li>
+    <li>Sending marketing messages.</li>
+    <li>Anything that a merchant would be surprised to learn happened without them.</li>
+  </ul>
+  <h4>Engine design</h4>
+  <ul>
+    <li><strong>Triggers are events, not polling.</strong> The transactional outbox from Report 6 publishes domain events (payment verified, order created, stock below reorder point). The automation engine consumes them. This guarantees that an automation cannot fire for a transaction that was rolled back, and cannot miss one that committed.</li>
+    <li><strong>Every action is idempotent.</strong> An action carries a key derived from the event and the rule, so a retried event cannot send two messages or create two tasks.</li>
+    <li><strong>Rate limits per tenant and per rule.</strong> A runaway rule cannot send a thousand messages; it stops at the limit and alerts the owner and the platform.</li>
+    <li><strong>Loop detection.</strong> An action that triggers another rule is tracked; a chain deeper than a configured depth is stopped and logged.</li>
+    <li><strong>Retries with backoff and a dead-letter queue.</strong> A failed action is retried a bounded number of times, then parked for a human.</li>
+    <li><strong>Audit.</strong> Every rule execution records the event, the rule version, the conditions evaluated, the action taken and the result. The owner can see what the system did and why.</li>
+    <li><strong>Kill switch.</strong> The owner can pause all automation, and the platform can disable a rule globally if it misbehaves.</li>
+    <li><strong>Versioned rules.</strong> Changing a rule does not affect events already processed; a rule change creates a new version with an effective time.</li>
+  </ul>
+  <p>On the current platform, the queue should be Action Scheduler, registered before <code>plugins_loaded</code>, driven by a real system cron with WordPress's pseudo-cron disabled, with the tenant identifier in every job payload. <a class="ref" href="#r171">171</a> <a class="ref" href="#r168">168</a> <a class="ref" href="#r167">167</a> <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r13-access">13.5 Access and privacy</h3>
+  <ul>
+    <li>Reports inherit the same permissions as the underlying data. A staff member who cannot see a customer's debt cannot see the debt report.</li>
+    <li>Branch scoping applies to every report. A manager of one branch sees only that branch.</li>
+    <li>Exports are audited: who exported what, when.</li>
+    <li>Aggregated, anonymised benchmarks across businesses (for example, "typical gross margin in your category") are a later feature and must be opt-in, with a minimum number of businesses in any cohort so that no single business can be identified. <span class="b rec">Recommendation</span></li>
+    <li>Customer-level analytics are personal data under the Nigeria Data Protection Act; retention and deletion rules apply to them as they do to the operational records. <a class="ref" href="#r134">134</a></li>
+  </ul>
+
+  <h3 id="r13-sequence">13.6 Sequence and anti-patterns</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td>With the BOS MVP</td><td>The five questions as screens, not reports: Today, debts, low stock, staff exceptions, repeat customers. Daily summary. Nightly reconciliation.</td></tr>
+        <tr><td>After stabilisation</td><td>The eight reports with exports; daily snapshots; the compliance pack; the first five automations (payment received, claim follow-up, order acknowledgement, low stock, daily summary).</td></tr>
+        <tr><td>Later</td><td>Debt reminders and win-back tasks; rule builder for merchants; benchmarks with opt-in; forecasting for reorder quantities.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <span class="ct">Anti-patterns to avoid</span>
+    <p>Building a dashboard before the ledgers are correct; computing the same metric in three places; showing a number without its period or its time zone; charting everything; letting automation send messages without a cap; and adding a rule builder for merchants before the fixed automations are reliable. Each of these has cost other products dearly. <span class="b rec">Recommendation</span></p>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

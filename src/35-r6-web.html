@@ -1,0 +1,135 @@
+<section class="report" id="r6-web">
+  <div class="report-kicker">Report 6</div>
+  <h2>Web application stability blueprint</h2>
+  <p class="lede">This report gives the engineering team a sequence for turning a broad plugin into a dependable web application. It is a plan, not an assessment: the research team has not inspected the code. Every item is written so that it can be accepted or rejected by the people who know the system.</p>
+
+  <h3 id="r6-verdict">6.1 Architecture verdict</h3>
+  <div class="callout">
+    <span class="ct">Verdict</span>
+    <p><strong>Stabilise the existing WordPress application first; do not rewrite it and do not migrate to a new stack before the Android MVP is in test.</strong> A rewrite would reset every reliability lesson, delay the Android app by quarters, and produce a second unstable system. A stabilised plugin that exposes a clean, versioned REST API can serve both the web app and the Android app. The decision to migrate to a dedicated application stack should be taken only after the audit in section 5.6 shows that specific constraints (for example, query performance at scale or multi-tenant isolation) cannot be met on the current platform. <span class="b rec">Recommendation</span></p>
+  </div>
+  <p>The reasoning rests on three observations. First, the declared feature set is wide; a rewrite would have to reproduce all of it before it could replace the current product. Second, the Android application needs an API that is stable and versioned, and that API can be built on the existing data model. Third, the two tracks are competing for the same small team, so a shared backend is the only way to run them in parallel.</p>
+
+  <h3 id="r6-arch">6.2 Target architecture on the current platform</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Design</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Presentation</td><td>Keep the current admin and storefront experience; progressively replace the heaviest screens with lighter, API-driven views.</td><td>Merchants keep their habits; the team avoids a big-bang user-interface change.</td></tr>
+        <tr><td>Application API</td><td>A versioned REST API under a single namespace (for example, <code>/wp-json/xpatsoft/v1/</code>) with a documented contract, consistent error codes, pagination, filtering and idempotency keys on every write.</td><td>The Android app and future integrations depend on a contract that does not change under them. A single namespace also makes authentication and rate limiting uniform.</td></tr>
+        <tr><td>Authentication</td><td>Token-based authentication for the app (short-lived access token plus refresh token, device binding, revocation), separate from browser cookies. WordPress application passwords are acceptable for server-to-server use but are not a mobile session model.</td><td>Mobile sessions must be revocable per device; a stolen browser cookie must not grant API access.</td></tr>
+        <tr><td>Authorisation</td><td>Capabilities per role, checked in a single authorisation service, with tenant scope applied to every query. No query may run without a tenant filter.</td><td>Cross-tenant leakage is the one failure that ends the business.</td></tr>
+        <tr><td>Domain services</td><td>Separate modules for catalogue, orders, payments, inventory, customers, conversations, notifications, automation, licensing. Each module owns its tables and exposes events; no module reads another module's tables directly.</td><td>Enables independent testing, replacement and scaling; prevents the "one big plugin file" failure.</td></tr>
+        <tr><td>Events and jobs</td><td>A transactional outbox writes an event in the same database transaction as the state change; a worker publishes it to queues; workers run outside the web request.</td><td>Guarantees that a paid order is never without its notification, invoice and stock movement, even if the process crashes. Running jobs in the web request causes timeouts and lost work.</td></tr>
+        <tr><td>Background processing</td><td>A managed queue with retries, exponential backoff, dead-letter handling and per-tenant concurrency limits. On WordPress, Action Scheduler is the appropriate tool; register it early (before <code>plugins_loaded</code>) and use a real system cron with <code>DISABLE_WP_CRON</code> enabled. Every job payload must carry the tenant identifier. <a class="ref" href="#r171">171</a> <a class="ref" href="#r168">168</a></td><td>WordPress cron depends on page requests and is unreliable for money-critical work. Tenant identifiers in payloads prevent cross-tenant job execution in a shared worker.</td></tr>
+        <tr><td>Data</td><td>Custom tables for orders, payments, stock movements, audit and events, with indexes designed for the actual queries. Avoid storing transactional data in <code>wp_posts</code> and <code>wp_postmeta</code>. Use a database transaction around every multi-table write.</td><td>Post meta is slow at scale and makes integrity constraints and reporting difficult.</td></tr>
+        <tr><td>Files and media</td><td>Object storage with signed URLs, image processing off the web server, per-tenant prefixes.</td><td>Keeps the web server stateless and makes backup and restore simpler.</td></tr>
+        <tr><td>Caching</td><td>Redis for sessions, rate limits, short-lived read caches and locks. Cache keys must include the tenant identifier. Never cache authorisation decisions for longer than a role change can be propagated.</td><td>Protects the database, supports distributed locks for stock and payment idempotency.</td></tr>
+        <tr><td>Observability</td><td>Structured logs with request, user, tenant and trace identifiers; error tracking; metrics for latency, queue depth and job age; alerting on money-path symptoms.</td><td>Reliability cannot be improved without measurement.</td></tr>
+        <tr><td>Backups</td><td>Continuous database replication plus daily snapshots stored outside the application account; monthly restore drills.</td><td>Backups that have never been restored are not backups.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Tenancy model</h4>
+  <p>The company intends to serve many businesses. Two patterns exist on WordPress: one database with a tenant identifier on every row (shared schema), or a separate site per tenant in a multisite network (isolated schema). <a class="ref" href="#r167">167</a> <a class="ref" href="#r169">169</a> <span class="b rf">Research finding</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Pattern</th><th>Advantages</th><th>Costs</th><th>Fit for XPATSOFT-BOS</th></tr></thead>
+      <tbody>
+        <tr><td>Shared schema with tenant ID</td><td>One deployment, simple migrations, efficient connection use, easy cross-tenant analytics (anonymised)</td><td>Every query must filter by tenant; a single missing filter is a data breach; noisy neighbours</td><td>Preferred for the core SaaS. Requires a mandatory tenant scope in the data-access layer, enforced in code review and by automated tests.</td></tr>
+        <tr><td>Multisite (site per tenant)</td><td>Strong isolation; familiar to WordPress teams; per-site plugins and themes</td><td>Table count grows linearly; cross-site reporting is slow; shared plugin code must be network-activated and version-aligned</td><td>Acceptable for the existing plugin if already in place. Costly as the tenant count grows.</td></tr>
+        <tr><td>Separate database per tenant</td><td>Strongest isolation; per-tenant restore</td><td>Operational overhead for migrations, connection pooling and backups</td><td>Reserve for enterprise or regulated customers if ever requested.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The marketplace and BOS must also be separated at the data layer. Marketplace services should never receive BOS merchant credentials, and a marketplace operator's analytics must not include a merchant's confidential sales, customer or payment data without explicit, revocable consent. This is an architectural boundary, enforced by separate service accounts and separate API scopes. <span class="b rec">Recommendation</span></p>
+
+  <h4>REST API contract rules</h4>
+  <p>The WordPress REST API is the natural host for this contract, but its defaults must be tightened for a multi-tenant business application. <a class="ref" href="#r170">170</a></p>
+  <ul>
+    <li>Version in the path. Breaking changes require a new version; old versions are deprecated with a published date and a minimum 90-day window.</li>
+    <li>All writes accept an <code>Idempotency-Key</code> header; the server stores the key and the response for 24 hours and returns the stored response on repeat.</li>
+    <li>Errors use a single envelope: machine code, human message, field details, request identifier.</li>
+    <li>Dates are ISO 8601 in UTC; money is an integer in the currency's minor unit plus an explicit currency code. Naira amounts are stored in kobo.</li>
+    <li>Lists are cursor-paginated with a stable sort; filters are whitelisted.</li>
+    <li>Every endpoint declares the roles that may call it and the tenant scope it applies.</li>
+    <li>Rate limits are per tenant and per user, and the response includes the remaining quota.</li>
+  </ul>
+
+  <h4>Security baseline</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Transport</td><td>TLS 1.2 or later everywhere; HSTS; secure cookies; no mixed content.</td></tr>
+        <tr><td>Authentication</td><td>Strong password hashing (bcrypt or Argon2); multi-factor authentication for owners and administrators; session rotation on privilege change; device revocation.</td></tr>
+        <tr><td>Authorisation</td><td>Server-side checks on every endpoint; no reliance on hidden buttons; deny by default.</td></tr>
+        <tr><td>Input handling</td><td>Prepared statements for all queries; output escaping in all templates; strict content security policy; file upload validation by type and content, stored outside the web root.</td></tr>
+        <tr><td>Secrets</td><td>API keys and gateway credentials stored in a secrets manager or environment configuration, never in the database in plain text, never in version control; separate keys per environment.</td></tr>
+        <tr><td>Webhooks</td><td>Signature verification against the raw body; replay protection by timestamp window; idempotent processing; unknown events acknowledged and logged.</td></tr>
+        <tr><td>Rate limiting</td><td>Login, password reset, OTP and public endpoints protected by per-IP and per-account limits.</td></tr>
+        <tr><td>Logging</td><td>Never log card data, full bank account numbers, passwords, tokens or message content. Log identifiers and outcomes.</td></tr>
+        <tr><td>Dependencies</td><td>Automated scanning; patch critical vulnerabilities within 7 days; remove unused plugins and themes; pin versions.</td></tr>
+        <tr><td>Administration</td><td>Separate administrator accounts from daily accounts; audit log for all administrative actions; no shared credentials.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r6-reliability">6.3 Reliability engineering</h3>
+  <h4>Payment reliability</h4>
+  <ol>
+    <li><strong>Never trust the client callback.</strong> A payment is confirmed only by a server-side verification call or a verified webhook. The browser or app redirect is a hint.</li>
+    <li><strong>One payment intent per order.</strong> A unique constraint on the order-to-payment mapping prevents two successful charges for one order. If a second charge occurs, it is flagged for refund automatically.</li>
+    <li><strong>Idempotent webhook handling.</strong> Store the provider event identifier; a repeated event returns success without re-running the side effects.</li>
+    <li><strong>Reconciliation job.</strong> Every night, compare local payment records with the provider's transaction list or settlement report; mismatches create a ticket.</li>
+    <li><strong>Distinct states.</strong> Payment states must distinguish authorised, captured, settled, held, pending, failed, reversed, refunded and disputed. "Paid" must never be a single boolean.</li>
+    <li><strong>Refunds and reversals.</strong> Treated as first-class records with their own audit trail and their own reconciliation.</li>
+    <li><strong>Bank transfer verification.</strong> Where a merchant accepts direct transfers, use a verification service or a dedicated virtual account per order; do not rely on screenshots.</li>
+  </ol>
+
+  <h4>Data integrity</h4>
+  <ul>
+    <li>Database transactions for every multi-table write; no partial orders.</li>
+    <li>Stock is a ledger of movements with a cached balance; the balance is recomputed nightly and discrepancies are alerted.</li>
+    <li>Append-only audit records for sales, payments, refunds, stock adjustments, price changes, role changes and exports. Audit rows are never updated or deleted.</li>
+    <li>Soft deletion for business records with a retention policy; hard deletion only through a documented data-erasure process that respects legal retention duties.</li>
+  </ul>
+
+  <h4>Performance</h4>
+  <ul>
+    <li>Budget: first contentful paint under 2.5 seconds on a mid-range Android device on 3G for the owner's most-used screens; API read p95 under 800 ms.</li>
+    <li>Design for the 36% of connections that are still 2G and the majority that are 4G with variable quality. <a class="ref" href="#r58">58</a></li>
+    <li>Lazy-load images; serve WebP; keep the initial page under 300 KB where possible.</li>
+    <li>Paginate everything; no unbounded list endpoints.</li>
+    <li>Move exports, reports and bulk imports to background jobs with a download link.</li>
+  </ul>
+
+  <h4>Observability and incident response</h4>
+  <ul>
+    <li>Dashboards: request rate, error rate, latency, queue depth, job age, webhook lag, payment success rate, database CPU and slow queries.</li>
+    <li>Alerts that page a human: payment success rate drop, webhook lag above 5 minutes, queue age above 15 minutes, error rate above 2%, any cross-tenant authorisation failure, certificate expiry under 14 days.</li>
+    <li>Incident process: declare, communicate on a status page, mitigate, resolve, and write a blameless post-incident review with a dated action list.</li>
+    <li>Runbooks for the ten most likely incidents: gateway down, webhook backlog, database failover, bad deployment, credential leak, queue stalled, storage failure, certificate expiry, third-party API change, payment reconciliation mismatch.</li>
+  </ul>
+
+  <h3 id="r6-plan">6.4 Ninety-day stabilisation plan</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Days</th><th>Work</th><th>Exit criteria</th></tr></thead>
+      <tbody>
+        <tr><td>0. Audit and instrument</td><td>1 to 14</td><td>Run the section 5.6 audit; add error tracking, structured logging and basic metrics; inventory all third-party dependencies and credentials; confirm backups and perform one restore.</td><td>Audit report published; one restore completed; baseline dashboards live.</td></tr>
+        <tr><td>1. Stop the bleeding</td><td>15 to 30</td><td>Fix every money-path defect found; add idempotency keys to sales and payments; implement webhook signature verification and duplicate handling; add rate limiting to auth endpoints; rotate any exposed credential.</td><td>Zero duplicate sales in a 500-sale test; forged webhooks rejected; login rate limiting active.</td></tr>
+        <tr><td>2. Harden the core</td><td>31 to 60</td><td>Extract the versioned REST API with a documented contract; implement tenant scoping in the data layer with automated cross-tenant tests; move background work to Action Scheduler with system cron; add the audit trail; add the nightly payment reconciliation job.</td><td>API contract published; cross-tenant tests pass; reconciliation runs daily with zero unexplained mismatches for 7 consecutive days.</td></tr>
+        <tr><td>3. Make it observable and recoverable</td><td>61 to 75</td><td>Alerting and runbooks; status page; automated restore drill; performance work on the top ten slow queries and heaviest screens; load test at twice the peak observed.</td><td>Alerts fire correctly in a game day; restore time measured; p95 read latency within budget.</td></tr>
+        <tr><td>4. Prepare for Android</td><td>76 to 90</td><td>Token authentication and device management; the endpoints the Android MVP needs; push-notification registration and delivery receipts; offline-safe semantics (what may be done offline and what may not); rate limits.</td><td>The Android app can complete the MVP flows against staging with no direct database access.</td></tr>
+      </tbody>
+    </table>
+    <caption>Table 6.1. The plan assumes a team of three to five engineers. Durations are estimates and should be re-planned after the audit. <span class="b hyp">Hypothesis</span></caption>
+  </div>
+  <div class="callout warn">
+    <span class="ct">Dependencies and constraints</span>
+    <p>The plan depends on the team's ability to freeze new feature work for 90 days. If that is not possible, at minimum phases 0 and 1 must be completed before any Android release, because the Android app will amplify every money-path defect by making it available on a device that is always in the merchant's pocket.</p>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

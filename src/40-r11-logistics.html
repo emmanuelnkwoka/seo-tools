@@ -1,0 +1,136 @@
+<section class="report" id="r11-logistics">
+  <div class="report-kicker">Report 11</div>
+  <h2>Logistics and delivery</h2>
+  <p class="lede">Delivery is where a marketplace's promise is tested. This report describes the freight reality that shapes Nigerian trade, compares the delivery models, sets out an integration architecture that does not depend on any single courier, and lists what must be measured because no published rate card could be found.</p>
+
+  <h3 id="r11-reality">11.1 The freight reality</h3>
+  <p>Nigeria's import trade is concentrated in Lagos, and goods for the South-East travel by road from there. The National Inland Waterways Authority has stated that 60% to 65% of inbound cargo ends in the South-East, mainly Onitsha and Aba, and that the Onitsha River Port was concessioned in July 2022 to serve as a destination port. <a class="ref" href="#r96">96</a> <a class="ref" href="#r97">97</a> Importer accounts put Lagos-to-Onitsha container haulage at ₦700,000 to ₦1 million in 2020, <a class="ref" href="#r98">98</a> and an analyst view is that routing cargo for Onitsha, Aba, Owerri and Port Harcourt through Lagos is what drives the congestion. <a class="ref" href="#r99">99</a> and an academic review gives ₦1.8 million to ₦2.3 million for a 40-foot container from Lagos to Kano in late 2023. <a class="ref" href="#r100">100</a> These are dated figures from 2020 to 2023 and should be treated as background, not as current costs. <span class="b ii">Industry indication</span></p>
+  <p>Three consequences follow for the product:</p>
+  <ul>
+    <li><strong>Wholesale goods move in bulk, not parcels.</strong> A B2B order is a carton, a pallet or a truckload, dispatched by the seller's own vehicle, a hired van or a haulage operator, with a waybill. Parcel couriers are the last mile, not the whole journey.</li>
+    <li><strong>Delivery windows are shaped by the market calendar.</strong> Onitsha's Main Market has been closed on Mondays for more than 260 weeks under the sit-at-home practice, and the market is being rebuilt with new gates and operating hours. <a class="ref" href="#r81">81</a> <a class="ref" href="#r87">87</a> Delivery promises must respect the days when the market is shut.</li>
+    <li><strong>Cost is local and variable.</strong> No published rate card was found for any Nigerian courier. Rates depend on city, distance, weight, vehicle type, fuel and demand. Any cost model in this blueprint is therefore a method, not a number.</li>
+  </ul>
+
+  <h3 id="r11-models">11.2 Delivery models</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18%">Model</th><th style="width:26%">How it works</th><th style="width:24%">Strengths</th><th>Weaknesses and evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Seller self-delivery</td><td>The seller's own rider or vehicle delivers</td><td>No platform cost; the seller controls the customer experience; common in wholesale</td><td>No tracking unless the seller reports it; no proof of delivery standard; the platform cannot enforce a delivery window</td></tr>
+        <tr><td>Platform riders</td><td>The marketplace employs or contracts riders in one city</td><td>Full control of the experience and of cash handling</td><td>High fixed cost, low utilisation outside peak hours, employment and safety obligations, cash reconciliation burden. The distressed B2B platforms owned fleets and warehouses; the survivor of that group is asset-light. <a class="ref" href="#r131">131</a> <a class="ref" href="#r133">133</a></td></tr>
+        <tr><td>Third-party aggregator</td><td>One API gives access to several couriers, with rate comparison, labels and tracking</td><td>Fast to integrate; no fleet; coverage across cities; the platform can switch couriers</td><td>Aggregator margin; service quality varies by courier; coverage gaps outside major cities; the platform is one step removed from the courier</td></tr>
+        <tr><td>Direct courier integration</td><td>The platform integrates each courier's own API</td><td>Best rates and deepest features with a specific courier</td><td>Each integration is a project with its own onboarding, contract and support; several are enterprise-gated</td></tr>
+        <tr><td>Pickup stations</td><td>Buyers collect from a staffed location</td><td>Fewer failed deliveries; lower cost per order; a place to inspect goods. The market leader reports 75% of shipped packages going through pickup stations. <a class="ref" href="#r128">128</a></td><td>Requires a station network and staffing; not suited to bulk wholesale; the station becomes a trust and security point</td></tr>
+        <tr><td>Haulage and waybill</td><td>Bulk goods travel with a waybill on a truck or van, often with the buyer's driver or a trusted agent</td><td>Matches how wholesale actually moves; the waybill is the document of title and receipt</td><td>No tracking; disputes depend on the waybill and the driver's evidence; theft and diversion risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r11-integration">11.3 Integration architecture: aggregator first, courier adapters second</h3>
+  <p>The recommended architecture is a logistics abstraction layer inside the marketplace: one internal shipment model, with adapters for each provider. The marketplace should start with an aggregator and add direct courier integrations only where volume justifies the cost. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:16%">Provider</th><th style="width:36%">Verified technical surface</th><th style="width:22%">Onboarding</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Shipbubble</td><td>Label creation with a rate request token, service code, courier identifier, insurance code and a cash-on-delivery flag; a courier list with operational status; and a coverage endpoint that returns pickup and delivery states per courier. <a class="ref" href="#r149">149</a> <a class="ref" href="#r150">150</a> <a class="ref" href="#r151">151</a></td><td>Not verified</td><td>Documented, public API reference. The courier list shows operational status, so a courier that is down can be excluded automatically. <a class="ref" href="#r150">150</a></td></tr>
+        <tr><td>GIG Logistics</td><td>REST and JSON with bearer-token authentication; booking, waybill, tracking, rate calculation and webhooks, according to a secondary description. <a class="ref" href="#r148">148</a> An official plugin listing names the documentation host and test and production endpoints. <a class="ref" href="#r147">147</a></td><td>Enterprise onboarding requiring company registration, tax identification and a signed agreement, per the secondary source <a class="ref" href="#r148">148</a></td><td>The enterprise gate means the integration cannot be completed by a small team without a commercial agreement.</td></tr>
+        <tr><td>Sendbox</td><td>Token authentication with rate and tracking endpoints; practitioner notes record that there is no cancel endpoint. <a class="ref" href="#r152">152</a></td><td>Not verified</td><td>The absence of a cancel endpoint must be handled in the platform's own state model.</td></tr>
+        <tr><td>Kwik</td><td>Bikes, vans and trucks; primarily Lagos and Abuja; API and plugins. <a class="ref" href="#r154">154</a></td><td>Not verified</td><td>Coverage is concentrated in two cities; Onitsha coverage is unverified.</td></tr>
+        <tr><td>Gokada</td><td>Not applicable</td><td>Not applicable</td><td><strong>Excluded.</strong> The company filed for Chapter 11 protection in October 2024, according to a vendor comparison. <a class="ref" href="#r153">153</a></td></tr>
+      </tbody>
+    </table>
+    <caption>Table 11.1. Logistics providers. All technical descriptions except the Shipbubble API reference come from secondary sources and must be confirmed during integration. Research date 3 December 2026.</caption>
+  </div>
+
+  <h4>Internal shipment model</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Entity</th><th>Fields</th></tr></thead>
+      <tbody>
+        <tr><td>Shipment</td><td>id, order_id, provider, service_code, courier_id, status, weight, dimensions, declared_value, insurance_code, is_cod, cod_amount, pickup_address, delivery_address, expected_delivery_date, created_at</td></tr>
+        <tr><td>Tracking event</td><td>shipment_id, provider_status, normalised_status, location, description, occurred_at, received_at</td></tr>
+        <tr><td>Waybill</td><td>shipment_id, waybill_number, document_url, issuer, issued_at</td></tr>
+        <tr><td>Proof of delivery</td><td>shipment_id, type (signature, photo, code, station scan), evidence_url, recipient_name, occurred_at, source (courier, seller, buyer, station)</td></tr>
+        <tr><td>Delivery exception</td><td>shipment_id, type (failed attempt, refused, damaged, lost, address problem, recipient unavailable), reason, occurred_at, resolution</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Provider statuses are normalised into a small set (created, picked up, in transit, out for delivery, delivered, failed, returned, cancelled, lost) so that the rest of the platform does not depend on any courier's vocabulary. Tracking is received by webhook where available and by polling where it is not, with a poll interval that respects the provider's rate limits. Every shipment carries an idempotency key for label creation, because a duplicated label is a duplicated charge. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r11-pod">11.4 Waybills and proof of delivery</h3>
+  <p>The waybill is the most important document in wholesale trade. It is what the driver carries, what the buyer signs, and what a dispute is decided on. The platform should generate a waybill for every B2B order, whether or not a courier is used, with: seller and buyer details, order reference, item descriptions and quantities with pack conversions, declared value, number of items, the terms of delivery, the payment status, and a space for the receiver's name, signature, phone and date. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">Proof type</th><th style="width:30%">How it is captured</th><th>Strength as evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Courier proof of delivery</td><td>The courier's own record, received by API</td><td>Strongest, because it is independent of buyer and seller</td></tr>
+        <tr><td>Signed waybill</td><td>Photo of the signed waybill uploaded by the driver or the seller</td><td>Strong if the signature and the order reference are legible; weak if the photo is poor</td></tr>
+        <tr><td>Delivery code</td><td>A one-time code the buyer gives the rider on receipt</td><td>Strong for confirming that the right person received the goods; can be shared with the seller in advance, so it is not proof of condition</td></tr>
+        <tr><td>Pickup station scan</td><td>Station staff scan the parcel at collection</td><td>Strong for parcel orders; the station is the platform's agent</td></tr>
+        <tr><td>Buyer confirmation in the app</td><td>The buyer taps "received"</td><td>Direct, but it is the buyer's own statement and can be withheld</td></tr>
+        <tr><td>Photo of goods at the door</td><td>Rider photo</td><td>Weak on its own; useful as supporting evidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The release rule for protected payments should require the strongest available evidence, with a fallback: if there is no courier proof but there is a signed waybill or a delivery code, the buyer still has the review window; if there is no evidence at all, the order is treated as undelivered. The rule must be published. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r11-pickup">11.5 Pickup stations</h3>
+  <p>The market leader's experience is that pickup stations carry most of its volume: 75% of shipped packages in the second quarter of 2026, up from 71%. <a class="ref" href="#r128">128</a> The reasons are practical: a buyer who is not at home does not miss the delivery, the station can hold the parcel, and the cost per order is lower than a door-to-door attempt. <span class="b vf">Verified fact</span> for the figure; <span class="b hyp">Hypothesis</span> for the reasons</p>
+  <p>For the marketplace, pickup points could be existing trusted locations: a merchant's shop that agrees to receive parcels for a fee, a partner station, or an association office in a market. The requirements are the same wherever they are: a named person responsible, a scan on receipt and on collection, a holding period, a storage limit, a fee, insurance for parcels in custody, and a daily reconciliation. A station that cannot reconcile should not be a station. <span class="b rec">Recommendation</span></p>
+  <p>Pickup is not suitable for bulk B2B orders, which need a vehicle and a receiving bay. For B2B, the equivalent of a pickup station is the seller's warehouse or shop, where the buyer's driver collects against a waybill.</p>
+
+  <h3 id="r11-cost">11.6 Cost model</h3>
+  <p>Because no rate card could be verified, the platform must build its own cost model from live quotes. The method:</p>
+  <ol>
+    <li>Define a standard basket of test shipments: weights (1 kg, 5 kg, 20 kg, 100 kg, 500 kg), distances (same neighbourhood, across the city, to a nearby city, to Lagos, to the North), and service types (bike, car, van, truck; same day, next day, standard).</li>
+    <li>Obtain quotes from each aggregator and courier for that basket, monthly, and store them with the date.</li>
+    <li>Compute the all-in cost per delivered order: courier fee, aggregator fee, failed-attempt cost, return cost, insurance, packaging, and the cost of cash handling where pay on delivery is used.</li>
+    <li>Track the realised cost per order in production and compare with the quote; the difference is the leakage that the platform must find.</li>
+    <li>Decide who pays: the buyer (as a published delivery fee), the seller (as a fulfilment cost), or the platform (subsidised, with a limit). The decision must be explicit, because a "free delivery" promise is a subsidy that has to be funded.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="ct">Not researched</span>
+    <p>Current delivery prices in Onitsha, intra-city rider rates, inter-city haulage rates, and the cost of failed deliveries were not obtained. No figure in this report should be used as a price. The pilot in Report 16 must collect them. <span class="b unv">Unverified</span></p>
+  </div>
+
+  <h3 id="r11-onitsha">11.7 Onitsha-specific considerations</h3>
+  <ul>
+    <li><strong>Market calendar.</strong> Deliveries to and from the Main Market must avoid Mondays, when the market has been closed for more than 260 weeks, and must take account of the new operating hours in the rebuilt market. <a class="ref" href="#r81">81</a> <a class="ref" href="#r87">87</a> The platform should hold a market calendar per city and use it in delivery estimates.</li>
+    <li><strong>Reconstruction.</strong> More than 10,000 shops were marked for demolition from 1 March 2026, and the rebuild was reported at 72% complete on 27 October with a December target and more than 6,000 shops. <a class="ref" href="#r82">82</a> <a class="ref" href="#r86">86</a> <a class="ref" href="#r87">87</a> Addresses, shop numbers and access gates are changing. Address data must be re-verified during the pilot, and the address model must support landmarks and directions as well as street names.</li>
+    <li><strong>Security and access.</strong> The rebuilt market is planned with three major and eight minor gates, CCTV and an independent power plant. <a class="ref" href="#r87">87</a> Delivery riders may face access rules; the platform should ask the association for the rules rather than assume.</li>
+    <li><strong>Trust in the last mile.</strong> Reported fraud patterns include fake logistics agents. <a class="ref" href="#r75">75</a> A buyer should be able to see the rider's identity, the company and the waybill number in the app before the rider arrives, and a rider should never ask for a transfer to a personal account.</li>
+    <li><strong>Association relationships.</strong> The traders' association has its own conflict-resolution committee and revenue-collection role. <a class="ref" href="#r101">101</a> The platform should understand and respect these structures; it should not position itself as a substitute for them.</li>
+  </ul>
+
+  <h3 id="r11-risks">11.8 Risks and partner selection</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>A courier fails or exits (as Gokada did)</td><td>Aggregator-first architecture; at least two couriers per city; automatic exclusion of couriers whose operational status is down</td></tr>
+        <tr><td>Coverage gaps outside major cities</td><td>Query the coverage endpoint before promising a service; fall back to seller self-delivery with a platform waybill</td></tr>
+        <tr><td>Cash on delivery leakage</td><td>Limit cash collection to verified riders; reconcile daily; do not let the platform's staff hold cash overnight</td></tr>
+        <tr><td>Failed deliveries and returns</td><td>Pickup points; delivery windows; address verification; measure the failed-attempt rate per courier and per area</td></tr>
+        <tr><td>Damage and loss in transit</td><td>Declared value and insurance where available; packaging guidance for sellers; photo evidence at pickup and delivery for high-value orders</td></tr>
+        <tr><td>Fake riders and impersonation</td><td>Rider identity visible to the buyer; one-time delivery codes; a rule that payment is never made to a personal account</td></tr>
+        <tr><td>Rate changes without notice</td><td>Monthly quote refresh; a buffer in the delivery fee; a published policy on how and when delivery fees change</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Partner selection criteria:</strong> licence and registration; coverage in the launch cities; API quality and documentation; webhook support; proof-of-delivery quality; cash-on-delivery terms and reconciliation timing; insurance; claims process and time to settle; rate transparency; financial stability; and a named account manager. Score each provider on these before integrating. <span class="b rec">Recommendation</span></p>
+
+  <h3 id="r11-sequence">11.9 Sequence</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td>With the BOS MVP</td><td>Waybill generation and delivery status on orders; no courier integration. Merchants record the courier and the waybill number by hand.</td></tr>
+        <tr><td>Marketplace phase 1</td><td>Aggregator integration for labels, rates, tracking and coverage; normalised statuses; proof-of-delivery capture; delivery exceptions; waybill document for every B2B order.</td></tr>
+        <tr><td>Marketplace phase 2</td><td>Pickup points in the launch city; cash-on-delivery rules and reconciliation; insurance; a second aggregator or a direct courier in the highest-volume lane.</td></tr>
+        <tr><td>Later</td><td>Route optimisation, rider app, own fleet: only if volume and unit economics justify the fixed cost. The evidence from failed B2B platforms argues against owning assets early. <a class="ref" href="#r131">131</a> <a class="ref" href="#r132">132</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>

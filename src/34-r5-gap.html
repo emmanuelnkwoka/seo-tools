@@ -1,0 +1,111 @@
+<section class="report" id="r5-gap">
+  <div class="report-kicker">Report 5</div>
+  <h2>XPATSOFT-BOS product gap analysis</h2>
+  <p class="lede">The company describes a broad existing product. This report does not dispute that description; it classifies it. Every capability is marked as declared, unverified or missing, states what would have to be checked to promote it, and identifies the capabilities that the evidence says a Nigerian business operating system cannot be without.</p>
+
+  <h3 id="r5-status">5.1 Status classification</h3>
+  <div class="legend-grid">
+    <div><span class="b decl">Declared capability</span> The company states the capability exists or has foundations. No independent evidence.</div>
+    <div><span class="b unv">Unverified implementation</span> The research team cannot confirm that it is complete, secure, performant or in production use.</div>
+    <div><span class="b rec">Required validation</span> A specific test that would establish the true status. These form the verification audit in section 5.6.</div>
+    <div><span class="b hyp">Missing or not declared</span> Not mentioned in the brief. Either not built or not considered; treated as a gap until shown otherwise.</div>
+  </div>
+
+  <h3 id="r5-register">5.2 Register of declared capabilities</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:16%">Area</th><th style="width:30%">Declared in the brief</th><th style="width:27%">Status and principal risk</th><th>Validation required</th></tr></thead>
+      <tbody>
+        <tr><td>Commerce</td><td>Product management, orders, invoices, payments, refunds, commerce operations</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: order and payment state may be inconsistent under retries or partial failure.</td><td>Create 200 orders with simulated gateway failures; check for duplicates, orphan payments and incorrect stock.</td></tr>
+        <tr><td>Point of sale</td><td>Dedicated POS interface, SKU and barcode lookup, customer selection, multiple payment methods, split payments, cash change, discounts, part-payment and credit sales, receipts, recent sales, duplicate-sale protection</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: duplicate-sale protection is claimed but its mechanism is unknown; split payments and part-payments are complex state machines.</td><td>Double-submit test on slow networks; offline queue test; split-payment reconciliation; credit-sale ledger integrity; receipt numbering continuity.</td></tr>
+        <tr><td>Inventory</td><td>Stock management, stock movements, suppliers, stock counts, reorder intelligence</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: stock may drift from sales under concurrency; valuation method unknown.</td><td>Concurrent sale test on last unit; stock count reconciliation; negative-stock policy; valuation method (FIFO, weighted average) documented.</td></tr>
+        <tr><td>CRM</td><td>Contacts, leads, customer attribution, activities, customer records</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: duplicate contacts; no merge; attribution logic unclear.</td><td>Duplicate detection and merge; attribution rules; export of customer data.</td></tr>
+        <tr><td>Customer communication</td><td>Conversations, notes, saved replies, assignment, missed conversations, history, email logs</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: channel coverage and message delivery unknown; email logs may not equal delivery.</td><td>Channel inventory; delivery and failure handling; retention; attachment security; permission model.</td></tr>
+        <tr><td>Marketing</td><td>Meta, Google and TikTok integrations; marketing reporting architecture</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: "reporting architecture" may be a data model rather than a working integration.</td><td>Confirm which APIs are live (Pixel, Conversions API, Events API, GA4), token handling, consent, and what is reported.</td></tr>
+        <tr><td>Payments</td><td>Paystack, Flutterwave, Monnify integrations or support planning</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: webhook signature verification, idempotency and reconciliation are the highest-risk code in the product.</td><td>Replay webhook tests; forged-signature tests; duplicate-event tests; settlement reconciliation against provider dashboards.</td></tr>
+        <tr><td>Automation</td><td>Trigger-based workflows, conditions, actions</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: unbounded loops, runaway notifications, no per-tenant limits.</td><td>Loop and rate-limit tests; failure and retry behaviour; per-tenant quotas; audit of every action.</td></tr>
+        <tr><td>Bookings</td><td>Service bookings, appointments, reminders</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: time zones, reminders and cancellations.</td><td>Reminder delivery, cancellation and rescheduling, calendar export.</td></tr>
+        <tr><td>Notifications</td><td>Web push, order notifications, daily summaries, operational alerts</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: no priority model; web push does not reach the Android app; no per-user preferences beyond on or off.</td><td>Inventory of notification types, channels and recipients; quiet hours; digest behaviour; delivery measurement.</td></tr>
+        <tr><td>Visitor intelligence</td><td>Live visitors, approximate geography, activity, chat initiation, reporting, alerts</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: privacy (location and device data), consent, data retention; battery and cost on mobile.</td><td>Data inventory and lawful basis; consent banner; retention; whether it can be disabled per tenant.</td></tr>
+        <tr><td>Storefront</td><td>Reviews, carousels, bundles, discounts, delivery, mobile shopping, image workflows, industry presets, video reviews</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: breadth without depth; performance on low-end devices; moderation of reviews.</td><td>Page weight and load time on 3G; review moderation and fraud; accessibility.</td></tr>
+        <tr><td>Platform</td><td>Installable PWA, staff permissions, device registration, licensing, subscription allowances, multi-business considerations</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: licensing and allowances may be client-side or bypassable; multi-business isolation unknown.</td><td>Tenant isolation tests; licence enforcement tests; device registration lifecycle; PWA versus native capability overlap.</td></tr>
+        <tr><td>Android</td><td>Separate Flutter or native application under development and restructuring</td><td><span class="b decl">Declared</span> <span class="b unv">Unverified</span> Risk: toolchain version, target API level, 16 KB support, notification permission flow, backend API readiness.</td><td>Check Flutter version (3.35 or later targets API 36), Android Gradle Plugin 8.5.1 or later, plugin native libraries, release build on low-end device. <a class="ref" href="#r17">17</a> <a class="ref" href="#r12">12</a></td></tr>
+      </tbody>
+    </table>
+    <caption>Table 5.1. Declared capability register. Nothing in this table is a statement that a feature works; it is a statement of what must be checked.</caption>
+  </div>
+
+  <h3 id="r5-missing">5.3 Capabilities that are missing or not declared</h3>
+  <p>The following are not mentioned in the brief. The research team treats each as a gap because the market, regulatory or competitive evidence makes it necessary. Priority reflects the Android MVP and the first 90 days after launch.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Gap</th><th>Why it is needed</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Payment reconciliation engine across cash, transfer, POS and online</td><td>Payments are multi-rail and verified in different places; the owner's core question is what was actually received. <a class="ref" href="#r51">51</a> <a class="ref" href="#r65">65</a></td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Customer debt ledger with ageing and reminders</td><td>Informal credit is ubiquitous and unrecorded; bad debt is a principal loss for small merchants. <span class="b hyp">Hypothesis</span></td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Idempotency and duplicate-request prevention on every money path</td><td>Duplicate sales and double charges destroy trust and create accounting errors.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Append-only audit trail for sales, payments, stock and permissions</td><td>Staff accountability and dispute resolution require an immutable record of who did what.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Offline-first capture with a safe "unverified payment" state</td><td>Connectivity is intermittent; claiming a payment succeeded offline would be false. <a class="ref" href="#r58">58</a></td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Notification priority model with per-user preferences and digests</td><td>The product philosophy is to notify without overwhelming; this requires a data model, not a setting.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Observability: structured logs, error tracking, health checks, queue depth alerts</td><td>Without it, reliability work is guesswork.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Backups with tested restore and a disaster recovery plan</td><td>Business records are the product; losing them ends the relationship.</td><td><span class="pill p0">P0</span></td></tr>
+        <tr><td>Data export and portability (sales, customers, stock, payments)</td><td>Merchants must be able to leave with their data; it is a trust and procurement requirement, and supports accountant handoff.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>E-invoicing readiness (Invoice Reference Number workflow, Access Point Provider integration path)</td><td>Enforcement for medium taxpayers begins January to March 2027 and for emerging taxpayers in 2028. <a class="ref" href="#r137">137</a></td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>Tax-ready record retention (six years) and export formats</td><td>Section 31 of the Nigeria Tax Administration Act. <a class="ref" href="#r67">67</a></td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>WhatsApp Business Platform integration for order, invoice and debt messages</td><td>WhatsApp is the dominant business channel; utility messages cost about US$0.0067 each for Nigerian numbers. <a class="ref" href="#r162">162</a></td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>Delivery and waybill integration through an aggregator</td><td>Waybills, tracking and proof of delivery are central to wholesale and online trade. <a class="ref" href="#r149">149</a></td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>API versioning, rate limiting and a published API contract for the Android app</td><td>The Android app and future integrations depend on a stable, versioned contract.</td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>Multi-branch stock transfers and per-branch permissions</td><td>Multi-shop owners are a core persona and the association's market is being reorganised. <a class="ref" href="#r87">87</a></td><td><span class="pill p1">P1</span></td></tr>
+        <tr><td>Cash drawer and shift reconciliation</td><td>Cash variance is a daily source of loss and dispute in retail.</td><td><span class="pill p2">P2</span></td></tr>
+        <tr><td>Batch and expiry management</td><td>Food, pharma and cosmetics merchants lose margin to expiry; Moniebook already markets expiry tracking. <a class="ref" href="#r105">105</a></td><td><span class="pill p2">P2</span></td></tr>
+        <tr><td>Purchase orders and goods received</td><td>Reorder intelligence without purchase orders is incomplete for distributors.</td><td><span class="pill p2">P2</span></td></tr>
+        <tr><td>Accountant export and integration (CSV, API, possibly Zoho Books or QuickBooks formats)</td><td>Accountants are influencers in software selection for growing businesses.</td><td><span class="pill p2">P2</span></td></tr>
+        <tr><td>Public status page and incident communication</td><td>Merchants need to know whether a problem is theirs or the platform's.</td><td><span class="pill p2">P2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r5-reliability">5.4 What "stable" should mean</h3>
+  <p>The brief asks for a highly reliable web application. Reliability should be defined as measurable targets, not as a feeling. The following are proposed service levels for the first production year; they are recommendations and should be adjusted to the team's capacity. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Measure</th><th>Target</th><th>How it is verified</th></tr></thead>
+      <tbody>
+        <tr><td>Core API availability (auth, sales, payments, stock reads)</td><td>99.5% monthly, excluding announced maintenance</td><td>Synthetic checks from two regions every minute</td></tr>
+        <tr><td>Core read latency on a 3G profile</td><td>95th percentile under 800 ms for today, orders, customers, stock lists</td><td>Automated performance test with throttling</td></tr>
+        <tr><td>Duplicate sales or duplicate charges</td><td>Zero</td><td>Idempotency keys plus a nightly duplicate-detection query</td></tr>
+        <tr><td>Payment webhook processing</td><td>99.9% processed within 60 seconds; 100% reconciled within 24 hours</td><td>Queue metrics and a daily reconciliation job against provider settlement reports</td></tr>
+        <tr><td>Data loss</td><td>Recovery point objective 15 minutes; recovery time objective 2 hours</td><td>Monthly restore drill into an isolated environment</td></tr>
+        <tr><td>Background jobs</td><td>No job older than 15 minutes in a healthy queue; failed jobs retried with backoff and surfaced</td><td>Queue depth and age alerts</td></tr>
+        <tr><td>Security</td><td>No critical or high findings open for more than 7 days</td><td>Dependency scanning, static analysis, and an independent penetration test before the Play production release</td></tr>
+        <tr><td>Support response</td><td>First response within 4 business hours for payment or data-loss issues</td><td>Helpdesk metrics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="r5-opportunity">5.5 Competitive opportunities</h3>
+  <p>Three opportunities follow from the gap analysis and the competitor evidence in Report 4:</p>
+  <ol>
+    <li><strong>Own the reconciliation and debt layer.</strong> These are the two capabilities that the competitor set does not centre, and both map to frequent, expensive merchant problems. <span class="b rf">Research finding</span></li>
+    <li><strong>Turn compliance into a feature.</strong> E-invoicing readiness, six-year retention and clean exports create a reason to pay that is independent of the owner's enthusiasm for record keeping. <span class="b rec">Recommendation</span></li>
+    <li><strong>Be the owner console above existing rails.</strong> Integrate with Moniepoint, OPay, PalmPay, Paystack, Flutterwave and Monnify rather than asking merchants to replace them. This converts the strongest competitor into a potential partner. <span class="b rec">Recommendation</span></li>
+  </ol>
+
+  <h3 id="r5-audit">5.6 Two-week verification audit</h3>
+  <p>Before any new feature work, the team should run a structured audit of the existing product. The output is a single spreadsheet with one row per declared capability, a status (working, partial, broken, absent), evidence (screenshots, logs, test results), severity, and a recommended action. <span class="b rec">Recommendation</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Activity</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>1 to 2</td><td>Environment inventory: production, staging, backups, monitoring, payment credentials, API keys, third-party accounts, domain and certificate expiry, Play Console account type</td><td>Asset and account register; immediate risks list</td></tr>
+        <tr><td>3 to 4</td><td>Money-path testing: checkout, POS sale, split payment, part-payment, refund, webhook replay, forged webhook, duplicate submit, slow network, gateway downtime</td><td>Transaction integrity report with reproduction steps</td></tr>
+        <tr><td>5 to 6</td><td>Data model and tenancy review: table design for orders, payments, stock movements; tenant scoping; permissions; audit trail presence</td><td>Data model findings; cross-tenant test results</td></tr>
+        <tr><td>7 to 8</td><td>Security review: authentication, session handling, REST API authentication, CSRF, XSS, SQL injection, file upload, secrets storage, rate limiting, logging of sensitive data</td><td>Security findings with severity</td></tr>
+        <tr><td>9 to 10</td><td>Performance: query profiling on large tables, API latency, page weight, mobile rendering, background job throughput</td><td>Performance baseline and top ten bottlenecks</td></tr>
+        <tr><td>11 to 12</td><td>Feature walkthrough against Table 5.1: each declared capability exercised end to end</td><td>Capability status register</td></tr>
+        <tr><td>13 to 14</td><td>Android readiness: toolchain, target API, 16 KB, notification permission, API contract, auth flow, offline behaviour</td><td>Android readiness report and gap list</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <a class="backtop no-print" href="#cover">↑ Back to top</a>
+</section>
