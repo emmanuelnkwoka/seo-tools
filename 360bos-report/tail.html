@@ -1,0 +1,72 @@
+</main>
+</div>
+<footer class="foot">
+ <div class="foot-in">
+  <p><b>360BOS — International Trademark, Intellectual Property and Brand Clearance Report.</b> Prepared for XPATSOFT INNOVATION. Research date 4 December 2026. All sources accessed on that date unless otherwise stated.</p>
+  <p><b>Status of this document.</b> Independent research dossier. It is not a legal opinion, it was not prepared by a licensed trademark attorney or accredited trademark agent, and it does not create a lawyer–client relationship. It does not give legal advice. Several essential official registers — Nigeria, the United States, the United Kingdom, the European Union, the WIPO Global Brand Database, Madrid Monitor, South Africa, Kenya and Ghana — could not be searched; the conclusions are conditional on the searches set out in §14. No registration, application number, status, owner, date or fee in this report has been assumed: each is labelled with its evidence status and linked to its source.</p>
+  <p><b>How to use it.</b> Read §1 for the decision and its six conditions, §4 for the Nigerian position, §13 for the risk matrix and §16 for the ten answers. Print or save as PDF using the button in the sidebar; the layout is print-ready and all sections expand automatically.</p>
+  <p class="small">File: <code>360BOS_INTERNATIONAL_TRADEMARK_AND_BRAND_CLEARANCE_REPORT.html</code> · Single self-contained file; no external resources are loaded.</p>
+ </div>
+</footer>
+<button id="top" type="button" aria-label="Back to top" title="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 3.5 3 9.5h3.6V15h4.8V9.5H15z" fill="currentColor"/></svg></button>
+<script>
+(function(){
+ "use strict";
+ // 1. Filter every findings table from one search box
+ var q=document.getElementById('q'),cnt=document.getElementById('qcount');
+ var tables=[].slice.call(document.querySelectorAll('table.ft'));
+ function filt(){
+  var t=(q.value||'').toLowerCase().replace(/\s+/g,' ').trim();
+  var total=0,shown=0;
+  tables.forEach(function(tb){
+   var rows=tb.tBodies[0]?tb.tBodies[0].rows:[];
+   for(var i=0;i<rows.length;i++){
+    var r=rows[i];total++;
+    var m=!t||r.textContent.toLowerCase().replace(/\s+/g,' ').indexOf(t)>-1;
+    r.style.display=m?'':'none';if(m)shown++;
+   }
+  });
+  if(cnt)cnt.textContent=t?(shown+' of '+total+' rows match “'+q.value.trim()+'”'):(total+' rows across '+tables.length+' searchable tables');
+ }
+ if(q){q.addEventListener('input',filt);q.addEventListener('search',filt);filt();}
+
+ // 2. Table of contents: highlight the section in view
+ var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+ var secs=links.map(function(a){try{return document.querySelector(a.getAttribute('href'));}catch(e){return null;}}).filter(Boolean);
+ function spy(){
+  var y=window.pageYOffset+140,cur=secs[0];
+  for(var i=0;i<secs.length;i++){if(secs[i].offsetTop<=y)cur=secs[i];}
+  links.forEach(function(a){a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur.id);});
+ }
+ window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
+
+ // 3. Open a <details> block when its contents are linked to
+ function openFromHash(){
+  var h=window.location.hash;if(!h||h.length<2)return;
+  var el=null;try{el=document.querySelector(h);}catch(e){return;}
+  if(!el)return;
+  var d=el.closest?el.closest('details'):null;
+  while(d){d.open=true;d=d.parentElement?d.parentElement.closest('details'):null;}
+ }
+ window.addEventListener('hashchange',openFromHash);openFromHash();
+
+ // 4. Expand / collapse / print
+ var ea=document.getElementById('exp'),ca=document.getElementById('col'),pb=document.getElementById('prt');
+ if(ea)ea.addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
+ if(ca)ca.addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=false;});});
+ function openForPrint(){document.querySelectorAll('details').forEach(function(d){if(!d.hasAttribute('data-was'))d.setAttribute('data-was',d.open?'1':'0');d.open=true;});}
+ function restoreAfterPrint(){document.querySelectorAll('details').forEach(function(d){if(d.getAttribute('data-was')!=='1')d.open=false;d.removeAttribute('data-was');});}
+ if(pb)pb.addEventListener('click',function(){openForPrint();window.print();});
+ window.addEventListener('beforeprint',openForPrint);
+ window.addEventListener('afterprint',restoreAfterPrint);
+
+ // 5. Back to top
+ var top=document.getElementById('top');
+ if(top){
+  window.addEventListener('scroll',function(){top.classList.toggle('on',window.pageYOffset>600);},{passive:true});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+ }
+})();
+</script>
+</body>
+</html>
