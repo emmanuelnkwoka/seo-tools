@@ -1,0 +1,65 @@
+<section class="report" aria-labelledby="s8">
+  <div class="report-kicker">Section 8</div>
+  <h2 id="s8">Inventory and supplier management</h2>
+  <p class="lede">Inventory is the clearest gap between BosApp's plan table and its documentation. "Inventory management" is a flag on the Business and Enterprise plans; the product page describes stock updates in three sentences; the user guide describes only an In Stock / Out of Stock switch that every plan has. There is no supplier, purchase-order, warehouse, transfer, count, alert or valuation capability anywhere in the public evidence.</p>
+
+  <h3 id="s8-1">What each source says</h3>
+  <table>
+    <thead><tr><th>Source</th><th>Statement</th><th>What it establishes</th></tr></thead>
+    <tbody>
+      <tr><td>Pricing table {{cite:pricing}}</td><td>"Inventory management" is listed under Business and Enterprise; absent from Free and Starter</td><td>Plan gating. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Inventory product page {{cite:inventory}}</td><td>Use "the inventory tools available on your plan to keep quantities up to date": organise products, record changes as products come in or go out, review before restocking</td><td>That stock changes are recorded, and that a quantity is implied. No fields, screens or reasons. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>User guide {{cite:guide}}</td><td>Each product has a stock status of In Stock or Out of Stock, shown as a switch in the product list</td><td>A binary availability flag, available on every plan. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Live storefront {{cite:prod_pcm|prod_solar}}</td><td>Product pages show "In Stock" as a status label; products need an image and In Stock status to appear on the storefront</td><td>That the flag is displayed to shoppers and controls visibility. <span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Play listing {{cite:play}}</td><td>The description mentions "inventory monitoring" and "monitor available stock"</td><td>Consistent with either a quantity or a flag. <span class="b mc">MARKETING CLAIM</span> at the level of detail given</td></tr>
+      <tr><td>Features page {{cite:features}}</td><td>Inventory is one of the seven areas; the text is a summary of the product page</td><td>No additional detail. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="ct">The central unresolved question: is there a stock quantity?</span>
+    <p>The guide describes a switch with two states {{cite:guide}}. The product page speaks of keeping quantities up to date {{cite:inventory}}. A storefront that shows only "In Stock" is consistent with either. No screenshot, help text or video shows a quantity field. The research therefore records the binary switch as documented and the numeric quantity as unresolved: <span class="b pv">PARTIALLY VERIFIED</span>. A merchant cannot know, from the public evidence, whether BosApp can answer "how many do I have?" See [[INV-03]].</p>
+  </div>
+
+  <h3 id="s8-2">Inventory capabilities assessed</h3>
+  <p>Twelve capabilities were assessed. Two are documented, one is partially verified and nine were looked for and not found.</p>
+  <div class="table-wrap">{{TABLE_INV}}</div>
+
+  <h3 id="s8-3">What a merchant would have to do without these capabilities</h3>
+  <div class="flow">
+    <div class="step"><span class="who">Merchant</span><span class="what">Buy stock from a supplier</span><div class="ev">No purchase order, no supplier record and no goods-received note exist. The purchase is recorded, if at all, as an expense {{cite:guide}}.</div></div>
+    <div class="step"><span class="who">Merchant</span><span class="what">Receive goods</span><div class="ev">No receiving workflow. The merchant sets the product's stock status manually {{cite:guide}}.</div></div>
+    <div class="step out"><span class="who">Merchant</span><span class="what">Sell goods</span><div class="ev">The sale is recorded as an invoice or receipt. No stock deduction or reservation is described, so the stock status does not change automatically {{cite:guide}}.</div></div>
+    <div class="step out"><span class="who">Merchant</span><span class="what">Count stock</span><div class="ev">No count, adjustment or variance tool. Any reconciliation happens outside BosApp.</div></div>
+    <div class="step end"><span class="who">Merchant</span><span class="what">Value the stock</span><div class="ev">No valuation. Profit on the dashboard is revenue minus expenses, so closing stock is not reflected and no cost of goods is deducted {{cite:img_dash}}.</div></div>
+  </div>
+  <p>This is a workable flow for a business with a small, slow-moving catalogue, such as a service provider or a seller of a few dozen items. It is not workable for a retailer with hundreds of lines, a pharmacy, a supermarket or any business that needs to know its cost of goods sold. The sample marketplace contains a pharmacy and a supermarket, which are precisely the kinds of business that would need what is missing {{cite:market}}.</p>
+
+  <h3 id="s8-4">Plan gating</h3>
+  <table>
+    <thead><tr><th>Plan</th><th>Inventory flag</th><th>Products allowed</th><th>In-stock switch</th><th>Implication</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>No</td><td>10</td><td>Yes</td><td>Catalogue with availability flags; no inventory tools</td></tr>
+      <tr><td>Starter</td><td>No</td><td>50</td><td>Yes</td><td>Catalogue with availability flags; no inventory tools</td></tr>
+      <tr><td>Business</td><td>Yes</td><td>100</td><td>Yes</td><td>Inventory tools on up to 100 products; the tools are not described</td></tr>
+      <tr><td>Enterprise</td><td>Yes</td><td>Unlimited</td><td>Yes</td><td>Inventory tools on an unlimited catalogue; the tools are not described</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Sources: pricing table and plan data for the flag and limits {{cite:pricing|pricingjs}}; guide for the in-stock switch {{cite:guide}}.</p>
+
+  <h3 id="s8-5">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Existence</td><td>Confirmed as a plan feature with a public description {{cite:pricing|inventory}}</td></tr>
+      <tr><td>Depth</td><td>Binary availability at most. Quantity, history, valuation, alerts, counts and batch tracking are absent or unresolved</td></tr>
+      <tr><td>Supplier management</td><td>Does not exist in the public evidence</td></tr>
+      <tr><td>Multi-location</td><td>Does not exist in the public evidence</td></tr>
+      <tr><td>Integration with sales</td><td>Not described. Sales do not appear to change or reserve stock</td></tr>
+      <tr><td>Reporting</td><td>No stock report. The product-performance report ranks best sellers, which is not a stock report {{cite:guide}}</td></tr>
+      <tr><td>Fit</td><td>Adequate for a catalogue of tens of items; inadequate for a retailer, distributor, pharmacy or food business</td></tr>
+      <tr><td>Documentation quality</td><td>Poor. Three sentences on a product page and one line in the guide</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

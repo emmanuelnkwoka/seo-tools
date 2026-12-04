@@ -1,0 +1,175 @@
+<section class="report" aria-labelledby="s19">
+  <div class="report-kicker">Section 19</div>
+  <h2 id="s19">User experience and workflows</h2>
+  <p class="lede">BosApp's user experience is built around one loop: create a document, share it on WhatsApp, get paid outside the platform, record the payment, issue a receipt. Every other workflow is a variation on that loop. This section sets out the roles, the platform availability, the five core workflows and the experience gaps that the evidence reveals.</p>
+
+  <h3 id="s19-1">Roles and permissions</h3>
+  <p>No role names appear anywhere in the public evidence. The table below lists the actors that the evidence implies, and states what is known about what each can do. "Implied" means the actor exists because a limit or a route exists, not because a permission is documented.</p>
+  <table class="matrix" id="roleTable">
+    <thead><tr><th>Actor</th><th>Basis</th><th>What they can do</th><th>What is not documented</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Account owner</td><td>Registers the business and holds the subscription {{cite:register|pricing}}</td><td>Everything the product offers, as far as the evidence shows</td><td>Whether the owner has exclusive control of billing, deletion or user management</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as an actor</td></tr>
+      <tr><td>Additional user (Business plan)</td><td>The Business plan allows two users {{cite:pricing}}</td><td>Unknown</td><td>How the second user is invited, what they can see, whether they can delete or export</td><td><span class="b uv">UNVERIFIED</span></td></tr>
+      <tr><td>Additional users (Enterprise)</td><td>"Unlimited users" {{cite:pricing}}</td><td>Unknown</td><td>Whether Enterprise adds roles or permissions</td><td><span class="b uv">UNVERIFIED</span></td></tr>
+      <tr><td>"User allowances and team features"</td><td>One sentence on the business-operations page {{cite:operations}}</td><td>Unknown</td><td>What an allowance is, what it controls, where it is set</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+      <tr><td>Platform administrator</td><td>The <code>/bk-admin</code> route exists and is disallowed for crawlers {{cite:robots}}</td><td>Unknown; the route was not requested</td><td>Purpose, access control, audit</td><td><span class="b ia">INACCESSIBLE</span></td></tr>
+      <tr><td>Shopper</td><td>Uses a public storefront {{cite:store_nex|prod_solar}}</td><td>Browse, add to cart, proceed to checkout, send an order to WhatsApp</td><td>Whether a shopper account exists; the checkout form was not inspected</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Directory visitor</td><td>Uses the public directory and marketplace {{cite:directory|market}}</td><td>Search, filter, sort, open a business page, open a store</td><td>Whether a visitor can leave a review or contact a business through the page</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Public tool user</td><td>Uses the document generators without an account {{cite:tool_inv|faq}}</td><td>Create and download a PDF document</td><td>Whether anything is stored</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="ct">No permission model is published</span>
+    <p>A business that gives a second person access to BosApp cannot know, from the public evidence, what that person can see or change. There is no role list, no permission matrix, no audit log and no statement about whether a second user can issue documents, delete records, change the plan or export data. For a product that handles invoices and receipts, this is a significant gap in published governance. See <a href="#s11">Section 11</a>.</p>
+  </div>
+
+  <h3 id="s19-2">Platform availability by module</h3>
+  <table class="matrix" id="platTable">
+    <thead><tr><th>Module</th><th>Web application</th><th>Android app</th><th>Public web</th><th>Storefront</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Accounts and access</td><td>Yes</td><td>Assumed</td><td>Sign-in and registration pages</td><td>—</td><td>{{cite:register|login|forgot}}</td></tr>
+      <tr><td>Dashboard</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:guide|img_dash}}</td></tr>
+      <tr><td>Clients</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Products and services</td><td>Yes</td><td>Assumed</td><td>—</td><td>Displayed</td><td>{{cite:guide|store_nex}}</td></tr>
+      <tr><td>Documents</td><td>Yes</td><td>Assumed</td><td>Free generators</td><td>—</td><td>{{cite:guide|tool_inv|tool_rcp|tool_quo}}</td></tr>
+      <tr><td>Payments</td><td>Yes</td><td>Assumed</td><td>—</td><td>Conditional</td><td>{{cite:guide|collect|faq}}</td></tr>
+      <tr><td>Expenses and income</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:guide|img_dash}}</td></tr>
+      <tr><td>Debt and credit</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Inventory</td><td>Business plan and above</td><td>Assumed</td><td>—</td><td>Status displayed</td><td>{{cite:pricing|inventory|prod_pcm}}</td></tr>
+      <tr><td>Storefront</td><td>Management</td><td>Assumed</td><td>—</td><td>Yes</td><td>{{cite:guide|store_nex|prod_solar}}</td></tr>
+      <tr><td>Business page</td><td>Management</td><td>Assumed</td><td>Yes</td><td>Linked</td><td>{{cite:bpage_sentral|bpage_nex}}</td></tr>
+      <tr><td>Directory</td><td>—</td><td>—</td><td>Yes</td><td>—</td><td>{{cite:directory}}</td></tr>
+      <tr><td>Marketplace</td><td>—</td><td>—</td><td>Yes</td><td>—</td><td>{{cite:market}}</td></tr>
+      <tr><td>Bulk SMS</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:bulksms}}</td></tr>
+      <tr><td>Points wallet</td><td>Yes</td><td>In-app purchases declared</td><td>—</td><td>—</td><td>{{cite:guide|play}}</td></tr>
+      <tr><td>Reports</td><td>Yes</td><td>Assumed</td><td>—</td><td>—</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Staff and workforce</td><td>Flag only</td><td>—</td><td>—</td><td>—</td><td>{{cite:pricing|operations}}</td></tr>
+      <tr><td>Subscription and plans</td><td>Yes</td><td>Assumed</td><td>Pricing page</td><td>—</td><td>{{cite:pricing|pricingjs}}</td></tr>
+      <tr><td>Privacy and data rights</td><td>Yes</td><td>Assumed</td><td>Request form, deletion page</td><td>Per-store notice</td><td>{{cite:privreq|delete|store_privacy}}</td></tr>
+      <tr><td>Public tools</td><td>—</td><td>—</td><td>Yes</td><td>—</td><td>{{cite:tool_inv|tool_rcp|tool_quo}}</td></tr>
+      <tr><td>Content and blog</td><td>—</td><td>—</td><td>Yes</td><td>—</td><td>{{cite:blog|academy}}</td></tr>
+      <tr><td>Support</td><td>—</td><td>—</td><td>Yes</td><td>—</td><td>{{cite:support|contact|faq}}</td></tr>
+      <tr><td>Advertising</td><td>—</td><td>—</td><td>Yes</td><td>Slots displayed</td><td>{{cite:advertise|img_store}}</td></tr>
+      <tr><td>Integrations</td><td>None published</td><td>—</td><td>—</td><td>—</td><td>{{cite:privacy|subproc}}</td></tr>
+      <tr><td>Automation and AI</td><td>None published</td><td>—</td><td>—</td><td>—</td><td>{{cite:tool_income|privacy}}</td></tr>
+      <tr><td>Administration</td><td>Routes exist</td><td>—</td><td>—</td><td>—</td><td>{{cite:robots|tool_income}}</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">"Assumed" means the capability belongs to the signed-in product and the Android app is the primary client, but no source states that the app supports it. See <a href="#s16-5">§16.5</a>.</p>
+
+  <h3 id="s19-3">Workflow 1 — customer</h3>
+  <details>
+    <summary>Customer record and engagement workflow</summary>
+    <div class="dbody">
+      <div class="flow">
+        <div class="step"><span class="who">Merchant</span><span class="what">Add a client</span><div class="ev">Name and contact details {{cite:guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Issue a document to the client</span><div class="ev">Invoice, receipt or quotation; the document appears on the client's profile {{cite:guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Share it on WhatsApp</span><div class="ev">A share action from the document or the dashboard {{cite:guide|img_dash}}.</div></div>
+        <div class="step out"><span class="who">Merchant</span><span class="what">Record the payment</span><div class="ev">The client's balance falls {{cite:guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Review the client's ranking and balance</span><div class="ev">Clients are ranked by revenue and transactions {{cite:guide}}.</div></div>
+        <div class="step gate"><span class="who">Merchant</span><span class="what">Broadcast to customers by SMS</span><div class="ev">Sender ID must be approved and recipients must have opted in {{cite:bulksms}}.</div></div>
+        <div class="step end"><span class="who">Merchant</span><span class="what">No further customer management</span><div class="ev">No activities, tasks, segments, leads or tickets exist in the public evidence {{cite:guide}}.</div></div>
+      </div>
+    </div>
+  </details>
+
+  <h3 id="s19-4">Workflow 2 — sales</h3>
+  <details>
+    <summary>Sales workflow, from quotation to receipt</summary>
+    <div class="dbody">
+      <div class="flow">
+        <div class="step"><span class="who">Merchant</span><span class="what">Create a quotation</span><div class="ev">Scope, schedule, labour and materials, deposit terms {{cite:tool_quo|guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Create an invoice</span><div class="ev">Client, line items, VAT, due date {{cite:guide|tool_inv}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Send it</span><div class="ev">PDF shared to WhatsApp {{cite:guide|sendinv}}.</div></div>
+        <div class="step gate"><span class="who">Customer</span><span class="what">Pay</span><div class="ev">Outside BosApp: bank transfer, cash, card, cheque or mobile money {{cite:guide|collect}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Verify the payment externally</span><div class="ev">The payments page instructs the merchant to check with the bank or provider {{cite:collect}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Record the payment and issue the receipt</span><div class="ev">One action; partial payments are receipts against the invoice {{cite:guide}}.</div></div>
+        <div class="step end"><span class="who">Merchant</span><span class="what">Revenue and profit update</span><div class="ev">The dashboard shows revenue, expenses and profit {{cite:img_dash}}.</div></div>
+      </div>
+      <p class="muted">No step in this workflow changes stock, creates a ledger entry, sends a reminder or reconciles against a bank statement. Each of those was searched for and not found.</p>
+    </div>
+  </details>
+
+  <h3 id="s19-5">Workflow 3 — inventory</h3>
+  <details>
+    <summary>Inventory workflow, as far as it is documented</summary>
+    <div class="dbody">
+      <div class="flow">
+        <div class="step gate"><span class="who">Merchant</span><span class="what">Subscribe to Business or Enterprise</span><div class="ev">Inventory is a flag on those plans {{cite:pricing}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Add products</span><div class="ev">Name, price, description and images {{cite:guide|inventory}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Set the stock status</span><div class="ev">In Stock or Out of Stock, set manually {{cite:guide}}.</div></div>
+        <div class="step out"><span class="who">Merchant</span><span class="what">Update the status as goods move</span><div class="ev">"Update stock records as goods come in or go out" {{cite:inventory}}. Whether a quantity is stored is unresolved.</div></div>
+        <div class="step"><span class="who">Shopper</span><span class="what">See the status on the storefront</span><div class="ev">"In Stock" on the product page {{cite:prod_pcm|prod_solar}}.</div></div>
+        <div class="step end"><span class="who">Merchant</span><span class="what">No further inventory management</span><div class="ev">No suppliers, purchase orders, transfers, counts, alerts, valuation or inventory reports were found {{cite:guide|inventory}}.</div></div>
+      </div>
+    </div>
+  </details>
+
+  <h3 id="s19-6">Workflow 4 — payment</h3>
+  <details>
+    <summary>Payment workflow, including the points wallet</summary>
+    <div class="dbody">
+      <div class="flow">
+        <div class="step"><span class="who">Customer</span><span class="what">Pay the merchant</span><div class="ev">Outside BosApp, by one of five methods {{cite:guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Check the payment</span><div class="ev">With the bank or the provider {{cite:collect}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Record the method and reference</span><div class="ev">The invoice is marked paid and a receipt is generated {{cite:guide}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Issue the receipt</span><div class="ev">Branded PDF with the amount in words and a PAID watermark {{cite:img_receipt}}.</div></div>
+        <div class="step gate"><span class="who">Merchant</span><span class="what">Optional: pay BosApp for points</span><div class="ev">Points are bought through Paystack according to the guide; the Android app declares in-app purchases {{cite:guide|play}}.</div></div>
+        <div class="step"><span class="who">Merchant</span><span class="what">Spend points</span><div class="ev">10 points per SMS unit; 1,000 points for the first storefront activation {{cite:guide}}.</div></div>
+        <div class="step end"><span class="who">Merchant</span><span class="what">No reconciliation</span><div class="ev">No bank feed, statement import or settlement report was found {{cite:guide|collect}}.</div></div>
+      </div>
+    </div>
+  </details>
+
+  <h3 id="s19-7">Workflow 5 — automation</h3>
+  <details>
+    <summary>Automation workflow: what exists and what does not</summary>
+    <div class="dbody">
+      <div class="flow">
+        <div class="step end"><span class="who">System</span><span class="what">Receipt is generated when a payment is recorded</span><div class="ev">The only automatic document behaviour the evidence supports {{cite:guide}}.</div></div>
+        <div class="step end"><span class="who">System</span><span class="what">Client balance follows from linked documents</span><div class="ev">Implied by the client profile and receivables view {{cite:guide}}.</div></div>
+        <div class="step end"><span class="who">System</span><span class="what">Dashboard totals are computed</span><div class="ev">Revenue, expenses, profit and client count {{cite:img_dash}}.</div></div>
+        <div class="step out"><span class="who">Not found</span><span class="what">Triggers, rules and workflows</span><div class="ev">No automation feature is described anywhere {{cite:guide|sitemap}}.</div></div>
+        <div class="step out"><span class="who">Not found</span><span class="what">Reminders, alerts and notifications</span><div class="ev">No overdue notices, low-stock alerts or scheduled reports {{cite:guide}}.</div></div>
+        <div class="step out"><span class="who">Not found</span><span class="what">Scheduled and recurring actions</span><div class="ev">No recurring invoices, scheduled SMS or scheduled reports {{cite:guide|bulksms}}.</div></div>
+        <div class="step out"><span class="who">Not found</span><span class="what">Synchronisation and webhooks</span><div class="ev">No API, webhook or connector {{cite:sitemap|privacy}}.</div></div>
+      </div>
+      <p>The absence of automation is the defining characteristic of the user experience. The merchant is the integration: they move every piece of information between WhatsApp, their bank and BosApp by hand.</p>
+    </div>
+  </details>
+
+  <h3 id="s19-8">Onboarding and first-run experience</h3>
+  <table>
+    <thead><tr><th>Step</th><th>What is published</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>1. Discover</td><td>Home page, product pages, free tools, blog, Play listing</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>2. Try without an account</td><td>Three document generators work without sign-up {{cite:tool_inv|faq}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>3. Register</td><td>Step 1: name, email, phone, password with a stated rule. Step 2: business details. The account is created after step 2 {{cite:register}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>4. First sign-in</td><td>Email and password {{cite:login}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>5. Set up the business</td><td>Settings is a guide section; its contents are not enumerated {{cite:guide}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+      <tr><td>6. Add clients and products</td><td>Documented in the guide {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>7. Create the first document</td><td>Dashboard quick actions {{cite:img_dash}}</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>8. Activate the storefront</td><td>Costs 1,000 points for the first activation {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>9. Register a sender ID</td><td>Approval is required before SMS use {{cite:bulksms}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>10. Guided tour, checklist or sample data</td><td>Not described</td><td><span class="b nf">NOT FOUND</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s19-9">Experience gaps</h3>
+  <table>
+    <thead><tr><th>Gap</th><th>Effect on the merchant</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>No order record for storefront sales</td><td>Orders live in WhatsApp; no history, status or search</td><td>[[STF-22]]</td></tr>
+      <tr><td>No offline mode</td><td>A merchant without connectivity cannot record a sale</td><td>[[MOB-18]]</td></tr>
+      <tr><td>No reminders or alerts</td><td>Overdue invoices and low stock depend on the merchant's memory</td><td>[[DOC-16]]</td></tr>
+      <tr><td>No roles or permissions</td><td>A second user has unknown powers</td><td>[[HR-05]]</td></tr>
+      <tr><td>No import</td><td>A merchant moving from another system re-enters everything</td><td>[[CLI-10]]</td></tr>
+      <tr><td>No export</td><td>A merchant leaving BosApp cannot take structured data</td><td>[[INT-13]]</td></tr>
+      <tr><td>No search on the storefront</td><td>Shoppers browse categories only</td><td>[[STF-17]]</td></tr>
+      <tr><td>No help inside the product</td><td>Support is external: phone, WhatsApp, email, FAQ, guide</td><td>[[SUP-06]]</td></tr>
+      <tr><td>No status page</td><td>A merchant cannot tell whether a problem is local or platform-wide</td><td>[[SUP-10]]</td></tr>
+      <tr><td>Navigation labels that do not match URLs</td><td>Six header labels resolve to destinations that could not be determined</td><td>[[CNT-10]]</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

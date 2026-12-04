@@ -1,0 +1,126 @@
+<section class="report" aria-labelledby="s13">
+  <div class="report-kicker">Section 13</div>
+  <h2 id="s13">Marketing, advertising and analytics</h2>
+  <p class="lede">BosApp gives merchants a public business page, a directory listing, a marketplace listing, a storefront and bulk SMS. It gives them no campaign tooling, no coupons and no traffic analytics. The vendor's own marketing surface is a blog, an academy links page, free document tools and a negotiated advertising offering — and the platform earns advertising revenue from merchant storefront traffic.</p>
+
+  <h3 id="s13-1">The public discovery surfaces</h3>
+  <p>Three public surfaces put a merchant in front of shoppers: the business page, the directory and the marketplace. Together they form a small ecosystem inside bosapp.ng.</p>
+  <div class="grid g3">
+    <div class="card">
+      <h4>Business page</h4>
+      <p>One page per business at <code>/business/&lt;slug&gt;</code> with About, Services, Products, Gallery and Reviews sections, Visit Store, Call Now and Share actions, opening hours, a location with directions and contact details {{cite:bpage_sentral|bpage_nex}}.</p>
+    </div>
+    <div class="card">
+      <h4>Directory</h4>
+      <p>111 businesses, twelve at a time, with a ten-city filter and four sort orders {{cite:directory}}. No search box was observed. Every card shows a 4.0 rating.</p>
+    </div>
+    <div class="card">
+      <h4>Marketplace</h4>
+      <p>440 products from 51 vendors, with Goods and Services tabs, five sort orders, a search box, featured badges and links to each vendor's own storefront {{cite:market}}. There is no marketplace cart or checkout.</p>
+    </div>
+  </div>
+
+  <h3 id="s13-2">Directory capabilities</h3>
+  <div class="table-wrap">{{TABLE_DIR}}</div>
+
+  <h3 id="s13-3">Marketplace capabilities</h3>
+  <div class="table-wrap">{{TABLE_MKT}}</div>
+  <div class="callout warn">
+    <span class="ct">The marketplace is a discovery layer, not a transaction layer</span>
+    <p>Every marketplace card links to the product page on the vendor's own subdomain or to the vendor's store {{cite:market}}. There is no cross-vendor basket, no marketplace checkout and no commission {{cite:market|pricing}}. The page carries an explicit notice telling buyers to confirm stock, delivery fees, timing and payment arrangements directly with the store before paying {{cite:market}}. BosApp is not the seller, does not hold funds and does not stand behind fulfilment. Whether listing in the marketplace is automatic for every storefront or curated is not documented [[MKT-09]].</p>
+  </div>
+
+  <h3 id="s13-4">The default rating</h3>
+  <div class="callout warn">
+    <span class="ct">A 4.0 on every card, next to a profile with zero reviews</span>
+    <p>Every directory card shows a 4.0 rating, while the profile behind it shows "0 reviews" and "No reviews yet. Be the first to review!" {{cite:directory|bpage_sentral}}. A uniform value next to zero reviews is consistent with a display default rather than an average. Sorting by "Rating" therefore orders on the same value for every business {{cite:directory}}. The research could not determine whether the rating is ever computed from real reviews. Treat the 4.0 as a display default, not as a satisfaction score. See [[BPG-11]].</p>
+  </div>
+
+  <h3 id="s13-5">Merchant marketing capabilities</h3>
+  <table>
+    <thead><tr><th>Capability</th><th>Status</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Public business page with services, products, gallery and contact details</td><td><span class="b vo">VERIFIED — OBSERVED</span></td><td>[[BPG-01]]</td></tr>
+      <tr><td>Directory listing with city filter and sorting</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[DIR-01]]</td></tr>
+      <tr><td>Marketplace listing with search and price sorting</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[MKT-01]]</td></tr>
+      <tr><td>Storefront on a vendor subdomain, with share buttons for Facebook and WhatsApp</td><td><span class="b vo">VERIFIED — OBSERVED</span> for the subdomain; <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for the share buttons</td><td>[[STF-02]], [[STF-15]]</td></tr>
+      <tr><td>Bulk SMS for promotions and reminders</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SMS-01]]</td></tr>
+      <tr><td>Customer reviews on the business page</td><td><span class="b vo">VERIFIED — OBSERVED</span> — the section and a Write a Review action exist; the sample had none</td><td>[[BPG-06]]</td></tr>
+      <tr><td>Compare-at price as a discount signal</td><td><span class="b vo">VERIFIED — OBSERVED</span> — on live product pages; no control was identified</td><td>[[PRD-07]]</td></tr>
+      <tr><td>Featured product badge</td><td><span class="b vo">VERIFIED — OBSERVED</span> on product and marketplace cards; <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as a marketplace feature — whether it is paid, manual or automatic is unknown</td><td>[[PRD-10]], [[MKT-07]]</td></tr>
+      <tr><td>Custom domain for the storefront</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> — Enterprise plan flag</td><td>[[STF-16]]</td></tr>
+      <tr><td>Search-engine indexing of public pages</td><td><span class="b pv">PARTIALLY VERIFIED</span> — business pages are in the sitemap; store subdomains are not</td><td>[[STF-28]]</td></tr>
+      <tr><td>Coupon codes, promotions and sale banners</td><td><span class="b nf">NOT FOUND</span></td><td>[[STF-24]]</td></tr>
+      <tr><td>Email marketing</td><td><span class="b nf">NOT FOUND</span></td><td>[[SMS-15]]</td></tr>
+      <tr><td>Social media scheduling or posting</td><td><span class="b nf">NOT FOUND</span></td><td>[[SMS-16]]</td></tr>
+      <tr><td>Storefront traffic and conversion analytics</td><td><span class="b pv">PARTIALLY VERIFIED</span> — the privacy notice mentions aggregate visitor counts; no merchant-facing report is described</td><td>[[STF-27]]</td></tr>
+      <tr><td>Campaign tracking, UTM parameters or attribution</td><td><span class="b nf">NOT FOUND</span></td><td>[[RPT-16]]</td></tr>
+      <tr><td>Paid placement in the directory</td><td><span class="b pv">PARTIALLY VERIFIED</span> — placements are sold by conversation; an earlier site version promoted a premium listing</td><td>[[DIR-08]], [[ADS-05]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s13-6">Merchant analytics: what exists</h3>
+  <p>Analytics exist at two levels. The dashboard shows four cards with change badges, an outstanding-payments metric and an activity timeline {{cite:img_dash|guide}}. The reports area has five report families with date filters, charts, period comparison and PDF or Excel export {{cite:guide}}. The table below places that against a small-business baseline.</p>
+  <div class="chart">
+    <h4>Analytics coverage against a small-business baseline</h4>
+    <div class="meta">Each row is a common small-business analytics capability. "Documented" means a public source describes it; "Not found" means it was searched for and not found.</div>
+    <div class="bar-row"><div>Revenue, expense, profit and client totals</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Five report families with date filters</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Charts and period comparison</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Export to PDF and Excel</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Client ranking by revenue and transactions</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Aged receivables</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>SMS delivery status per recipient</div><div class="bar alt"><i style="width:100%"></i></div><div class="val">Documented</div></div>
+    <div class="bar-row"><div>Dashboard date filter</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+    <div class="bar-row"><div>Profit and loss, balance sheet, tax summary</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+    <div class="bar-row"><div>Custom report builder or saved views</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+    <div class="bar-row"><div>Scheduled reports and threshold alerts</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+    <div class="bar-row"><div>Funnel, cohort or retention analysis</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+    <div class="bar-row"><div>Storefront traffic and conversion</div><div class="bar red"><i style="width:100%"></i></div><div class="val">Not found</div></div>
+  </div>
+
+  <h3 id="s13-7">Advertising on merchant surfaces</h3>
+  <p>Three independent pieces of evidence show that BosApp places advertising on surfaces that merchants' customers see:</p>
+  <ol>
+    <li>The official storefront screenshot shows an ADVERTISEMENT slot inside the product grid {{cite:img_store}}.</li>
+    <li>The page source carries a Google AdSense account tag {{cite:pricingsrc}}.</li>
+    <li>The privacy notice names Google AdSense and Meta Pixel as optional tools that run only after consent, and excludes them from account, administrative, checkout, payment-verification and privacy-request pages {{cite:privacy}}.</li>
+  </ol>
+  <p>The free tool pages also carry advertisement slots {{cite:tool_inv|tool_rcp|tool_quo}}. The research did not test whether a storefront visitor who declines consent still sees an advertisement slot, and it did not click any advertisement. The consent banner offers Reject optional, Accept optional and Preferences, and the privacy notice warns that choices may need to be set separately on different store domains {{cite:home|privacy}}.</p>
+  <div class="table-wrap">{{TABLE_ADS}}</div>
+  <div class="callout neutral">
+    <span class="ct">Implication for a merchant</span>
+    <p>A merchant's storefront is a free subdomain page that may carry third-party advertising. The merchant does not control it and does not appear to share in the revenue {{cite:advertise|terms|pricing}}. Whether the Enterprise plan removes advertising is not stated. This is a commercial observation, not a criticism: it explains how a low-priced product can be sustained, and it is a point a merchant should raise before signing up.</p>
+  </div>
+
+  <h3 id="s13-8">The vendor's own marketing surface</h3>
+  <div class="table-wrap">{{TABLE_CNT}}</div>
+  <table>
+    <thead><tr><th>Surface</th><th>What it is</th><th>Evidence</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Blog</td><td>Nineteen posts by a single author in six categories, dated November 2025 to November 2026, with displayed view counts from 0 to 1,323</td><td>{{cite:blog|sitemap}}</td><td>Consistent, low-reach content marketing. The most-read post is the WhatsApp marketing guide. Several posts contain unsourced market statistics</td></tr>
+      <tr><td>Academy</td><td>A page of links to the guide, the invoice tool and the blog. No courses, enrolment or progress tracking</td><td>{{cite:academy}}</td><td>A navigation page, not a learning product</td></tr>
+      <tr><td>Free tools</td><td>Invoice, receipt and quotation generators that work in the browser without an account</td><td>{{cite:tool_inv|tool_rcp|tool_quo|faq}}</td><td>The strongest acquisition asset. Each tool page carries advertisement slots and calls to action into the product</td></tr>
+      <tr><td>Marketing resources</td><td>General advice on photos, prices and one link</td><td>{{cite:marketing}}</td><td>Content, not tooling</td></tr>
+      <tr><td>Advertise page</td><td>An invitation to discuss advertising placements, with no rate card, reach figure or format list</td><td>{{cite:advertise}}</td><td>A lead-capture page. It makes no performance claims and states that registered businesses are not an audience guarantee</td></tr>
+      <tr><td>Marketplace and directory</td><td>Public listings that give merchants exposure inside the BosApp ecosystem</td><td>{{cite:market|directory}}</td><td>Small audiences: 51 vendors and 111 businesses</td></tr>
+      <tr><td>Social media</td><td>No BosApp accounts found; the developer's Facebook page has 203 likes and 199 followers</td><td>{{cite:facebook}}</td><td>Minimal social presence</td></tr>
+      <tr><td>Search visibility</td><td>General searches for the product name return unrelated products; the site is discoverable mainly through its own domain and the Play listing</td><td>{{cite:cached|play}}</td><td>Weak organic brand recognition</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s13-9">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Merchant marketing tools</td><td>Presence (business page, directory, marketplace, storefront) and broadcast (SMS). No campaign, coupon, email or social tooling</td></tr>
+      <tr><td>Merchant analytics</td><td>Solid operational reporting; no traffic, conversion, cohort or attribution analytics</td></tr>
+      <tr><td>Vendor marketing</td><td>Content-led: blog, free tools, academy links. Small reach</td></tr>
+      <tr><td>Monetisation of the ecosystem</td><td>Advertising on public surfaces, in addition to subscriptions and points</td></tr>
+      <tr><td>Transparency of advertising</td><td>Good in the privacy notice; the placement itself is visible in the published screenshot</td></tr>
+      <tr><td>Trust signals</td><td>Weak. A default 4.0 rating on every directory card is a presentation defect</td></tr>
+      <tr><td>Fit</td><td>Sufficient for a merchant who wants a public presence and an SMS list; insufficient for data-driven marketing</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

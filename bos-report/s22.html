@@ -1,0 +1,112 @@
+<section class="report" aria-labelledby="s22">
+  <div class="report-kicker">Section 22</div>
+  <h2 id="s22">Strengths, limitations and maturity</h2>
+  <p class="lede">This section judges BosApp against its own published claims and against what a small-business platform of this kind would normally provide. The maturity scale measures how developed each dimension is, based only on public evidence. It is not a measure of code quality, reliability or user satisfaction, none of which the research could observe.</p>
+
+  <h3 id="s22-1">The maturity scale</h3>
+  <table>
+    <thead><tr><th>Level</th><th>Name</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Absent</td><td>No public evidence of the capability. Looked for and not found.</td></tr>
+      <tr><td class="num">2</td><td>Minimal</td><td>A label, flag or one-paragraph description with no workflow, fields or evidence of use.</td></tr>
+      <tr><td class="num">3</td><td>Functional</td><td>A documented workflow with defined steps that a merchant can follow, with gaps in depth.</td></tr>
+      <tr><td class="num">4</td><td>Strong</td><td>A documented workflow with depth, edge cases handled, and supporting evidence such as a live surface or a published asset.</td></tr>
+      <tr><td class="num">5</td><td>Market-leading</td><td>Comparable with the best products in the category on the published evidence. No dimension of BosApp reaches this level.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s22-2">Maturity assessment across twelve dimensions</h3>
+  <table id="maturityTable">
+    <thead><tr><th>#</th><th>Dimension</th><th>Level</th><th>Justification</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Core document workflow (invoices, receipts, quotations)</td><td class="num"><b>4</b> — Strong</td><td>The loop from quotation to invoice to partial payment to receipt is documented step by step, handles partial payments, and is supported by a published receipt template and three working public generators. Gaps: numbering inconsistency, no credit notes, no recurring invoices, no reminders</td><td>{{cite:guide|img_receipt|tool_inv|tool_rcp|tool_quo}}</td></tr>
+      <tr><td class="num">2</td><td>Storefront and e-commerce</td><td class="num"><b>3</b> — Functional</td><td>Live storefronts with categories, galleries, specifications, compare-at pricing, stock status, a cart and a checkout route. But the order is handed to WhatsApp, no order record is documented, and there is no fulfilment, refund, search, review or shopper account</td><td>{{cite:store_nex|prod_solar|prod_pcm|checkout|guide|faq}}</td></tr>
+      <tr><td class="num">3</td><td>Inventory and supply chain</td><td class="num"><b>2</b> — Minimal</td><td>A plan flag, one paragraph and a binary status. No quantity evidence, no suppliers, purchase orders, transfers, counts, alerts, valuation or reports</td><td>{{cite:pricing|inventory|guide}}</td></tr>
+      <tr><td class="num">4</td><td>Payments and collections</td><td class="num"><b>2</b> — Minimal</td><td>Recording is well documented, but recording is not collecting. No payment links, no terminal, no bank feed, no reconciliation, and a gateway whose availability is conditional and undocumented</td><td>{{cite:collect|guide|faq}}</td></tr>
+      <tr><td class="num">5</td><td>Accounting and financial reporting</td><td class="num"><b>1</b> — Absent</td><td>No ledger, chart of accounts, profit and loss statement, balance sheet, cash-flow statement, trial balance, bank reconciliation or tax workflow. Revenue, expenses and profit are operational totals</td><td>{{cite:guide|img_dash}}</td></tr>
+      <tr><td class="num">6</td><td>CRM and customer engagement</td><td class="num"><b>2</b> — Minimal</td><td>A client list with linked documents, balances and a revenue ranking is a contact manager, not a CRM. No leads, pipeline, activities, tasks, segments, tickets or portal. Engagement is limited to SMS and manual WhatsApp sharing</td><td>{{cite:guide|bulksms}}</td></tr>
+      <tr><td class="num">7</td><td>Staff, roles and workforce</td><td class="num"><b>1</b> — Absent</td><td>Seat limits and an undescribed payroll flag. No roles, permissions, staff records, attendance, leave, shifts or audit log</td><td>{{cite:pricing|operations}}</td></tr>
+      <tr><td class="num">8</td><td>Mobile platform coverage</td><td class="num"><b>2</b> — Minimal</td><td>A current native Android app and an installable web manifest, but no iOS app, no service worker, no offline mode, no device capabilities and a store presence with no ratings. The product is clearly mobile-first in design, which is a strength, but its coverage is narrow</td><td>{{cite:play|manifest|appstore_search}}</td></tr>
+      <tr><td class="num">9</td><td>Integrations and extensibility</td><td class="num"><b>1</b> — Absent</td><td>No API, webhooks, developer documentation, connectors, import or export. Named service providers are the vendor's own suppliers</td><td>{{cite:privacy|subproc|sitemap}}</td></tr>
+      <tr><td class="num">10</td><td>Automation and business intelligence</td><td class="num"><b>1</b> — Absent</td><td>No triggers, rules, schedules, reminders or alerts. Four totals and a client ranking are the only analytics</td><td>{{cite:guide|img_dash|tool_income}}</td></tr>
+      <tr><td class="num">11</td><td>Documentation and transparency</td><td class="num"><b>3</b> — Functional</td><td>A thorough single-page guide, a complete limit table, dated legal documents, named processors, a rights form and per-store privacy notices. But thin product pages, no changelog, no status page, no security contact, no screenshots in the guide and no documentation for inventory, payroll, roles or orders</td><td>{{cite:guide|pricing|privacy|subproc|privreq|sitemap|robots}}</td></tr>
+      <tr><td class="num">12</td><td>Commercial model and trust</td><td class="num"><b>3</b> — Functional</td><td>Clear monthly pricing, a generous no-card trial, low prices and a free plan. But a contact-form purchase path, two plan anomalies, no refund or service-level clause, no data-export right, no published behaviour on lapse and conflicting company records</td><td>{{cite:pricing|pricingjs|terms|bpage_sentral|sixsense|b2bhint}}</td></tr>
+    </tbody>
+  </table>
+  <div class="chart">
+    <h4>Maturity profile</h4>
+    <div class="meta">Level 1 absent, 2 minimal, 3 functional, 4 strong, 5 market-leading. Bar length is the level out of five.</div>
+    <div class="bar-row"><div>1. Core document workflow</div><div class="bar alt"><i style="width:80%"></i></div><div class="val">4</div></div>
+    <div class="bar-row"><div>2. Storefront and e-commerce</div><div class="bar"><i style="width:60%"></i></div><div class="val">3</div></div>
+    <div class="bar-row"><div>3. Inventory and supply chain</div><div class="bar warn"><i style="width:40%"></i></div><div class="val">2</div></div>
+    <div class="bar-row"><div>4. Payments and collections</div><div class="bar warn"><i style="width:40%"></i></div><div class="val">2</div></div>
+    <div class="bar-row"><div>5. Accounting and reporting</div><div class="bar red"><i style="width:20%"></i></div><div class="val">1</div></div>
+    <div class="bar-row"><div>6. CRM and engagement</div><div class="bar warn"><i style="width:40%"></i></div><div class="val">2</div></div>
+    <div class="bar-row"><div>7. Staff, roles and workforce</div><div class="bar red"><i style="width:20%"></i></div><div class="val">1</div></div>
+    <div class="bar-row"><div>8. Mobile platform coverage</div><div class="bar warn"><i style="width:40%"></i></div><div class="val">2</div></div>
+    <div class="bar-row"><div>9. Integrations and extensibility</div><div class="bar red"><i style="width:20%"></i></div><div class="val">1</div></div>
+    <div class="bar-row"><div>10. Automation and intelligence</div><div class="bar red"><i style="width:20%"></i></div><div class="val">1</div></div>
+    <div class="bar-row"><div>11. Documentation and transparency</div><div class="bar"><i style="width:60%"></i></div><div class="val">3</div></div>
+    <div class="bar-row"><div>12. Commercial model and trust</div><div class="bar"><i style="width:60%"></i></div><div class="val">3</div></div>
+  </div>
+  <p>The profile is that of a product with one strong core, one functional public surface, and a wide perimeter of absent or minimal dimensions. The average level across the twelve dimensions is 2.1. That figure is a description of published maturity, not a verdict on the product's usefulness: a sole trader who needs only the core will experience the level-4 dimension and never encounter the level-1 ones.</p>
+
+  <h3 id="s22-3">Strengths</h3>
+  <table>
+    <thead><tr><th>#</th><th>Strength</th><th>Why it matters</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>The invoice-to-receipt loop is specific, coherent and handles partial payments</td><td>It is the workflow a small business runs every day, and it is the part of the product most likely to work as described</td><td>{{cite:guide|img_receipt}}</td></tr>
+      <tr><td class="num">2</td><td>Live storefronts with real product pages</td><td>A merchant gets a public catalogue on a subdomain at a low cost, with no separate website</td><td>{{cite:store_nex|prod_solar|prod_pcm}}</td></tr>
+      <tr><td class="num">3</td><td>WhatsApp is treated as a first-class channel</td><td>It matches how Nigerian small businesses actually communicate, even though it is a hand-off rather than an integration</td><td>{{cite:guide|img_dash}}</td></tr>
+      <tr><td class="num">4</td><td>Free document generators that work without an account</td><td>A genuine, useful acquisition channel and a public demonstration of the document engine</td><td>{{cite:tool_inv|tool_rcp|tool_quo|faq}}</td></tr>
+      <tr><td class="num">5</td><td>Low, transparent pricing with a no-card trial</td><td>The buyer can test the whole product for 30 days with no payment risk</td><td>{{cite:pricing}}</td></tr>
+      <tr><td class="num">6</td><td>Privacy and data-protection documentation</td><td>Named processors, vendor terms, a six-right request form, retention rules and per-store notices are more than most products of this size publish</td><td>{{cite:privacy|subproc|dpa|privreq|store_privacy}}</td></tr>
+      <tr><td class="num">7</td><td>A clear points economy for SMS and storefront activation</td><td>Unit pricing is stated, so a merchant can predict the cost of the two metered features</td><td>{{cite:guide}}</td></tr>
+      <tr><td class="num">8</td><td>A current native Android app from the same developer</td><td>The app was updated two weeks before this research, which indicates active maintenance</td><td>{{cite:play}}</td></tr>
+      <tr><td class="num">9</td><td>The user guide is unusually detailed for a product of this size</td><td>It is the single most useful public artefact for understanding what the product does</td><td>{{cite:guide}}</td></tr>
+      <tr><td class="num">10</td><td>Local fit: naira pricing, local payment methods, Abuja support</td><td>No adaptation is needed for a Nigerian merchant to use the product</td><td>{{cite:pricing|guide|support}}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s22-4">Limitations</h3>
+  <table>
+    <thead><tr><th>#</th><th>Limitation</th><th>Consequence</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>No point-of-sale capability</td><td>A retailer with a counter needs a second system for the till</td><td>{{cite:guide|features}}</td></tr>
+      <tr><td class="num">2</td><td>Inventory is a status flag, not a stock system</td><td>A merchant cannot rely on BosApp to know what is in stock, what it cost or when to reorder</td><td>{{cite:inventory|guide|pricing}}</td></tr>
+      <tr><td class="num">3</td><td>Payments are recorded, not processed</td><td>The merchant remains the payment system: checking, recording and reconciling by hand</td><td>{{cite:collect|faq}}</td></tr>
+      <tr><td class="num">4</td><td>No accounting</td><td>BosApp cannot be the system of record for statutory accounts</td><td>{{cite:guide}}</td></tr>
+      <tr><td class="num">5</td><td>No roles, permissions or audit log</td><td>A second user has unknown powers; there is no way to attribute a change to a person</td><td>{{cite:operations|pricing|terms}}</td></tr>
+      <tr><td class="num">6</td><td>Payroll is an undescribed flag</td><td>A merchant could pay for the Business plan expecting payroll and receive an undocumented feature</td><td>{{cite:pricing}}</td></tr>
+      <tr><td class="num">7</td><td>No iOS application</td><td>iPhone users have a mobile website, not the native experience</td><td>{{cite:appstore_search}}</td></tr>
+      <tr><td class="num">8</td><td>No offline mode</td><td>A merchant without connectivity cannot record a sale</td><td>{{cite:manifest|play}}</td></tr>
+      <tr><td class="num">9</td><td>No order management for the storefront</td><td>Orders live in WhatsApp; there is no order history, status or search</td><td>{{cite:guide|play}}</td></tr>
+      <tr><td class="num">10</td><td>No API, webhooks, import or export</td><td>Data cannot be moved in or out in a structured form; switching costs are high</td><td>{{cite:sitemap|privacy|guide}}</td></tr>
+      <tr><td class="num">11</td><td>No automation or alerts</td><td>Every follow-up depends on the merchant's memory</td><td>{{cite:guide}}</td></tr>
+      <tr><td class="num">12</td><td>Analytics are four totals</td><td>No trends, comparisons, product analysis or export for external analysis</td><td>{{cite:img_dash|guide}}</td></tr>
+      <tr><td class="num">13</td><td>The terms contain no refund, service-level, uptime or data-export clause, and allow suspension without notice</td><td>The merchant has no contractual recourse on service quality and no guaranteed exit path</td><td>{{cite:terms}}</td></tr>
+      <tr><td class="num">14</td><td>The contracting entity is not named in the terms, and the company records conflict</td><td>A merchant or partner cannot confirm who they are contracting with</td><td>{{cite:terms|bpage_sentral|sixsense|b2bhint}}</td></tr>
+      <tr><td class="num">15</td><td>Two plan anomalies and an undocumented annual price</td><td>The buyer cannot fully evaluate the cost of a long-term commitment</td><td>{{cite:pricing|pricingjs|robots}}</td></tr>
+      <tr><td class="num">16</td><td>No public reputation</td><td>No reviews, ratings or independent coverage exist to inform a buyer</td><td>{{cite:play|facebook|cached}}</td></tr>
+      <tr><td class="num">17</td><td>The "all-in-one business operating system" framing exceeds the documented scope</td><td>A buyer could expect POS, inventory, payroll and accounting functions that are absent or minimal</td><td>{{cite:play|guide|inventory|operations}}</td></tr>
+      <tr><td class="num">18</td><td>Advertising appears on merchant storefronts</td><td>The merchant's customers see third-party advertising that the merchant does not control</td><td>{{cite:img_store|pricingsrc|privacy}}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s22-5">Maturity by audience</h3>
+  <table>
+    <thead><tr><th>Audience</th><th>Fit</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Sole trader or freelancer who invoices</td><td>Good</td><td>The core loop is strong, the price is low and the trial is risk-free</td></tr>
+      <tr><td>Small service business with a few dozen clients</td><td>Good</td><td>Client records, balances, documents and SMS cover the need</td></tr>
+      <tr><td>Online seller with a small catalogue</td><td>Moderate</td><td>The storefront is a good catalogue; order handling is manual</td></tr>
+      <tr><td>Retailer with a counter and a till</td><td>Poor</td><td>No POS, no offline mode, no hardware, no stock depth</td></tr>
+      <tr><td>Pharmacy, supermarket or distributor</td><td>Poor</td><td>No suppliers, purchase orders, expiry, batch, valuation or multi-location</td></tr>
+      <tr><td>Business with staff and differentiated access</td><td>Poor</td><td>No roles, permissions, attendance or payroll workflow</td></tr>
+      <tr><td>Business needing statutory accounts</td><td>Poor</td><td>No ledger, statements, reconciliation or tax workflow</td></tr>
+      <tr><td>Business that wants to integrate with other systems</td><td>Poor</td><td>No API, webhooks, connectors or export</td></tr>
+      <tr><td>iPhone-based business</td><td>Poor</td><td>No iOS app; the mobile website is the only option</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

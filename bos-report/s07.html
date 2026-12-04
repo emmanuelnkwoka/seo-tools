@@ -1,0 +1,72 @@
+<section class="report" aria-labelledby="s7">
+  <div class="report-kicker">Section 7</div>
+  <h2 id="s7">Commerce, sales and POS</h2>
+  <p class="lede">BosApp's commercial core is a document loop — quotation, invoice, receipt — tied to a client and a catalogue of products and services. It is not a point-of-sale system. There is no register, no cash drawer, no card reader, no offline queue, no barcode scanning, no split tender, no saved carts and no shift management in any public source.</p>
+
+  <h3 id="s7-1">The sales loop</h3>
+  <div class="flow">
+    <div class="step"><span class="who">Merchant</span><span class="what">Create a quotation</span><div class="ev">The dashboard has a New Quotation action and the public generator shows the field set: scope, schedule, labour and materials, deposit terms and a client acceptance line. No in-app quotation workflow is described {{cite:img_dash|tool_quo|guide}}.</div></div>
+    <div class="step"><span class="who">Merchant</span><span class="what">Create an invoice</span><div class="ev">Select or add a client, set the invoice date and due date, add line items from products and services, and the total is calculated with VAT at the workspace rate {{cite:guide}}.</div></div>
+    <div class="step"><span class="who">Merchant</span><span class="what">Save, or save and send to the client's WhatsApp</span><div class="ev">The PDF is shared to WhatsApp; preview and download are available {{cite:guide}}.</div></div>
+    <div class="step gate"><span class="who">Customer</span><span class="what">Pay by cash, bank transfer, card, cheque or mobile money</span><div class="ev">Payment happens outside BosApp. The merchant checks the payment with the bank or provider before recording it {{cite:collect|guide}}.</div></div>
+    <div class="step"><span class="who">Merchant</span><span class="what">Mark as paid, with an optional receipt</span><div class="ev">One action closes the invoice, records the method and can generate the receipt. Partial payments are recorded as receipts for specific amounts against the invoice {{cite:guide}}.</div></div>
+    <div class="step"><span class="who">Merchant</span><span class="what">Follow up</span><div class="ev">Unpaid invoices can be filtered, overdue status is tracked by due date, and reminders can be sent by SMS or WhatsApp {{cite:guide}}.</div></div>
+    <div class="step end"><span class="who">Merchant</span><span class="what">Review the reports</span><div class="ev">Revenue, expense, client, product-performance and outstanding-invoice reports, with date filters, charts, period comparison and PDF or Excel export {{cite:guide}}.</div></div>
+  </div>
+  <p>Three things are missing from this loop, and each was searched for: a quotation-to-invoice conversion [[DOC-19]], a credit note or refund for a paid invoice [[DOC-22]], and any change to stock when a sale is recorded [[STF-25]]. A merchant who needs to correct a paid invoice must create a new document, and a merchant who needs to correct a quotation must re-key it.</p>
+
+  <h3 id="s7-2">Products and services</h3>
+  <p>The catalogue is the shared object behind invoices, quotations, the public business page and the storefront. Seventeen capabilities were assessed. The merchant-side record is simple; the public presentation is richer than the dashboard documentation explains.</p>
+  <div class="table-wrap">{{TABLE_PRD}}</div>
+  <div class="callout warn">
+    <span class="ct">Two catalogue questions the evidence does not answer</span>
+    <p><b>Structured product content.</b> Live product pages show sections titled Key Features, Product Details, What's in the box and Specifications, with fields such as SKU, Product Line, Model, Production Country, Weight, Color, Main Material and GTIN Barcode {{cite:prod_solar|store_nex}}. The sample values follow a third-party marketplace's catalogue format and the descriptions are copied marketplace copy. The sections themselves are observed on live product pages [[PRD-09]], but no editor for them is described in the guide, so whether the fields are merchant-editable, free text or imported is unresolved.</p>
+    <p><b>Compare-at price and featured badge.</b> A struck-through higher price and a FEATURED badge appear on live product pages, but no dashboard control that sets either was identified [[PRD-07]], [[PRD-10]]. Whether the badge is a paid placement, a manual flag or an automatic rule is unknown.</p>
+  </div>
+
+  <h3 id="s7-3">Point of sale: what was looked for</h3>
+  <p>The brief requires a clear distinction between a sales-recording product and a point-of-sale system. The capabilities below were searched for across the guide, the product pages, the Play listing, the storefront and the feature data. None was found.</p>
+  <div class="table-wrap">{{TABLE_POS_GAPS}}</div>
+
+  <h3 id="s7-4">What BosApp can do at a counter</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Possible on a phone</h4>
+      <ul>
+        <li>Create an invoice or a standalone receipt in seconds from the dashboard quick actions {{cite:img_dash|guide}}.</li>
+        <li>Record the payment method and an optional reference {{cite:guide}}.</li>
+        <li>Share the PDF to the customer's WhatsApp {{cite:guide}}.</li>
+        <li>See the client's balance and the day's revenue on the dashboard {{cite:guide|img_dash}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Not possible, or not evidenced</h4>
+      <ul>
+        <li>Taking a card payment at the counter, or any terminal or reader [[PAY-09]].</li>
+        <li>Recording a sale while offline and syncing later [[MOB-15]].</li>
+        <li>Scanning a barcode, printing a receipt, or opening a cash drawer [[PRD-14]], [[MOB-18]].</li>
+        <li>Splitting one sale across two payment methods [[PAY-10]].</li>
+        <li>Holding a sale, saving a cart, or reconciling a shift [[EXP-09]], [[RPT-14]].</li>
+        <li>Restricting a cashier to sales only, or reporting sales by staff member [[HR-04]], [[HR-08]].</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout neutral">
+    <span class="ct">Conclusion on POS</span>
+    <p>BosApp has no evidenced point-of-sale capability at any price. A merchant can record a counter sale on a phone, which covers the documentation side of the transaction, but the till itself — tender, hardware, offline capture, shifts and cashier controls — is absent. A retailer who needs a till would need a second system, or one of the POS products compared in <a href="#s21">Section 21</a>. This is the single clearest functional difference between BosApp and Loyverse, Square, Moniebook and Lightspeed.</p>
+  </div>
+
+  <h3 id="s7-5">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Sales documents</td><td>Strong. Invoices, receipts and partial payments are documented in detail; quotations are evidenced only by a dashboard action and a public tool</td></tr>
+      <tr><td>Catalogue</td><td>Functional. Simple merchant-side records with category, SKU and images; rich public presentation with unresolved editing</td></tr>
+      <tr><td>Point of sale</td><td>Absent</td></tr>
+      <tr><td>Corrections</td><td>Weak. No credit notes, refunds or quotation conversion</td></tr>
+      <tr><td>Follow-up</td><td>Good for a small business. Unpaid filter, overdue tracking, manual reminders and an aged receivables report</td></tr>
+      <tr><td>Fit</td><td>Appropriate for a business that sells by invoice and WhatsApp; inadequate for a counter-based retailer</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

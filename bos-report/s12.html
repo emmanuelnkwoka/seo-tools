@@ -1,0 +1,65 @@
+<section class="report" aria-labelledby="s12">
+  <div class="report-kicker">Section 12</div>
+  <h2 id="s12">Communication and customer engagement</h2>
+  <p class="lede">BosApp's communication layer has two channels: bulk SMS, which is built in and metered by points, and WhatsApp, which is the merchant's own app invoked from a share action. SMS is more capable than the product's marketing suggests — message types, sender-ID approval, unit estimation, a cost preview and per-recipient delivery status — but there is no inbox, no chat, no email marketing, no push notification and no two-way messaging.</p>
+
+  <h3 id="s12-1">Bulk SMS</h3>
+  <p>Seventeen capabilities were assessed. Ten are documented and seven were not found. The guide and the bulk SMS page together describe a complete send workflow.</p>
+  <div class="table-wrap">{{TABLE_SMS}}</div>
+  <table>
+    <thead><tr><th>Step</th><th>What the merchant does</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Choose the message type: Promotional or Transactional</td><td>Guide {{cite:guide}}</td></tr>
+      <tr><td>2</td><td>Choose the sender ID, or use the default. A requested sender ID appears in the dashboard once approved</td><td>Guide and bulk SMS page {{cite:guide|bulksms}}</td></tr>
+      <tr><td>3</td><td>Choose recipients from workspace clients, or enter comma-separated numbers</td><td>Guide and bulk SMS page {{cite:guide|bulksms}}</td></tr>
+      <tr><td>4</td><td>Compose the message; one unit covers 160 characters and longer messages use multiple units</td><td>Guide {{cite:guide}}</td></tr>
+      <tr><td>5</td><td>Review the estimated units and the points cost; 1 unit = 10 points = NGN10</td><td>Guide {{cite:guide}}</td></tr>
+      <tr><td>6</td><td>Send, then check the history: total messages, recipients, success and failure rates, per-recipient delivery status and points deducted</td><td>Guide {{cite:guide}}</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="ct">Two SMS conditions a merchant must plan for</span>
+    <p><b>Sender-ID approval.</b> A custom sender ID must be requested and approved before use; the criteria and typical wait are not documented {{cite:bulksms|guide}}. Until then the default sender ID applies.</p>
+    <p><b>Opt-in and delivery.</b> Promotional messages may only go to recipients who have agreed to receive them, and delivery depends on the provider and the recipient's network {{cite:bulksms}}. No per-client consent field is documented [[CLI-14]], so the merchant carries the responsibility without a system record.</p>
+  </div>
+
+  <h3 id="s12-2">WhatsApp</h3>
+  <p>WhatsApp is the backbone of the merchant workflow but is not integrated. Four places show how it is used:</p>
+  <ul>
+    <li>The dashboard has a "Send via WhatsApp" quick action {{cite:img_dash}}.</li>
+    <li>Invoices can be saved and sent to the client's WhatsApp as a PDF {{cite:guide}}.</li>
+    <li>Payment reminders can be sent by SMS or WhatsApp {{cite:guide}}.</li>
+    <li>Storefront orders are sent to the merchant's WhatsApp, where the merchant confirms them, creates an invoice, updates delivery and issues a receipt {{cite:guide}}.</li>
+  </ul>
+  <p>Each is a hand-off to the merchant's own WhatsApp application. There is no WhatsApp Business API connection, no automated reply, no catalogue sync, no message-template management and no conversation record inside BosApp. No WhatsApp provider appears in the subprocessors list {{cite:subproc}}. The practical consequence is that the merchant's customer conversations live in WhatsApp, and the two records can diverge.</p>
+
+  <h3 id="s12-3">Channels that do not exist</h3>
+  <div class="table-wrap">{{TABLE_CHANNEL_GAPS}}</div>
+  <div class="grid g3">
+    <div class="card"><h4>Live chat</h4><p>No chat widget was found on the site or on the sampled storefronts. No chat product is named in the subprocessors list {{cite:subproc|sitemap}}.</p></div>
+    <div class="card"><h4>Email marketing</h4><p>Resend is named as the platform's email provider, but no campaign, list, template or automation feature is described {{cite:privacy|subproc}}.</p></div>
+    <div class="card"><h4>Push notifications</h4><p>No push notification to customers or to the merchant is described. The Play listing does not mention notifications {{cite:play|guide}}.</p></div>
+    <div class="card"><h4>In-app inbox</h4><p>No inbox, message centre or notification list appears in the guide or the dashboard image {{cite:guide|img_dash}}.</p></div>
+    <div class="card"><h4>Social messaging</h4><p>No Instagram, Facebook Messenger or Telegram connection is described.</p></div>
+    <div class="card"><h4>Customer notifications</h4><p>No order confirmation, shipping update or payment acknowledgement is sent to the customer by BosApp; the merchant does this manually {{cite:guide|faq}}.</p></div>
+  </div>
+
+  <h3 id="s12-4">Support as a communication channel</h3>
+  <p>BosApp's own support is offered by phone, WhatsApp, email and a contact form, with a support widget in the site footer {{cite:support|contact|pricingsrc}}. There is no ticket system, no ticket numbers, no knowledge base beyond the FAQ and the guide, and no published response time; the help centre states that response times may vary and that round-the-clock or instant support is not promised {{cite:support}}.</p>
+  <div class="table-wrap">{{TABLE_SUP}}</div>
+
+  <h3 id="s12-5">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>SMS</td><td>A complete, metered broadcast channel with the regulatory steps documented and per-recipient delivery status</td></tr>
+      <tr><td>WhatsApp</td><td>Central to the workflow but not integrated; conversations live outside the product</td></tr>
+      <tr><td>Omnichannel</td><td>Does not exist. Two channels, one of them external</td></tr>
+      <tr><td>Engagement analytics</td><td>Limited to SMS delivery status. No open, click or response metrics</td></tr>
+      <tr><td>Customer consent management</td><td>Stated as a rule and a default; not evidenced as a data field</td></tr>
+      <tr><td>Support</td><td>Reachable by phone, WhatsApp and email, with an honest no-guarantee statement and no service level</td></tr>
+      <tr><td>Fit</td><td>Sufficient for a business that communicates by WhatsApp and occasional SMS broadcasts</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

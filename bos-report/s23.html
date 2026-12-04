@@ -1,0 +1,82 @@
+<section class="report" aria-labelledby="s23">
+  <div class="report-kicker">Section 23</div>
+  <h2 id="s23">Research limitations and unresolved questions</h2>
+  <p class="lede">This section states what the research could not do, what it chose not to do, and which questions remain open. A reader should read this section before relying on any figure or conclusion in the report. The limitations are constraints of access and method, not judgements about the product.</p>
+
+  <h3 id="s23-1">Research limitations register</h3>
+  <table id="limitTable">
+    <thead><tr><th>#</th><th>Limitation</th><th>What it prevented</th><th>How it was handled</th><th>Effect on the conclusions</th><th>What would resolve it</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>No account was created and no sign-in was performed</td><td>Direct observation of the dashboard, settings, reports, document editor, client list, product editor, SMS composer, points wallet and the whole signed-in application</td><td>The signed-in product is described only through the guide, the pricing table, the legal documents and three vendor-published images. Every such statement is labelled <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> rather than observed</td><td>The largest single limitation. Roughly half the inventory rests on documentation rather than observation. Parity, usability and depth behind sign-in are unknown</td><td>A trial account with the merchant's consent, or a vendor-provided walkthrough</td></tr>
+      <tr><td class="num">2</td><td>The Android app was not installed</td><td>Verification of app behaviour, permissions, screens, offline behaviour, notification behaviour, the purchase mechanism and app-to-web parity</td><td>The app is described from the store listing and the vendor's own text. Parity is stated as assumed, with confidence levels</td><td>The parity matrix in <a href="#s16-5">§16.5</a> is the weakest table in the report</td><td>Installing the app on a test device and using a trial account</td></tr>
+      <tr><td class="num">3</td><td>Paths disallowed in robots.txt were not requested</td><td>Annual plan prices, the plan endpoint's live data, the merchant application and the administrative route</td><td>The plan data shape was read from the public page script. Annual prices are labelled <span class="b ia">INACCESSIBLE</span></td><td>Annual pricing and any annual discount are unknown. The purpose of <code>/bk-admin</code> is unknown</td><td>The vendor publishing annual prices on the page, or a merchant with an account reading the toggle</td></tr>
+      <tr><td class="num">4</td><td>The storefront checkout form was not inspected</td><td>Knowing what the checkout collects, whether it takes payment, and what the shopper experience is at the point of purchase</td><td>Only the empty-cart state was seen. The checkout is labelled <span class="b pv">PARTIALLY VERIFIED</span></td><td>The transactional capability of the storefront is not established</td><td>Adding an item to a cart in a browser session and reading the checkout form</td></tr>
+      <tr><td class="num">5</td><td>No service worker could be fetched</td><td>Determining whether the installable web app works offline</td><td>The conventional path returned 404. Offline capability is labelled <span class="b nf">NOT FOUND</span></td><td>The PWA assessment is limited to the manifest</td><td>A browser session that registers the service worker, or the vendor's documentation</td></tr>
+      <tr><td class="num">6</td><td>Three vendor images were obtained through an image index because direct download failed</td><td>Nothing, but the provenance is indirect</td><td>The images are the vendor's own published assets, retrieved from a search-engine image index. They are embedded with their source noted</td><td>Minor. The images are consistent with the vendor's own descriptions</td><td>Direct download from the vendor's asset paths</td></tr>
+      <tr><td class="num">7</td><td>No independent customer reviews were found</td><td>Any assessment of satisfaction, reliability, support quality or real-world usage</td><td>The absence is reported as a finding. No sentiment is inferred</td><td>The reputation section can state only that no reputation exists</td><td>Store reviews, independent reviews, or a merchant survey</td></tr>
+      <tr><td class="num">8</td><td>No press coverage or analyst report was found</td><td>Independent corroboration of the vendor's claims, funding, team size or strategy</td><td>Vendor claims are labelled <span class="b mc">MARKETING CLAIM</span> and are not used as evidence</td><td>Adoption, revenue, headcount and funding are unknown</td><td>Press coverage, a funding announcement or a registry filing</td></tr>
+      <tr><td class="num">9</td><td>No primary company registry record was available</td><td>Resolving the registration-number, address and status conflicts</td><td>All three versions are recorded with their sources, and the conflict is flagged as unresolved</td><td>The contracting entity cannot be confirmed from public evidence</td><td>A search of the Corporate Affairs Commission register</td></tr>
+      <tr><td class="num">10</td><td>Competitor information is limited to each vendor's published pages</td><td>Verifying competitor claims or comparing products at the level of actual behaviour</td><td>Competitor claims are attributed to the competitor's own sources and classified as primary, secondary or tertiary in the register</td><td>The competitor table describes what each vendor publishes, not what each product does</td><td>Hands-on trials of each competitor</td></tr>
+      <tr><td class="num">11</td><td>Several competitor prices come from secondary sources</td><td>Confirming official list prices for Lightspeed, Tidio, Zoho Books Nigeria and Moniebook</td><td>Each such source is classified S3 or T1 in the register and is named in the table</td><td>Price comparisons carry more uncertainty than BosApp's own figures</td><td>Reading each vendor's official pricing page</td></tr>
+      <tr><td class="num">12</td><td>App Store search is not exhaustive</td><td>Certainty about the absence of an iOS application</td><td>The finding is labelled <span class="b nf">NOT FOUND</span> and is explicitly not treated as proof of absence</td><td>Minor. The Play listing and the site's own navigation support the same conclusion</td><td>A direct App Store lookup by developer name</td></tr>
+      <tr><td class="num">13</td><td>The research was conducted on one day</td><td>Observing change over time, release cadence or seasonal behaviour</td><td>Every source carries an access date. The report describes the product as of 4 December 2026</td><td>The report is a snapshot</td><td>Repeat visits over several weeks</td></tr>
+      <tr><td class="num">14</td><td>No intrusive testing was performed</td><td>Assessing security, performance, reliability or infrastructure</td><td>Out of scope by design. The report records only what the vendor publishes about security</td><td>No security or reliability conclusion is drawn anywhere in the report</td><td>A commissioned security review with the vendor's permission</td></tr>
+      <tr><td class="num">15</td><td>Page content was read as extracted text, not as rendered screens</td><td>Assessing visual design, layout quality, accessibility and interaction details</td><td>Three vendor images and two live storefronts were examined visually. The rest was read as text</td><td>User-experience judgements are limited to workflow structure and the published images</td><td>A rendered browser session with screenshots of each page</td></tr>
+      <tr><td class="num">16</td><td>The blog's view counts are the vendor's own display</td><td>Independent verification of readership</td><td>The counts are reported as displayed and labelled as the vendor's figure</td><td>Minor. The distribution is internally plausible</td><td>Analytics data from the vendor</td></tr>
+      <tr><td class="num">17</td><td>No merchant or vendor interview was conducted</td><td>Understanding real usage, pain points, support experience or roadmap</td><td>Not attempted. The report is a documentary audit</td><td>No qualitative insight into the user experience</td><td>Interviews with merchants and with the vendor</td></tr>
+      <tr><td class="num">18</td><td>The earlier cached site version is a search-engine copy</td><td>Establishing the product's history with dates</td><td>Used only to note that the site has changed; labelled <span class="b pv">PARTIALLY VERIFIED</span></td><td>The history section is indicative, not definitive</td><td>An archive of dated snapshots</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s23-2">Unresolved questions</h3>
+  <p>These are the questions the evidence could not answer. They are listed so that a reader can see exactly where the report stops.</p>
+  <ol class="q">
+    <li>Does BosApp store a numeric stock quantity, or only an In Stock / Out of Stock flag?</li>
+    <li>What does the payroll flag on the Business plan actually unlock?</li>
+    <li>What can a second user on the Business plan see and change?</li>
+    <li>Is there an order record for storefront sales, as the Play listing's "order tracking" implies?</li>
+    <li>What does the storefront checkout form collect, and does it take payment?</li>
+    <li>Which payment gateways are available to which plans, and what do they cost?</li>
+    <li>Are points in the Android app bought through Google Play Billing or through Paystack?</li>
+    <li>What are the annual prices, and is there an annual discount?</li>
+    <li>Why does the Free plan have more storage than the Starter plan?</li>
+    <li>Is the monthly SMS allowance additional to points, or is it the same thing described twice?</li>
+    <li>Which receipt numbering format is current: REC-0001 or RCP20250001?</li>
+    <li>What is the purpose of the <code>/bk-admin</code> route?</li>
+    <li>What is OpenAI used for, given that no AI feature is described?</li>
+    <li>What is "Smart Insights"?</li>
+    <li>Is the 4.0 rating on every directory card a default, and can a customer leave a review?</li>
+    <li>What is the correct company registration number: RC 617872 or RC-1384520?</li>
+    <li>Is Sentral Technologies Ltd active, as b2bhint's "inactive" flag disputes?</li>
+    <li>Which legal entity contracts with a merchant, given that the terms name none?</li>
+    <li>Does a service worker exist, and can the installable web app work offline?</li>
+    <li>Do the Android app and the web application have the same features?</li>
+    <li>What does the reports area contain?</li>
+    <li>How many paying merchants does BosApp have?</li>
+    <li>Are the six organisations named on the developer's site BosApp customers?</li>
+    <li>What happens to a merchant's data when a subscription lapses?</li>
+    <li>Can a merchant export their data in any form?</li>
+    <li>Is there an iOS application under a different name?</li>
+    <li>Why does the site's navigation have six labels that do not map to sitemap URLs?</li>
+    <li>Does BosApp have a roadmap for POS, inventory depth, accounting or integrations?</li>
+  </ol>
+
+  <h3 id="s23-3">How to read the labels in light of these limitations</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>What the verified labels do and do not mean</h4>
+      <p><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> means the vendor says it. It does not mean the research saw it work. For example, the guide's description of the invoice workflow is documented, and the workflow is internally consistent, but the research did not create an invoice.</p>
+      <p><span class="b vo">VERIFIED — OBSERVED</span> means the research saw it on a live public page or asset. Observed items are the most reliable in the report, and they are concentrated in the storefront, the directory, the marketplace, the public tools and the published images.</p>
+    </div>
+    <div class="card">
+      <h4>What the negative labels do and do not mean</h4>
+      <p><span class="b nf">NOT FOUND</span> means the research looked in the public sources and did not find it. A capability may exist behind sign-in, in the app, or in a source the research did not read. Not found is never treated as proof of absence.</p>
+      <p><span class="b uv">UNVERIFIED</span> means the question is open and could not be checked. <span class="b ia">INACCESSIBLE</span> means the item exists but was deliberately not accessed under the research rules.</p>
+    </div>
+  </div>
+
+  <h3 id="s23-4">Confidence statement</h3>
+  <p>The research is confident in the following: the identity of the product and its developer; the published pricing and limits; the documented invoice, receipt, client, product, expense, SMS, points and storefront workflows; the existence and state of the Android listing; the absence of an iOS listing in the sources searched; the content of the legal and privacy documents; the live appearance of the storefront, directory and marketplace; and the absence of a public API, integration list, automation feature, POS capability, accounting ledger, role model and public reputation.</p>
+  <p>The research is not confident in the following: anything behind sign-in; the Android app's behaviour and parity; the depth of inventory, payroll and order management; the contents of the reports area; annual pricing; gateway availability and cost; the company's registration details; and the number of paying merchants. Readers should treat those areas as open.</p>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

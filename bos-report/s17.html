@@ -1,0 +1,137 @@
+<section class="report" aria-labelledby="s17">
+  <div class="report-kicker">Section 17</div>
+  <h2 id="s17">Pricing and commercial model</h2>
+  <p class="lede">BosApp publishes four monthly plans with a complete limit table. The prices are low by Nigerian and international standards, the trial is generous, and the paid plans are sold through a conversation rather than a checkout. Annual prices exist in the product but could not be obtained under the research rules. A points wallet sits alongside the subscription as a second, prepaid currency.</p>
+
+  <h3 id="s17-1">Published monthly plans</h3>
+  <table id="planTable">
+    <thead><tr><th>Allowance</th><th>Free</th><th>Starter</th><th>Business</th><th>Enterprise</th></tr></thead>
+    <tbody>
+      <tr><td>Price per month</td><td class="num">NGN0</td><td class="num">NGN3,000</td><td class="num">NGN5,000</td><td class="num">NGN25,000</td></tr>
+      <tr><td>Users</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">Unlimited</td></tr>
+      <tr><td>Products</td><td class="num">10</td><td class="num">50</td><td class="num">100</td><td class="num">Unlimited</td></tr>
+      <tr><td>Invoices per month</td><td class="num">5</td><td class="num">20</td><td class="num">50</td><td class="num">Unlimited</td></tr>
+      <tr><td>Receipts per month</td><td class="num">5</td><td class="num">20</td><td class="num">50</td><td class="num">Unlimited</td></tr>
+      <tr><td>Storage</td><td class="num">2 GB</td><td class="num">1 GB</td><td class="num">5 GB</td><td class="num">200 GB</td></tr>
+      <tr><td>SMS per month</td><td class="num">0</td><td class="num">5</td><td class="num">20</td><td class="num">Unlimited</td></tr>
+      <tr><td>Online storefront</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Inventory management</td><td>Not included</td><td>Not included</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Payroll tools</td><td>Not included</td><td>Not included</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Custom domain</td><td>Not included</td><td>Not included</td><td>Not included</td><td>Included</td></tr>
+    </tbody>
+    <caption>Source: the public pricing page {{cite:pricing}}. The plan table is not server-rendered: the page loads it at runtime from <code>/api/subscriptions/plans</code>, and the field names it reads are visible in the page's client script {{cite:pricingjs}}. Values are as displayed on 4 December 2026. Each paid tier's feature list is presented as an addition to the tier below it, so a feature listed on Free is read as included on every plan.</caption>
+  </table>
+  <p>The storefront is listed on all four plans, but activation still costs 1,000 points the first time {{cite:pricing|guide}}. The in-stock switch on products is available on every plan; only the inventory tools are gated {{cite:guide|pricing}}. The research did not call the plan endpoint, so the table above is read from the rendered page rather than from the plan data itself.</p>
+
+  <div class="callout warn">
+    <span class="ct">Two anomalies in the published table</span>
+    <p><b>Storage.</b> The Free plan includes 2 GB and the Starter plan 1 GB {{cite:pricing}}. A paid plan with half the storage of the free plan is unusual and is not explained on the page. It may be a configuration error, and it should be confirmed with the vendor before being relied on. See [[SUB-12]].</p>
+    <p><b>SMS.</b> The table gives a monthly SMS allowance of 0, 5, 20 and unlimited {{cite:pricing}}, while the guide describes SMS as a points purchase at 10 points per unit and does not mention an allowance {{cite:guide}}. Whether the allowance is additional to purchased points, or the same thing described twice, is not stated. See [[SMS-10]].</p>
+  </div>
+
+  <h3 id="s17-2">Trial, purchase and renewal</h3>
+  <table>
+    <thead><tr><th>Aspect</th><th>What is published</th><th>Label</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Trial</td><td>"Current signup trial: 30 days. Account creation starts on the Free plan with trial status." The duration comes from the plan service, so it can change without a page edit {{cite:pricing|pricingjs}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-07]]</td></tr>
+      <tr><td>Card and automatic charge</td><td>The account is created without card details, and no automatic payment is taken during signup {{cite:pricing|register}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-08]]</td></tr>
+      <tr><td>Trial end</td><td>Trial access ends and features may be restricted until an available plan is selected; the dashboard shows the end date and the options {{cite:pricing}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-09]], [[ACC-19]]</td></tr>
+      <tr><td>How a paid plan is bought</td><td>Through the contact form, with the plan preselected as <code>/contact?plan=&lt;id&gt;</code>. Each paid plan has a "Discuss this plan" link {{cite:pricing|pricingjs}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-10]], [[ACC-20]]</td></tr>
+      <tr><td>Self-service billing</td><td>No card-on-file, in-app upgrade, subscription invoice or billing history is described</td><td><span class="b nf">NOT FOUND</span></td><td>[[SUB-14]]</td></tr>
+      <tr><td>Annual pricing</td><td>The page has a Monthly and Annual toggle, and the script reads <code>price.yearly</code> as "the full yearly subscription total". The amounts come from an endpoint that robots.txt disallows, and were not obtained {{cite:pricingjs|pricingsrc|robots}}</td><td><span class="b pv">PARTIALLY VERIFIED</span> — toggle and field verified; amounts inaccessible</td><td>[[SUB-11]]</td></tr>
+      <tr><td>Other charges</td><td>"Payment providers may charge processing fees. SMS and other paid services have their own allowances or charges." No amounts are published {{cite:pricing}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[PAY-15]]</td></tr>
+      <tr><td>Price changes</td><td>The terms state that fees may change at any time and take effect on posting, with no notice period {{cite:terms}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-17]]</td></tr>
+      <tr><td>Downgrade</td><td>Not described; the terms do not address data that exceeds a lower plan's limits</td><td><span class="b nf">NOT FOUND</span></td><td>[[SUB-15]]</td></tr>
+      <tr><td>Refunds</td><td>No refund, cancellation or cooling-off clause in the terms {{cite:terms}}</td><td><span class="b nf">NOT FOUND</span></td><td>[[SUB-16]]</td></tr>
+      <tr><td>Behaviour at a limit</td><td>The limits are published; what the product does when one is reached — block, warn or charge — is not documented</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for the limits; <span class="b nf">NOT FOUND</span> for the behaviour</td><td>[[SUB-02]]</td></tr>
+      <tr><td>Enterprise terms</td><td>NGN25,000 per month with unlimited users, products, invoices, receipts and SMS, and 200 GB of storage. No volume, multi-year or partner pricing is published {{cite:pricing}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[SUB-13]]</td></tr>
+      <tr><td>Non-profit, education or startup discounts</td><td>Not found</td><td><span class="b nf">NOT FOUND</span></td><td>—</td></tr>
+      <tr><td>Reseller or partner programme</td><td>Not found</td><td><span class="b nf">NOT FOUND</span></td><td>—</td></tr>
+      <tr><td>Advertising revenue</td><td>Advertisement slots on public surfaces and an AdSense account in the page source {{cite:img_store|pricingsrc|privacy}}</td><td><span class="b vo">VERIFIED — OBSERVED</span></td><td>[[ADS-01]], [[ADS-02]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s17-3">Subscription capabilities assessed</h3>
+  <div class="table-wrap">{{TABLE_SUB}}</div>
+
+  <h3 id="s17-4">The points wallet</h3>
+  <p>Points are a prepaid balance that sits alongside the subscription. One point equals NGN1; 10 points buy one SMS unit; 1,000 points pay for the first activation of a storefront {{cite:guide}}. A new account earns 1,000 points — worth 100 SMS units — by completing 80 percent of its profile {{cite:guide}}. The balance and its SMS-unit equivalent are shown in the top navigation, and hovering shows the conversion {{cite:guide}}.</p>
+  <div class="table-wrap">{{TABLE_PTS}}</div>
+  <table>
+    <thead><tr><th>Question</th><th>Answer from the evidence</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>What can points buy?</td><td>SMS units and the first storefront activation {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>What is the unit price?</td><td>10 points per SMS unit, described as NGN10 {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>How are points bought?</td><td>Through Paystack on the web; the Android app declares in-app purchases {{cite:guide|play}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> / <span class="b uv">UNVERIFIED</span> in the app</td></tr>
+      <tr><td>Is there a free way to earn points?</td><td>Yes: 1,000 points for 80 percent profile completion {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Do points expire?</td><td>Not stated</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Are points refundable or transferable?</td><td>Not stated; the terms contain no refund clause {{cite:terms}}</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Is there a minimum purchase?</td><td>Not stated</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Does the history show spending as well as purchases?</td><td>Not stated; a Points page with a Purchase section and a history is documented {{cite:guide}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+    </tbody>
+  </table>
+  <p>At NGN10 per SMS unit, the implied cost of the storefront activation is NGN1,000 if points are sold at face value, although the guide does not state that points are sold at face value. The effective SMS price is in the range of Nigerian bulk-SMS market rates, but the research did not benchmark it.</p>
+
+  <h3 id="s17-5">The plan data model</h3>
+  <p>The public pricing script shows the shape of the plan data and the endpoint that serves it {{cite:pricingjs}}. This is useful because it shows what the vendor considers a plan dimension, including dimensions that are not visible on the page.</p>
+  <table>
+    <thead><tr><th>Field</th><th>Meaning</th><th>Visible on the page</th></tr></thead>
+    <tbody>
+      <tr><td><code>price.monthly</code></td><td>Monthly price</td><td>Yes</td></tr>
+      <tr><td><code>price.yearly</code></td><td>Annual price, labelled "the full yearly subscription total"</td><td>Behind a toggle; not obtained</td></tr>
+      <tr><td><code>limits.maxUsers</code></td><td>Seat limit</td><td>Yes</td></tr>
+      <tr><td><code>limits.maxProducts</code></td><td>Catalogue limit</td><td>Yes</td></tr>
+      <tr><td><code>limits.maxInvoicesPerMonth</code></td><td>Monthly invoice limit</td><td>Yes</td></tr>
+      <tr><td><code>limits.maxReceiptsPerMonth</code></td><td>Monthly receipt limit</td><td>Yes</td></tr>
+      <tr><td><code>limits.maxStorageGB</code></td><td>Storage limit</td><td>Yes</td></tr>
+      <tr><td><code>limits.maxSMSPerMonth</code></td><td>Monthly SMS allowance</td><td>Yes</td></tr>
+      <tr><td><code>hasStorefront</code></td><td>Storefront flag</td><td>Yes — listed on all four plans</td></tr>
+      <tr><td><code>hasInventory</code></td><td>Inventory flag</td><td>Yes — Business and Enterprise</td></tr>
+      <tr><td><code>hasPayroll</code></td><td>Payroll flag</td><td>Yes, as "payroll tools" — Business and Enterprise</td></tr>
+      <tr><td><code>hasCustomDomain</code></td><td>Custom-domain flag</td><td>Yes — Enterprise</td></tr>
+      <tr><td><code>trialDuration</code></td><td>Trial length, currently 30 days</td><td>Yes</td></tr>
+      <tr><td><code>-1</code></td><td>Unlimited</td><td>Yes, as "Unlimited"</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Source: the pricing page's client script {{cite:pricingjs}}. The script shows which fields the page reads; the value for each plan is taken from the published table, not from the endpoint, which was not called because robots.txt disallows <code>/api/</code> {{cite:robots}}. If the request fails, the page shows "We couldn't load current prices" with Try again and Ask about pricing actions {{cite:pricingjs|pricingsrc}}.</p>
+
+  <h3 id="s17-6">Price positioning</h3>
+  <p>The table below places BosApp's published prices beside the published prices of the competitors examined in <a href="#s21">Section 21</a>. The figures are list prices as published on each vendor's own site or store listing, or by a named secondary source, on 4 December 2026. They are not a like-for-like comparison, because the products differ in scope.</p>
+  <table>
+    <thead><tr><th>Product</th><th>Entry price</th><th>Mid tier</th><th>Top tier</th><th>Basis</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><b>BosApp</b></td><td>NGN0</td><td>NGN3,000 – NGN5,000</td><td>NGN25,000</td><td>Per month, per business</td><td>{{cite:pricing}}</td></tr>
+      <tr><td>Bumpa</td><td>NGN15,000 per quarter</td><td>NGN30,000 per quarter</td><td>NGN250,000 per year</td><td>Per business; 14-day trial</td><td>{{cite:bumpa_plans|bumpa_academy}}</td></tr>
+      <tr><td>Moniebook</td><td>NGN6,000</td><td>NGN8,500</td><td>—</td><td>Per month; extra branch and device fees</td><td>{{cite:moniebook_tc|moniebook_lead}}</td></tr>
+      <tr><td>Zoho Books (Nigeria)</td><td>Free plan</td><td>From NGN4,320</td><td>—</td><td>Per month, per organisation</td><td>{{cite:zoho_ng|zoho_table}}</td></tr>
+      <tr><td>Loyverse</td><td>Free core POS</td><td>US$7 – US$25 per store</td><td>—</td><td>Add-ons per store</td><td>{{cite:loyverse_price}}</td></tr>
+      <tr><td>Square</td><td>Free</td><td>US$49</td><td>US$149</td><td>Per location per month; card acceptance not available in Nigeria</td><td>{{cite:square_press|square_avail}}</td></tr>
+      <tr><td>Odoo</td><td>US$24.90</td><td>—</td><td>—</td><td>Per user per month, all apps, first-year price</td><td>{{cite:odoo_home|odoo_price}}</td></tr>
+      <tr><td>Lightspeed</td><td>US$89</td><td>US$149</td><td>US$289</td><td>Per month on annual billing; secondary source</td><td>{{cite:lightspeed_price}}</td></tr>
+      <tr><td>HubSpot</td><td>US$20</td><td>US$50</td><td>US$75</td><td>Per core seat per month</td><td>{{cite:hubspot_cat}}</td></tr>
+      <tr><td>Tidio</td><td>Free plan</td><td>From US$29</td><td>—</td><td>Per month</td><td>{{cite:tidio_home|tidio_price}}</td></tr>
+      <tr><td>Smartsupp</td><td>Free plan</td><td>€14</td><td>From €239</td><td>Per month on annual billing</td><td>{{cite:smartsupp_price}}</td></tr>
+      <tr><td>Shopify (Nigeria)</td><td>Naira pricing published</td><td>—</td><td>—</td><td>Per month; tiers not compared here</td><td>{{cite:shopify_ng}}</td></tr>
+    </tbody>
+    <caption>Sources are each vendor's own published pricing, or a secondary source named in <a href="#s24">Section 24</a>. No currency conversion has been applied; the reader should convert at the rate of the day. The BosApp figures are the only ones in this table that were read from a plan table with explicit limits.</caption>
+  </table>
+  <p>BosApp's Starter plan at NGN3,000 per month is below every paid competitor in this set, and its Business plan at NGN5,000 is below Moniebook's entry tier and close to Zoho Books' Nigerian entry price. The comparison is favourable on price and unfavourable on documented scope: the competitors publish feature lists that are much longer than BosApp's, and several of them include a point-of-sale system that BosApp does not have.</p>
+
+  <h3 id="s17-7">Commercial assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Price transparency</td><td>High for monthly plans. Every limit is published. Annual is hidden behind a disallowed endpoint</td></tr>
+      <tr><td>Price level</td><td>Low. Appropriate for a sole trader or a very small business</td></tr>
+      <tr><td>Trial</td><td>Generous and low-risk: 30 days, no card, and a visible end date</td></tr>
+      <tr><td>Purchase friction</td><td>High for paid plans: a contact form rather than a checkout, which also constrains the vendor's ability to scale</td></tr>
+      <tr><td>Plan design</td><td>Simple. Limits on documents, products, storage, SMS and seats, plus four flags</td></tr>
+      <tr><td>Plan anomalies</td><td>Two: the storage inversion and the SMS allowance</td></tr>
+      <tr><td>Second revenue stream</td><td>Points for SMS and storefront activation, with a welcome bonus that seeds the wallet</td></tr>
+      <tr><td>Third revenue stream</td><td>Advertising on public surfaces, including merchant storefronts</td></tr>
+      <tr><td>Contractual protections</td><td>Weak. No refund, no service level, no data-export right, price changes without notice, suspension without notice {{cite:terms}}</td></tr>
+      <tr><td>Exit</td><td>Report export to PDF and Excel is the only documented bulk exit; no published behaviour on lapse or downgrade</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

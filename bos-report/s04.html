@@ -1,0 +1,56 @@
+<section class="report" aria-labelledby="s4">
+  <div class="report-kicker">Section 4</div>
+  <h2 id="s4">Complete product module inventory</h2>
+  <p class="lede">The research identified {{N_MODULES}} modules. A module is a coherent group of capabilities that share a data object, a user and a place in the product. The modules are derived from the evidence, not from the vendor's menu: the vendor's own "features" page lists seven areas, several of which are business outcomes rather than modules.</p>
+
+  <h3 id="s4-1">How the modules were derived</h3>
+  <ul>
+    <li>Every capability in <a href="#s5">Section 5</a> was assigned to exactly one module. No capability appears twice.</li>
+    <li>The guide's own section headings were used as the starting point for the application modules {{cite:guide}}.</li>
+    <li>Public-facing surfaces that a non-account visitor can use (storefront, directory, marketplace, tools, content) were treated as modules because they are separate products with their own data and users.</li>
+    <li>Commercial and administrative capabilities (subscription, points, privacy, integrations, AI, administration) were separated from the functional modules so that plan-gating and platform questions can be analysed on their own.</li>
+    <li>Where the evidence was too thin to define a module, the capabilities were placed in the closest module and marked <span class="b nf">NOT FOUND</span> or <span class="b pv">PARTIALLY VERIFIED</span>.</li>
+  </ul>
+
+  <h3 id="s4-2">Module inventory</h3>
+  <div class="toolbar">
+    <label>Search modules<input type="search" data-filter-table="modTable" placeholder="e.g. inventory, SMS, storefront"></label>
+    <span class="count" id="modTableCount"></span>
+  </div>
+  <div class="table-wrap">{{TABLE_MODULES}}</div>
+  <p class="muted">"Evidenced" counts capabilities labelled verified (documented or observed) or partially verified. "Gaps" counts capabilities labelled not found, unverified, inaccessible or marketing claim. The counts are computed from the feature data.</p>
+
+  <h3 id="s4-3">Evidence density by module</h3>
+  <div class="chart">
+    <h4>Capabilities assessed and evidenced, by module</h4>
+    <div class="meta">Sorted by number of capabilities assessed. The dark bar is the total assessed; the teal bar is the evidenced share.</div>
+    {{CHART_MODULES}}
+    <div class="legend"><span><i style="background:var(--blue2)"></i>Assessed</span><span><i style="background:var(--teal)"></i>Evidenced (verified or partially verified)</span></div>
+  </div>
+  <p>The three largest modules by count — storefront, documents and accounts — are also the best evidenced, because they are the parts of the product that a non-account visitor can see or that the guide describes in detail. The modules with the weakest evidence are those that exist only behind sign-in (administration, staff, payroll) or only as plan flags (inventory).</p>
+
+  <h3 id="s4-4">The vendor's seven areas mapped to modules</h3>
+  <p>BosApp's features page lists seven areas {{cite:features}}. The mapping below shows how those areas relate to the {{N_MODULES}} modules and where the vendor's framing is broader than the evidence.</p>
+  <table>
+    <thead><tr><th>Vendor area</th><th>Modules in this report</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Online stores</td><td>Storefront and online sales; Business page; Directory; Marketplace</td><td>Supported. The storefront is the most complete public surface {{cite:sellonline|store_nex}}.</td></tr>
+      <tr><td>Inventory</td><td>Inventory and stock; Products and services</td><td>Thinly supported. One paragraph of description and a plan flag {{cite:inventory|pricing}}.</td></tr>
+      <tr><td>Payments and receipts</td><td>Payments and money received; Invoices, receipts and quotations; Expenses and income; Debt and credit</td><td>Supported for recording; not supported for processing {{cite:collect|guide}}.</td></tr>
+      <tr><td>Business records</td><td>Documents; Reports and analytics; Clients</td><td>Supported, with the caveat that document-to-customer association is "where supported" {{cite:records}}.</td></tr>
+      <tr><td>Business operations</td><td>Staff and workforce; Administration; Subscription and plans</td><td>Weakly supported. The only public mention of team features {{cite:operations}}.</td></tr>
+      <tr><td>Invoices and receipts</td><td>Documents; Payments</td><td>Well supported {{cite:sendinv|guide}}.</td></tr>
+      <tr><td>Bulk SMS</td><td>Bulk SMS and messaging; Points wallet</td><td>Supported with conditions: sender-ID approval, opt-in and provider dependency {{cite:bulksms|faq}}.</td></tr>
+    </tbody>
+  </table>
+  <p>Two modules have no counterpart in the vendor's seven areas: <b>automation and business intelligence</b>, which the research looked for and did not find, and <b>mobile application</b>, which the vendor presents as a platform rather than a feature. Both are retained as modules because the brief requires an explicit answer on each.</p>
+
+  <h3 id="s4-5">Module boundaries that are uncertain</h3>
+  <ul>
+    <li><b>Clients versus CRM.</b> The client module is a contact list with linked documents and balances. It is not a CRM in the sense of leads, opportunities, activities and pipelines. The research kept the module name "Clients and customer records" and recorded the absence of CRM functions as gaps {{cite:guide}}.</li>
+    <li><b>Points versus subscription.</b> Points are a prepaid wallet used for SMS and storefront activation; the subscription is a monthly plan. They are separate modules because they have separate balances, but they are bought in the same place {{cite:guide|pricing}}.</li>
+    <li><b>Business page versus directory versus marketplace.</b> All three are public surfaces built from the same merchant data. They are separate modules because they have different audiences and different controls {{cite:directory|market|bpage_sentral}}.</li>
+    <li><b>Staff versus administration.</b> The research found no documented staff module at all. The "Staff and workforce" module exists in this report to hold the payroll flag, the user-allowance reference and the capabilities that were looked for and not found {{cite:operations|pricing}}.</li>
+  </ul>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

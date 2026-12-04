@@ -1,0 +1,152 @@
+<section class="report" aria-labelledby="s16">
+  <div class="report-kicker">Section 16</div>
+  <h2 id="s16">Mobile and Android investigation</h2>
+  <p class="lede">A native Android application exists and is published by the developer. An iOS application was searched for and not found. The website is an installable web application with a manifest. The Android app was not installed or signed into, so every statement about its behaviour comes from the store listing or from the vendor's documentation, and the parity between app and web is unverified.</p>
+
+  <h3 id="s16-1">The five ways a product can be "mobile"</h3>
+  <table>
+    <thead><tr><th>Form</th><th>What it means</th><th>BosApp status</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Native Android application</td><td>An APK published on Google Play and installed from the store</td><td>Exists: <code>com.bosapp.mobile</code>, published by Sentral Technologies Ltd {{cite:play}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Native iOS application</td><td>An app published on the Apple App Store</td><td>No listing found in App Store searches {{cite:appstore_search}}</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Installable web application</td><td>A website with a manifest that can be added to the home screen and opens without browser chrome</td><td>A manifest exists with standalone display, portrait orientation, English (Nigeria) and three shortcuts {{cite:manifest}}</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Service worker and offline mode</td><td>A script that caches assets and enables offline use</td><td>No service worker was found at the conventional <code>/sw.js</code> path; neither the site nor the listing claims offline use {{cite:manifest|play}}</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Responsive mobile website</td><td>A site that adapts to a phone screen in a browser</td><td>The site and storefronts are built with responsive layouts and mobile navigation; no device test was possible {{cite:store_nex|manifest|guide}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="ct">Do not conflate these</span>
+    <p>An installable web application is not a native app: it is not distributed through a store, it cannot use all device APIs, and it does not appear in store search. A responsive website is not an app at all. In BosApp's case one native app exists (Android), one does not (iOS), and a manifest-based installable web app exists whose offline capability is not established because no service worker was found. A manifest alone does not make a site work offline.</p>
+  </div>
+
+  <h3 id="s16-2">The Google Play listing</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Value</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Package</td><td><code>com.bosapp.mobile</code></td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Developer</td><td>Sentral Technologies Ltd</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Developer contact</td><td>Plot 1425 Bakin Zuwo Street, Apo District, Abuja 900001; +234 703 549 0311; support@websentral.net</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Category</td><td>Business</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Downloads</td><td>5+ — the lowest band Google displays, which means the true figure is between 5 and 9</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Rating and reviews</td><td>No star rating and no review count are shown. Google shows no rating when an app has too few ratings</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Content rating</td><td>Rated for 3+</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>In-app purchases</td><td>Declared</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Version and date</td><td>1.1.0, updated 23 November 2026</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Screenshots</td><td>Seven</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Minimum Android version and app size</td><td>Not exposed in the listing text available to the research</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Website and privacy links</td><td>bosapp.ng and bosapp.ng/privacy</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Description</td><td>"All-in-one business management platform built for entrepreneurs and growing businesses", with a feature list and the closing line "The all-in-one business operating system for Nigerian business owners"</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as a listing</td></tr>
+      <tr><td>Source</td><td>{{cite:play}}</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s16-3">Release notes for version 1.1.0</h3>
+  <p>The release notes are the only public changelog BosApp has, and they are informative:</p>
+  <ul>
+    <li>A refreshed dashboard with quick access to everyday tasks.</li>
+    <li>Improved invoice and receipt workflows.</li>
+    <li>Updated Premium trial information and allowances.</li>
+    <li>Better product photo uploads and account setup.</li>
+    <li>Added privacy preferences and account-data requests.</li>
+    <li>Improved reliability and clearer error messages {{cite:play}}.</li>
+  </ul>
+  <p>The fifth item matches the privacy notice dated 20 November 2026 and the app update of 23 November 2026 {{cite:privacy|play}}. The developer was working on privacy and data-request features in the two weeks before this research. The notes also confirm that the dashboard, invoice and receipt workflows are the areas of active development.</p>
+
+  <h3 id="s16-4">Data safety declarations</h3>
+  <table>
+    <thead><tr><th>Declaration</th><th>Value</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td>Data shared with third parties</td><td>Messages</td><td>Consistent with SMS sending through Termii, where message content passes to a provider {{cite:play|subproc}}</td></tr>
+      <tr><td>Data collected</td><td>Personal info; Photos and videos</td><td>Account and customer details, and product or document images {{cite:play}}</td></tr>
+      <tr><td>Encryption in transit</td><td>Declared</td><td>A developer declaration, not an independent assessment {{cite:play}}</td></tr>
+      <tr><td>Data deletion</td><td>Users can request deletion</td><td>The listing links to the deletion process on bosapp.ng {{cite:play|delete}}</td></tr>
+      <tr><td>Consistency with the privacy notice</td><td>The notice names the same categories of business and contact data and the same purposes {{cite:privacy}}</td><td><span class="b pv">PARTIALLY VERIFIED</span> — read side by side, not field by field</td></tr>
+      <tr><td>Device permissions</td><td>Not described in the listing text</td><td><span class="b uv">UNVERIFIED</span></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Google's data-safety, user-data, payments and account-deletion policies were read as the platform rules that apply to the listing {{cite:play_pay|play_choice|play_delete}}. The research did not assess compliance; it records the declared facts.</p>
+
+  <h3 id="s16-5">What the listing claims, checked against the documentation</h3>
+  <table>
+    <thead><tr><th>Listing claim</th><th>Documentation</th><th>Assessment</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Online store creation and management</td><td>The guide documents the storefront switch, visibility rules, share buttons and the inactive message {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[STF-01]]</td></tr>
+      <tr><td>Inventory monitoring</td><td>One paragraph and a plan flag; a binary switch in the guide {{cite:inventory|guide|pricing}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td><td>[[INV-03]]</td></tr>
+      <tr><td>Sales and order tracking; "view customer orders and monitor order progress from one dashboard"</td><td>The guide describes WhatsApp orders with no order record {{cite:guide}}</td><td><span class="b pv">PARTIALLY VERIFIED</span> as a listing claim; <span class="b nf">NOT FOUND</span> in the product documentation — an unresolved contradiction</td><td>[[STF-22]]</td></tr>
+      <tr><td>Invoices and receipts</td><td>Fully documented in the guide {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[DOC-01]]</td></tr>
+      <tr><td>Customer records</td><td>Client records with balances are documented {{cite:guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[CLI-01]]</td></tr>
+      <tr><td>Expense tracking</td><td>Log Expense and an expense report by category are documented {{cite:guide|img_dash}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> <span class="b vo">VERIFIED — OBSERVED</span></td><td>[[EXP-01]], [[EXP-02]]</td></tr>
+      <tr><td>Sales and business summaries</td><td>Dashboard cards and five report families are documented {{cite:guide|img_dash}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[RPT-01]]</td></tr>
+      <tr><td>Shareable product information</td><td>Share Product and store share buttons are documented or observed {{cite:guide|prod_pcm}}</td><td><span class="b vo">VERIFIED — OBSERVED</span> <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[STF-12]], [[STF-15]]</td></tr>
+      <tr><td>Secure account access</td><td>Email and password; no second factor is described {{cite:login}}</td><td><span class="b pv">PARTIALLY VERIFIED</span> as a claim — sign-in is <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span>, a second factor is <span class="b nf">NOT FOUND</span>, and "secure" is undefined</td><td>[[ACC-02]], [[ACC-16]]</td></tr>
+      <tr><td>"All-in-one business operating system"</td><td>No POS, warehouse, supplier, payroll workflow, accounting ledger or integration is documented</td><td><span class="b mc">MARKETING CLAIM</span> at the level of scope; the listing's feature list is <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as a statement</td><td>[[MOB-02]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s16-6">Mobile feature parity</h3>
+  <p>The table below states, for each capability group, what the public evidence says about availability on the web and in the Android app. "Documented for both" means a source names the platform. "Assumed" means the capability belongs to the signed-in product and the app is the primary client, but no source states it. Nothing in this table was tested in the app.</p>
+  <table class="matrix" id="parityTable">
+    <thead><tr><th>Capability group</th><th>Web application</th><th>Android app</th><th>Storefront</th><th>Evidence</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard cards and quick actions</td><td>Documented</td><td>Assumed; the listing's release notes mention a refreshed dashboard</td><td>Not applicable</td><td>{{cite:guide|img_dash|play}}</td><td>Medium</td></tr>
+      <tr><td>Invoices, receipts and quotations</td><td>Documented</td><td>Assumed; the listing claims invoices and receipts</td><td>Not applicable</td><td>{{cite:guide|play}}</td><td>Medium</td></tr>
+      <tr><td>Clients and balances</td><td>Documented</td><td>Assumed; the listing claims customer records</td><td>Not applicable</td><td>{{cite:guide|play}}</td><td>Medium</td></tr>
+      <tr><td>Products and services</td><td>Documented</td><td>Assumed; the listing mentions product photo uploads</td><td>Displayed</td><td>{{cite:guide|play|store_nex}}</td><td>Medium</td></tr>
+      <tr><td>Expenses</td><td>Documented</td><td>Assumed; the listing claims expense tracking</td><td>Not applicable</td><td>{{cite:guide|img_dash|play}}</td><td>Medium</td></tr>
+      <tr><td>Reports</td><td>Documented</td><td>Assumed; the listing claims sales and business summaries</td><td>Not applicable</td><td>{{cite:guide|play}}</td><td>Low</td></tr>
+      <tr><td>Bulk SMS</td><td>Documented</td><td>Assumed</td><td>Not applicable</td><td>{{cite:guide|bulksms}}</td><td>Medium</td></tr>
+      <tr><td>Points wallet and purchases</td><td>Documented; Paystack</td><td>In-app purchases declared; mechanism unresolved</td><td>Not applicable</td><td>{{cite:guide|play|play_pay}}</td><td>Low</td></tr>
+      <tr><td>Storefront management</td><td>Documented</td><td>Assumed; the listing claims store creation and management</td><td>Public</td><td>{{cite:guide|play|store_nex}}</td><td>Medium</td></tr>
+      <tr><td>Order management</td><td>Not documented</td><td>Claimed in the listing</td><td>Not applicable</td><td>{{cite:guide|play}}</td><td>Low</td></tr>
+      <tr><td>Storefront shopping</td><td>Not applicable</td><td>Not applicable</td><td>Observed live</td><td>{{cite:store_nex|prod_solar|checkout}}</td><td>High</td></tr>
+      <tr><td>Business page and directory</td><td>Not applicable</td><td>Not applicable</td><td>Observed live</td><td>{{cite:directory|bpage_sentral}}</td><td>High</td></tr>
+      <tr><td>Public document tools</td><td>Public web</td><td>Not applicable</td><td>Public web</td><td>{{cite:tool_inv|faq}}</td><td>High</td></tr>
+      <tr><td>Privacy preferences and data requests</td><td>Documented</td><td>Added in version 1.1.0 according to the release notes</td><td>Per-store notice</td><td>{{cite:privacy|privreq|play}}</td><td>Medium</td></tr>
+      <tr><td>Offline operation</td><td>Not found</td><td>Not claimed</td><td>Not found</td><td>{{cite:manifest|play}}</td><td>Medium</td></tr>
+      <tr><td>Push notifications</td><td>Not found</td><td>Not described</td><td>Not applicable</td><td>{{cite:play|guide}}</td><td>Low</td></tr>
+      <tr><td>Camera, barcode or document scanning</td><td>Not found</td><td>Not described</td><td>Not applicable</td><td>{{cite:play|guide}}</td><td>Low</td></tr>
+      <tr><td>Receipt or label printing and other peripherals</td><td>Not found</td><td>Not described</td><td>Not applicable</td><td>{{cite:play|guide}}</td><td>Low</td></tr>
+      <tr><td>Biometric sign-in</td><td>Not found</td><td>Not described</td><td>Not applicable</td><td>{{cite:login|play}}</td><td>Low</td></tr>
+      <tr><td>Tablet layout</td><td>Not described</td><td>Phone-sized screenshots only</td><td>Responsive</td><td>{{cite:play|manifest}}</td><td>Low</td></tr>
+      <tr><td>Multi-device sync</td><td>Implied by a cloud account</td><td>Implied</td><td>Not applicable</td><td>{{cite:login|privacy}}</td><td>Medium</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Confidence refers to the parity statement, not to the capability. The "assumed" entries are the largest single weakness in this section: the research could not confirm that the Android app does everything the web application does, or the reverse. See [[MOB-22]].</p>
+
+  <h3 id="s16-7">The installable web application</h3>
+  <p>The manifest declares the name "BosApp - Business Management, Directory, and Marketplace", the short name "BosApp", a start URL of <code>/</code>, standalone display, portrait orientation, theme colour #006e2f, background colour #091426, language en-NG, business, productivity, finance and shopping categories, icons, screenshots and three shortcuts: Business Directory, Generate Invoice and Marketplace {{cite:manifest}}. This makes the site installable to a home screen on browsers that support it. Three things are not established:</p>
+  <ul>
+    <li>Whether a service worker exists. The conventional path returned 404, and a manifest without a service worker does not provide offline use {{cite:manifest}}.</li>
+    <li>Whether the site prompts for installation. No in-page install prompt was observed; the home page links to Google Play instead {{cite:home|pricingsrc}}.</li>
+    <li>Whether the installed web app and the native Android app share the same data and the same feature set.</li>
+  </ul>
+
+  <h3 id="s16-8">In-app purchases and the Play Billing question</h3>
+  <div class="callout warn">
+    <span class="ct">Unresolved: Play Billing versus Paystack</span>
+    <p>The Play listing declares In-App Purchases {{cite:play}}, and the guide says points are bought through Paystack {{cite:guide}}. Google's payments policy requires that in-app purchases of digital features, including business productivity software, use Google Play Billing {{cite:play_pay}}, and user-choice billing is not offered in Nigeria {{cite:play_choice}}. If points can be bought inside the Android app with Paystack, that would conflict with the policy; if Play Billing is used, the guide's Paystack description would not apply to the app. The research could not determine which is the case without installing the app. See [[MOB-08]].</p>
+  </div>
+
+  <h3 id="s16-9">iOS</h3>
+  <p>App Store searches for BosApp returned only unrelated applications (BostApp, BossApp Seller, BOSS App 2.0, BOSS.Tech, BOS.Pay) {{cite:appstore_search}}. The site's navigation contains an "Android app" label and no iOS label {{cite:pricingsrc}}, and the Play listing is the only store presence. The conclusion is that BosApp has no iOS application that the research could find as of 4 December 2026. Because App Store search is not exhaustive and a listing could exist under a different name, this is recorded as <span class="b nf">NOT FOUND</span> rather than as proof of absence. The practical consequence is that iPhone users must use the mobile website or the installable web app, and would not have the native experience that Android users have.</p>
+
+  <h3 id="s16-10">Mobile capabilities assessed</h3>
+  <p>Twenty-four capabilities were assessed. Nine are documented, three are observed, one is partially verified, one is unverified and ten were not found.</p>
+  <div class="table-wrap">{{TABLE_MOB}}</div>
+
+  <h3 id="s16-11">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Native Android</td><td>Exists, is current and is published by the developer. Public adoption is minimal by the store's own band</td></tr>
+      <tr><td>Native iOS</td><td>Not found</td></tr>
+      <tr><td>Installable web app</td><td>Manifest present with three shortcuts; offline capability not established</td></tr>
+      <tr><td>Mobile-first design</td><td>Strong signals: Android-first positioning, a touch-oriented dashboard, WhatsApp-centric workflows, portrait manifest</td></tr>
+      <tr><td>Device capabilities</td><td>No evidence of camera, scanner, printer, biometric, peripheral or offline use</td></tr>
+      <tr><td>Store reputation</td><td>No ratings and no reviews; the listing is too new or too small to have a reputation</td></tr>
+      <tr><td>Maintenance</td><td>Active. Version 1.1.0 shipped two weeks before the research, with privacy features added</td></tr>
+      <tr><td>Confidence in parity</td><td>Low. The app was not installed</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

@@ -1,0 +1,104 @@
+<section class="report" aria-labelledby="s10">
+  <div class="report-kicker">Section 10</div>
+  <h2 id="s10">Invoices, payments, finance and accounting</h2>
+  <p class="lede">BosApp records money; it does not move it. The distinction runs through every financial capability in this section and is the single most important qualification in the report. Around that limitation, the document and receivables tools are specific and well documented, and the reporting layer is better than the product's marketing suggests. The accounting layer — ledger, statements, tax returns, reconciliation — does not exist.</p>
+
+  <h3 id="s10-1">Recording versus processing</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>What BosApp does</h4>
+      <ul>
+        <li>Records that a payment was made, with a method and an optional reference {{cite:guide}}.</li>
+        <li>Generates the receipt in the same action when an invoice is marked paid {{cite:guide}}.</li>
+        <li>Supports partial payments as receipts for specific amounts against an invoice {{cite:guide}}.</li>
+        <li>Lists five payment methods: Cash, Bank Transfer, Card, Cheque and Mobile Money {{cite:guide}}.</li>
+        <li>Instructs the merchant to check the payment with the bank or provider before recording it {{cite:collect}}.</li>
+        <li>Warns on the pricing page that payment providers may charge their own processing fees {{cite:pricing}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>What BosApp does not do by default</h4>
+      <ul>
+        <li>Process a card payment or initiate a bank transfer {{cite:collect}}.</li>
+        <li>Reconcile against a bank statement. No bank feed or statement import was found [[EXP-08]].</li>
+        <li>Provide a payment link that the customer uses to pay [[PAY-08]].</li>
+        <li>Hold, move or settle merchant funds [[PAY-13]].</li>
+        <li>Refund a payment, or reverse a recorded one [[PAY-11]].</li>
+        <li>Publish a fee schedule for any gateway [[PAY-06]].</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="ct">Why this matters to a reader</span>
+    <p>"Accept payments" in a product summary can mean two very different things. BosApp's payments page is explicit: the merchant agrees the amount, shares payment details, checks the payment with the bank or provider, and then records it {{cite:collect}}. A business that expects BosApp to be its payment processor would be mistaken. The FAQ adds that "online gateway options depend on the plan and configuration" and that provider charges may apply {{cite:faq}}. Whether a configured gateway changes the model for some merchants is <span class="b pv">PARTIALLY VERIFIED</span>, and no setup screen, method list or fee table is published. See [[PAY-01]], [[PAY-06]].</p>
+  </div>
+
+  <h3 id="s10-2">The published receipt</h3>
+  <figure class="fig">
+    <img src="{{IMG_RECEIPT}}" alt="BosApp receipt template published by the developer, numbered RCP20250001 and dated 12 October 2025, with a PAID watermark and the amount in words">
+    <figcaption><b>Figure 2.</b> The BosApp receipt template as published by the developer. It shows a branded header, the number RCP20250001 dated 12 October 2025, customer information, payment details with the method "Transfer", a line table, the total, the amount in words ("Five Hundred Thousand Naira") and a diagonal PAID watermark. Source: developer-published image {{cite:img_receipt}}. <span class="b vo">VERIFIED — OBSERVED</span></figcaption>
+  </figure>
+  <p>The template is the clearest evidence of the product's document quality. It also exposes two small inconsistencies with the guide. The guide says receipt numbers are auto-incremented in the form REC-0001, while the template shows RCP20250001 {{cite:guide|img_receipt}}. And the template records the method as "Transfer" while the guide lists "Bank Transfer" {{cite:guide|img_receipt}}. Neither is material to a merchant, but both show that the published template and the written documentation were produced at different times. See [[DOC-10]], [[PAY-04]].</p>
+
+  <h3 id="s10-3">Documents: invoices, receipts and quotations</h3>
+  <p>Twenty-seven capabilities were assessed. Fifteen are documented, three are observed, four are partially verified and five were not found. This is the best-documented module in the product.</p>
+  <div class="table-wrap">{{TABLE_DOC}}</div>
+  <div class="callout neutral">
+    <span class="ct">Two document rules worth noting</span>
+    <p><b>Paid invoices cannot be edited.</b> The guide states that editing is available for unpaid invoices only {{cite:guide}}. That protects the record after payment, but no credit note or reversal exists for correcting a paid invoice [[DOC-07]], [[DOC-22]].</p>
+    <p><b>Monthly allowances are low on the free tier.</b> Free allows five invoices and five receipts per month, Starter twenty and twenty, Business fifty and fifty, and Enterprise unlimited {{cite:pricing}}. The allowances themselves are documented [[DOC-25]]; what happens at the limit — block, warn or charge — is not.</p>
+  </div>
+
+  <h3 id="s10-4">Payments</h3>
+  <p>Fifteen capabilities were assessed. Seven are documented, one is partially verified and seven were not found.</p>
+  <div class="table-wrap">{{TABLE_PAY}}</div>
+
+  <h3 id="s10-5">Expenses, income and business records</h3>
+  <p>Ten capabilities were assessed. One is documented, two are observed, two are partially verified and five were not found. The profit figure deserves attention: it is revenue minus expenses, which is neither gross profit nor accrual profit.</p>
+  <div class="table-wrap">{{TABLE_EXP}}</div>
+  <div class="callout warn">
+    <span class="ct">What the profit figure is, and is not</span>
+    <p>The dashboard shows Profit as a card, and in the published sample it equals revenue minus expenses {{cite:img_dash}}. It is not gross profit, because no cost of goods is deducted [[INV-09]]. It is not accrual profit, because unpaid invoices are not counted as revenue. And it is not a profit and loss statement [[RPT-10]]. A merchant who reads it as "what the business earned" will misread it in a business that holds stock or has receivables.</p>
+  </div>
+
+  <h3 id="s10-6">Debt, credit and receivables</h3>
+  <p>Ten capabilities were assessed. Five are documented, one is partially verified and four were not found. For a small business this is one of the stronger areas: the guide treats receivables as a discipline, with an unpaid filter, overdue tracking, reminders and an aged report.</p>
+  <div class="table-wrap">{{TABLE_DBT}}</div>
+
+  <h3 id="s10-7">Reports and analytics</h3>
+  <p>Sixteen capabilities were assessed. Nine are documented and seven were not found. The documented set is a fixed list of five report families with date filters, charts, period comparison and export — which is more than the product's marketing implies, and less than an accounting system provides.</p>
+  <div class="table-wrap">{{TABLE_RPT}}</div>
+  <table>
+    <thead><tr><th>Report</th><th>What it shows</th><th>What it does not show</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>Total income, invoiced amounts and received payments {{cite:guide}}</td><td>Revenue by product, by client or by channel; accrual revenue</td></tr>
+      <tr><td>Expense</td><td>Expenses broken down by category {{cite:guide}}</td><td>Cost of goods, recurring versus one-off, budget comparison</td></tr>
+      <tr><td>Client</td><td>Top clients by revenue and transaction count {{cite:guide}}</td><td>Retention, cohorts, lifetime value</td></tr>
+      <tr><td>Product performance</td><td>Best sellers {{cite:guide}}</td><td>Margin, because no cost is recorded; stock levels</td></tr>
+      <tr><td>Outstanding invoices</td><td>Unpaid and aged receivables {{cite:guide}}</td><td>The ageing buckets; payables</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s10-8">Accounting: what was looked for</h3>
+  <p>The financial records BosApp keeps are operational. The accounting capabilities a business needs for management reporting and statutory filing were searched for and are almost entirely absent.</p>
+  <div class="table-wrap">{{TABLE_ACCT_GAPS}}</div>
+
+  <h3 id="s10-9">The points wallet</h3>
+  <p>Points are a prepaid balance the merchant buys and spends inside BosApp: 1 point equals NGN1, 10 points buy one SMS unit, and 1,000 points pay for the first activation of a storefront {{cite:guide}}. A new account earns 1,000 points by completing 80 percent of its profile {{cite:guide}}. Points are bought through Paystack on the web {{cite:guide}}; the Android app declares in-app purchases {{cite:play}}, and the mechanism inside the app is unresolved [[MOB-08]]. The full points capability set is in <a href="#s17-4">§17.4</a>.</p>
+
+  <h3 id="s10-10">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Document quality</td><td>Strong. Branded PDFs with VAT, amount in words, a PAID watermark, bank details and a payment reference</td></tr>
+      <tr><td>Recording accuracy</td><td>Good for a small business: method, reference, partial payments and receipts are documented, and paid invoices are locked</td></tr>
+      <tr><td>Payment processing</td><td>Not provided by default; gateway support is conditional and undocumented</td></tr>
+      <tr><td>Receivables</td><td>Good: unpaid filter, balances, overdue tracking, manual reminders and an aged report</td></tr>
+      <tr><td>Operational reporting</td><td>Good for a product of this size: five report families with filters, charts, comparison and export</td></tr>
+      <tr><td>Accounting depth</td><td>Absent. No ledger, statements, reconciliation, tax summary or e-invoicing</td></tr>
+      <tr><td>Compliance readiness</td><td>Not suitable as a system of record for statutory accounts</td></tr>
+      <tr><td>Portability</td><td>Report export to PDF and Excel is the only documented bulk exit; no import exists</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

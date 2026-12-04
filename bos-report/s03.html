@@ -1,0 +1,140 @@
+<section class="report" aria-labelledby="s3">
+  <div class="report-kicker">Section 3</div>
+  <h2 id="s3">Complete official website audit</h2>
+  <p class="lede">The public website has 31 core pages, about 100 business-profile pages and 19 blog posts. This section inventories every page the research examined, records what each one actually contains, assesses the site's architecture and disclosure practices, and lists the contradictions found between pages.</p>
+
+  <h3 id="s3-1">Page inventory</h3>
+  <p>The table below is the complete record of pages, assets and routes examined. "Fetched" means the page was retrieved and read. "Listed" means the URL appears in the sitemap or index with its title and date, but the body was not retrieved in full. "404" means the path was requested and returned not found. "Not accessed" means the path exists but was deliberately not requested under the research rules.</p>
+  <div class="toolbar">
+    <label>Search pages<input type="search" data-filter-table="pageTable" placeholder="e.g. pricing, tool, 404"></label>
+    <label>Type<select data-filter-select="pageTable" data-col="2"><option value="">All types</option><option>Marketing</option><option>Commercial</option><option>Documentation</option><option>Content</option><option>Support</option><option>Account</option><option>Legal</option><option>Technical</option><option>Tool</option><option>Blog post</option><option>Business page</option><option>Storefront</option><option>Product page</option><option>App listing</option><option>Not found</option><option>Restricted</option></select></label>
+    <label>Access<select data-filter-select="pageTable" data-col="3"><option value="">All</option><option>Fetched</option><option>Listed</option><option>404</option><option>Not accessed</option></select></label>
+    <span class="count" id="pageTableCount"></span>
+  </div>
+  <div class="table-wrap">{{TABLE_PAGES}}</div>
+  <p class="muted">Totals: {{N_PAGES}} entries; {{N_PG_FETCHED}} fetched, {{N_PG_LISTED}} listed from the sitemap or index, {{N_PG_404}} tested and found absent, and {{N_PG_NA}} known restricted routes that were not requested. The counts are computed from the inventory.</p>
+
+  <h3 id="s3-2">Site architecture</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>What the page source shows</h4>
+      <ul>
+        <li>Next.js App Router: the HTML carries the framework's build identifiers and the <code>_next/static</code> asset path {{cite:pricingsrc|pricingjs}}.</li>
+        <li>Deployed on Vercel: the response headers and the page source identify the platform {{cite:pricingsrc}}.</li>
+        <li>Server-rendered pages with client-side hydration; the pricing plans are fetched at runtime from <code>/api/subscriptions/plans</code> {{cite:pricingjs}}.</li>
+        <li>A Google AdSense account identifier is present in the page source {{cite:pricingsrc}}.</li>
+        <li>An installable web-app manifest with standalone display, English (Nigeria) language and three shortcuts {{cite:manifest}}.</li>
+        <li>Vendor storefronts are served from subdomains of bosapp.ng and also from <code>/business/&lt;slug&gt;/store</code> on the main domain {{cite:store_nex|store_www}}.</li>
+      </ul>
+      <p class="muted">These are observations of the delivered page, not an architectural audit. No server, database or infrastructure information is public. The hosting and database providers are not named even in the subprocessors list {{cite:subproc}}.</p>
+    </div>
+    <div class="card">
+      <h4>Crawler policy</h4>
+      <ul>
+        <li><code>robots.txt</code> disallows <code>/api/</code>, <code>/nx-admin</code> and <code>/bk-admin</code> {{cite:robots}}.</li>
+        <li>No <code>security.txt</code> was found at the conventional path.</li>
+        <li>The sitemap is split into chunks and lists 31 core pages, about 100 business pages and 19 blog posts {{cite:sitemap}}.</li>
+        <li>Two privacy pages (<code>/privacy/requests</code> and <code>/privacy/communications</code>) are reachable but absent from the sitemap {{cite:privreq|privcomm|sitemap}}.</li>
+      </ul>
+      <p class="muted">The research complied with the crawler policy. The three disallowed paths were not requested. This is why annual pricing, which is produced by the plan endpoint, is <span class="b ia">INACCESSIBLE</span> in this report.</p>
+    </div>
+  </div>
+
+  <h3 id="s3-3">Navigation</h3>
+  <p>The header carries eight labels: Features, Pricing, Android app, Help centre, Getting started, Who it's for, Learning guides and Business articles. Only two of these labels map exactly to a URL in the sitemap (Features, Pricing). The remaining six labels were tested at their conventional paths and returned 404 {{cite:sitemap|pricingsrc}}. They therefore resolve to existing pages with different slugs, to the Play listing, or to in-page anchors. The research could not determine which, because the navigation links are rendered on the client.</p>
+  <p>The footer is more conventional: product links, company links, legal links, the support contact details and the copyright line {{cite:pricingsrc}}. The footer links to the privacy pages that the sitemap omits.</p>
+
+  <h3 id="s3-4">Content quality by page type</h3>
+  <table>
+    <thead><tr><th>Page type</th><th>Pages</th><th>Substance</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Product pages</td><td>7</td><td>Each is a short template: a heading, a three-step or three-point summary and a call to action. The longest is under 400 words {{cite:features|sellonline|inventory|collect|records|operations|sendinv}}</td><td>Thin. Useful as a list of what the vendor believes it sells; not useful as functional documentation.</td></tr>
+      <tr><td>User guide</td><td>1</td><td>Thirteen sections covering the dashboard, invoices, receipts, clients, products and services, storefront, SMS, points, settings, reports and receivables {{cite:guide}}</td><td>The strongest source on the site. Specific about steps, limits, numbering and costs. No version date and no screenshots in the extracted text.</td></tr>
+      <tr><td>Pricing</td><td>1</td><td>Four plans with a full limit table, feature flags, trial terms and an FAQ {{cite:pricing}}</td><td>Clear and specific. Contains one anomaly (Free storage exceeds Starter) and one unexplained flag (payroll).</td></tr>
+      <tr><td>Legal</td><td>8</td><td>Terms, privacy notice, subprocessors, vendor data-processing terms, deletion, request form, communication preferences, per-store privacy {{cite:terms|privacy|subproc|dpa|delete|privreq|privcomm|store_privacy}}</td><td>Detailed, dated and specific for a product of this size. The terms are the weak point: no entity, no refund, no service level.</td></tr>
+      <tr><td>Public tools</td><td>4</td><td>Three browser-based document generators and one older landing page {{cite:tool_inv|tool_rcp|tool_quo|tool_income}}</td><td>Real and useful. The generators are a credible acquisition channel. The fourth page is a leftover with a "Smart Insights" claim.</td></tr>
+      <tr><td>Blog</td><td>19</td><td>One author, six categories, view counts from 0 to 1,323 {{cite:blog}}</td><td>Consistent, low-engagement content marketing. One post contains unsourced market statistics.</td></tr>
+      <tr><td>Marketplace and directory</td><td>2</td><td>440 products from 51 vendors; 111 businesses with city filters and sorts {{cite:market|directory}}</td><td>Functional but sparse. Every directory card shows a 4.0 rating.</td></tr>
+      <tr><td>Account pages</td><td>3</td><td>Two-step registration, email and password login, email reset {{cite:register|login|forgot}}</td><td>Standard. No social sign-in, no one-time code, no multi-factor option on the page.</td></tr>
+      <tr><td>Support</td><td>3</td><td>FAQ, help centre and contact form with phone, WhatsApp and email {{cite:faq|support|contact}}</td><td>Adequate. No ticket system, no knowledge base beyond the FAQ and the guide, no response-time commitment.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-5">Disclosure quality</h3>
+  <table>
+    <thead><tr><th>Disclosure</th><th>Status</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Company legal name and registration</td><td>Not in the terms; conflicting on the site and in third-party records</td><td>{{cite:terms|bpage_sentral|sixsense|b2bhint}}</td></tr>
+      <tr><td>Physical address</td><td>Published in three different versions</td><td>{{cite:play|bpage_sentral|b2bhint}}</td></tr>
+      <tr><td>Pricing and limits</td><td>Fully published for monthly plans; annual not obtainable</td><td>{{cite:pricing|pricingjs}}</td></tr>
+      <tr><td>Refund policy</td><td>Not found</td><td>{{cite:terms}}</td></tr>
+      <tr><td>Service level, uptime or status page</td><td>Not found</td><td>{{cite:sitemap|robots}}</td></tr>
+      <tr><td>Data export</td><td>Not found as a feature or a right</td><td>{{cite:terms|privacy|guide}}</td></tr>
+      <tr><td>Support hours and response times</td><td>"Response times may vary"; developer's site claims 24/7</td><td>{{cite:support|websentral}}</td></tr>
+      <tr><td>Security contact or certification</td><td>Not found; no security.txt; no certification claimed</td><td>{{cite:robots|privacy}}</td></tr>
+      <tr><td>Subprocessors</td><td>Named: Cloudinary, Resend, Termii, Paystack, Flutterwave, OpenAI, Google AdSense, Meta Pixel; hosting and database unnamed</td><td>{{cite:privacy|subproc}}</td></tr>
+      <tr><td>Data retention</td><td>Described by category with deletion exceptions</td><td>{{cite:privacy|delete}}</td></tr>
+      <tr><td>Advertising and tracking</td><td>Consent-gated; AdSense and Meta Pixel named; ads off until consent</td><td>{{cite:privacy|pricingsrc}}</td></tr>
+      <tr><td>Release notes or changelog</td><td>Not found</td><td>{{cite:sitemap}}</td></tr>
+      <tr><td>Accessibility statement</td><td>Not found</td><td>{{cite:sitemap}}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-6">Storefront and directory pages</h3>
+  <p>The storefront pages are the most functionally complete part of the public site, and the only part where a non-account visitor can use the product.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Observed on a live storefront</h4>
+      <ul>
+        <li>Vendor subdomain with the store name, category chips and a product grid with image-count badges {{cite:store_nex}}</li>
+        <li>Product cards with an "+ ADD" control and a cart drawer; the cart has no URL of its own {{cite:store_nex}}</li>
+        <li>Product pages with a gallery, compare-at price, In Stock status, quantity stepper, specifications in a marketplace-style format and a "You May Also Like" block {{cite:prod_solar|prod_pcm}}</li>
+        <li>A "Visit Store to Purchase" action rather than an in-page buy button on the sampled product {{cite:prod_pcm}}</li>
+        <li>Seller information, an advertisement slot inside the grid and a per-store privacy notice {{cite:prod_solar|img_store|store_privacy}}</li>
+        <li>A checkout route that shows an empty-cart state when nothing has been added {{cite:checkout}}</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Directory and marketplace</h4>
+      <ul>
+        <li>Directory: 111 businesses, ten city filters, four sort options, contact links on each card {{cite:directory}}</li>
+        <li>Every directory card shows a 4.0 rating; the sampled developer profile shows 0 reviews {{cite:directory|bpage_sentral}}</li>
+        <li>Marketplace: 440 products from 51 vendors in Goods and Services, with search, sort and a seller-responsibility notice {{cite:market}}</li>
+        <li>Business pages carry a registration number, address, phone, description and a link to the store {{cite:bpage_sentral|bpage_nex}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="ct">The default rating</span>
+    <p>A uniform 4.0 on every card, next to a profile with zero reviews, is consistent with a default value that is displayed whether or not any rating exists {{cite:directory|bpage_sentral}}. The research could not determine whether the rating is ever computed from real reviews. Treat the 4.0 as a display default, not as a satisfaction score.</p>
+  </div>
+
+  <h3 id="s3-7">Contradictions found on the public site</h3>
+  <table>
+    <thead><tr><th>#</th><th>Subject</th><th>Statement A</th><th>Statement B</th><th>Treatment in this report</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Receipt numbering</td><td>Guide: receipts are numbered REC-0001 {{cite:guide}}</td><td>Published template: RCP20250001 {{cite:img_receipt}}</td><td>Both recorded; the template may be from an older build. [[DOC-10]]</td></tr>
+      <tr><td>2</td><td>Storage allowance</td><td>Free plan: 2 GB {{cite:pricing}}</td><td>Starter plan: 1 GB {{cite:pricing}}</td><td>Recorded as published. A lower tier having less storage than the free tier is unexplained. [[SUB-12]]</td></tr>
+      <tr><td>3</td><td>SMS units</td><td>Plan table: 0 / 5 / 20 / unlimited SMS per month {{cite:pricing}}</td><td>Guide: SMS is bought with points at 10 points per unit {{cite:guide}}</td><td>Both recorded; whether the monthly allowance is additional is not stated. [[SMS-03]]</td></tr>
+      <tr><td>4</td><td>Order tracking</td><td>Play listing: "order tracking" {{cite:play}}</td><td>Guide: orders arrive by WhatsApp and are confirmed there; no order record is described {{cite:guide}}</td><td>Labeled partially verified. [[STF-22]]</td></tr>
+      <tr><td>5</td><td>Company registration</td><td>BosApp directory profile: RC 617872 {{cite:bpage_sentral}}</td><td>6sense and b2bhint: RC-1384520 {{cite:sixsense|b2bhint}}</td><td>Unresolved; see <a href="#s2-1">§2.1</a>.</td></tr>
+      <tr><td>6</td><td>Address</td><td>Play: Plot 1425 Bakin Zuwo Street, Apo District {{cite:play}}</td><td>BosApp profile: Plot 1415 Behind Legislative Quarters, Gudu; b2bhint: 18 November Street, Karu {{cite:bpage_sentral|b2bhint}}</td><td>All three recorded.</td></tr>
+      <tr><td>7</td><td>Support availability</td><td>Developer site: 24/7 support {{cite:websentral}}</td><td>Product support page: response times may vary {{cite:support}}</td><td>Product page preferred for product questions.</td></tr>
+      <tr><td>8</td><td>Vendor counts</td><td>Home page: 120 registered vendors as of 18 November 2026 {{cite:home}}</td><td>Marketplace: 51 vendors; directory: 111 businesses {{cite:market|directory}}</td><td>Three populations; no reconciliation published.</td></tr>
+      <tr><td>9</td><td>Community promises</td><td>Terms: mentorship, funding opportunities and forums {{cite:terms}}</td><td>No mentorship, funding or forum page exists {{cite:sitemap|academy}}</td><td>Recorded as an unevidenced contractual promise. [[CNT-08]]</td></tr>
+      <tr><td>10</td><td>Blog view count</td><td>Cached copy of one post: 187 views {{cite:cached}}</td><td>Live copy of the same post: 321 views {{cite:blog}}</td><td>Consistent with normal growth; noted only for completeness.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-8">Website audit summary</h3>
+  <div class="grid g3">
+    <div class="kpi"><div class="v">31</div><div class="l">Core pages in the sitemap</div><div class="s">Plus about 100 business pages and 19 posts</div></div>
+    <div class="kpi"><div class="v">1</div><div class="l">Pages with substantial functional detail</div><div class="s">The user guide</div></div>
+    <div class="kpi"><div class="v">10</div><div class="l">Contradictions between public statements</div><div class="s">Listed in §3.7</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">Status, changelog, security or accessibility pages</div><div class="s">Not found</div></div>
+    <div class="kpi"><div class="v">2</div><div class="l">Privacy pages missing from the sitemap</div><div class="s">Reachable only through the footer</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">Navigation labels that do not map to a sitemap URL</div><div class="s">Conventional paths return 404</div></div>
+  </div>
+  <p>The site is technically modern, legally careful and functionally thin. It tells a visitor what the product is for, what it costs and how its data is handled, but not how the product works beyond the guide. For a forensic assessment, that means the guide and the live storefront are the only two places where the product's actual behaviour can be observed without an account.</p>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

@@ -1,0 +1,65 @@
+<section class="report" aria-labelledby="s9">
+  <div class="report-kicker">Section 9</div>
+  <h2 id="s9">CRM, customers and leads</h2>
+  <p class="lede">BosApp's client module is a contact register with financial context: each client has a profile, linked invoices and receipts, an outstanding balance and a place in a revenue ranking. It is not a customer relationship management system. There are no leads, opportunities, pipeline stages, activities, tasks, segments, tickets or customer portal in any public source.</p>
+
+  <h3 id="s9-1">What the guide documents</h3>
+  <p>Fourteen capabilities were assessed. Seven are documented, one is partially verified and six were looked for and not found.</p>
+  <div class="table-wrap">{{TABLE_CLI}}</div>
+
+  <h3 id="s9-2">The boundary between a client register and a CRM</h3>
+  <table>
+    <thead><tr><th>CRM capability</th><th>What a CRM provides</th><th>BosApp</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Leads and prospects</td><td>People who have not yet bought</td><td><span class="b nf">NOT FOUND</span> — the client list is a record of customers</td><td>[[CLI-09]]</td></tr>
+      <tr><td>Opportunities and pipeline stages</td><td>A view of deals in progress and their value</td><td><span class="b nf">NOT FOUND</span></td><td>[[CLI-09]]</td></tr>
+      <tr><td>Activities, calls, meetings and notes</td><td>A history of interactions per customer</td><td><span class="b nf">NOT FOUND</span> — no communication log per client</td><td>[[CLI-11]]</td></tr>
+      <tr><td>Tasks and follow-up reminders</td><td>Assigned work with due dates</td><td><span class="b nf">NOT FOUND</span> for tasks with due dates; <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for payment reminders, which are manual sends</td><td>[[DBT-04]]</td></tr>
+      <tr><td>Tags and segments</td><td>Grouping for targeting and analysis</td><td><span class="b nf">NOT FOUND</span> — SMS recipients are chosen from the client list or typed as numbers</td><td>[[CLI-08]]</td></tr>
+      <tr><td>Marketing consent per contact</td><td>A record of who agreed to receive messages</td><td><span class="b pv">PARTIALLY VERIFIED</span> — consent is stated as a rule, not as a field</td><td>[[CLI-14]]</td></tr>
+      <tr><td>Customer portal</td><td>A login where customers see statements and orders</td><td><span class="b nf">NOT FOUND</span></td><td>[[CLI-12]]</td></tr>
+      <tr><td>Loyalty and rewards</td><td>Points, tiers and rewards for customers</td><td><span class="b nf">NOT FOUND</span> — the points wallet belongs to the merchant</td><td>[[CLI-13]]</td></tr>
+      <tr><td>Support cases</td><td>Tickets with status and history</td><td><span class="b nf">NOT FOUND</span></td><td>[[SUP-10]]</td></tr>
+      <tr><td>Import and merge</td><td>Bringing contacts in from elsewhere and deduplicating</td><td><span class="b nf">NOT FOUND</span></td><td>[[CLI-10]]</td></tr>
+      <tr><td>Customer analytics</td><td>Lifetime value, cohorts, retention</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for a ranking by revenue and transaction count; <span class="b nf">NOT FOUND</span> for lifetime value, cohorts and retention</td><td>[[RPT-03]], [[RPT-16]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s9-3">How customers are actually reached</h3>
+  <p>Because there is no engagement platform, customer contact happens through three narrow channels, each with its own limits:</p>
+  <div class="grid g3">
+    <div class="card">
+      <h4>WhatsApp</h4>
+      <p>The documented channel for sending documents and receiving storefront orders. It is a hand-off to the merchant's own WhatsApp, not an integration, and the conversation history stays in WhatsApp {{cite:guide|img_dash}}.</p>
+    </div>
+    <div class="card">
+      <h4>Bulk SMS</h4>
+      <p>The only broadcast channel. Messages are typed as promotional or transactional, recipients are chosen from the client list or typed as numbers, the cost is previewed in points, and the history shows per-recipient delivery status. A sender ID must be approved and recipients must have opted in {{cite:guide|bulksms}}.</p>
+    </div>
+    <div class="card">
+      <h4>Email</h4>
+      <p>Resend is named as the platform's email provider, but no merchant-facing email feature is described. Whether a merchant can email an invoice from the product is unresolved {{cite:privacy|subproc|guide}}.</p>
+    </div>
+  </div>
+  <p>There is no inbox, no chat widget, no push notification, no two-way SMS and no customer-facing account. A merchant who wants to see a conversation history with a customer must read WhatsApp. See <a href="#s12">Section 12</a>.</p>
+
+  <h3 id="s9-4">The public business page as a customer-facing record</h3>
+  <p>The closest thing BosApp has to a customer-facing profile is the business page in the directory. It has About, Services, Products, Gallery and Reviews sections, with Visit Store, Call Now and Share actions, an opening-hours block, a location with a directions link and the merchant's contact details {{cite:bpage_sentral|bpage_nex}}. A visitor can choose "Write a Review" and submit a rating and comment; the sampled developer profile shows zero reviews {{cite:bpage_sentral}}. Whether reviews are verified, moderated or tied to a real order is not documented. Every directory card shows a 4.0 rating regardless, which is a display default rather than an average {{cite:directory|bpage_sentral}}. See <a href="#s13">Section 13</a>.</p>
+
+  <h3 id="s9-5">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Contact management</td><td>Adequate for a small business: add, edit, search by name, email or phone, and link documents</td></tr>
+      <tr><td>Financial context</td><td>Good: outstanding balance per client, linked invoices and receipts, and a ranking by revenue and transactions</td></tr>
+      <tr><td>Sales process</td><td>Absent: no leads, pipeline, activities or tasks</td></tr>
+      <tr><td>Segmentation</td><td>Absent: no tags, segments or saved audiences</td></tr>
+      <tr><td>Engagement</td><td>Limited to manual WhatsApp sharing, manual reminders and bulk SMS</td></tr>
+      <tr><td>Service</td><td>Absent: no tickets, no case history, no customer portal</td></tr>
+      <tr><td>Data portability</td><td>Absent: no import, export or merge for client records</td></tr>
+      <tr><td>Terminology</td><td>The vendor calls this "clients". Calling it a CRM would overstate it</td></tr>
+    </tbody>
+  </table>
+  <p>A business that sells to a few dozen repeat customers by invoice will find the client module sufficient. A business with a sales team, a pipeline or a support function will not. The boundary is sharp enough that HubSpot, in <a href="#s21">Section 21</a>, is not a competitor for the same job.</p>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

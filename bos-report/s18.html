@@ -1,0 +1,106 @@
+<section class="report" aria-labelledby="s18">
+  <div class="report-kicker">Section 18</div>
+  <h2 id="s18">Integrations and technical architecture</h2>
+  <p class="lede">BosApp has no integration platform. There is no public API, no webhook, no developer documentation, no marketplace of connectors, no import tool and no accounting or logistics connection. What it has is a set of service providers that it uses itself, named in the privacy notice, and one hand-off to WhatsApp. The front-end technology is modern and mainstream; the back end is invisible.</p>
+
+  <h3 id="s18-1">Integration capabilities assessed</h3>
+  <p>Sixteen capabilities were assessed. Five are documented, three are observed, one is partially verified and seven were not found.</p>
+  <div class="table-wrap">{{TABLE_INT}}</div>
+
+  <h3 id="s18-2">Named service providers</h3>
+  <p>The privacy notice and the subprocessors page name the following providers {{cite:privacy|subproc}}. They are BosApp's own suppliers. None is presented as a customer-facing integration, and the subprocessors page states that the list "identifies integrations in the application" and "is not an assurance of a provider's certification, contractual status or processing country" {{cite:subproc}}.</p>
+  <table>
+    <thead><tr><th>Provider</th><th>Purpose as stated</th><th>Customer-facing feature</th><th>Label</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudinary</td><td>Uploaded store, product and other media</td><td>Product images, store banners and logos on the storefront {{cite:store_nex|prod_solar}}</td><td><span class="b vo">VERIFIED — OBSERVED</span></td><td>[[INT-09]]</td></tr>
+      <tr><td>Resend</td><td>Transactional and permitted marketing emails, recipients and content</td><td>Account and notification email. No merchant-facing email feature is described</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[INT-08]]</td></tr>
+      <tr><td>Termii</td><td>SMS recipients, message content and delivery information</td><td>Bulk SMS, with per-recipient delivery status {{cite:guide|bulksms}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td><td>[[INT-07]]</td></tr>
+      <tr><td>Paystack or Flutterwave</td><td>Configured payment and billing flows; the role depends on the service</td><td>Points purchase through Paystack {{cite:guide}}; a merchant gateway is conditional {{cite:faq}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td><td>[[INT-06]]</td></tr>
+      <tr><td>OpenAI</td><td>Business or product descriptions submitted to AI copy tools</td><td>An AI copy feature named only in the privacy notice {{cite:privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as a data flow; <span class="b pv">PARTIALLY VERIFIED</span> as a feature</td><td>[[INT-10]], [[AI-01]]</td></tr>
+      <tr><td>Google AdSense and Meta</td><td>Optional advertising tracking after consent</td><td>Advertisement slots on public pages and inside storefronts {{cite:img_store|pricingsrc}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> in the privacy notice; <span class="b vo">VERIFIED — OBSERVED</span> in the page source and in storefronts</td><td>[[INT-11]], [[ADS-01]]</td></tr>
+      <tr><td>Hosting, database, backups and support access</td><td>Not named. The page says their "current legal entities, regions, agreements and transfer safeguards must be confirmed against the active deployment"</td><td>None. The delivered page identifies Vercel {{cite:pricingsrc}}</td><td><span class="b vo">VERIFIED — OBSERVED</span> in the page source; not named by the vendor</td><td>[[INT-12]]</td></tr>
+      <tr><td>Vercel Analytics</td><td>Not named in the privacy notice; present in the page source</td><td>Site measurement by the vendor, not a merchant feature</td><td><span class="b vo">VERIFIED — OBSERVED</span></td><td>[[INT-13]]</td></tr>
+      <tr><td>Google Play Billing</td><td>Not named</td><td>In-app purchases are declared in the Play listing {{cite:play}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> that in-app purchases are declared; <span class="b uv">UNVERIFIED</span> as the mechanism</td><td>[[MOB-08]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s18-3">Technical architecture as observed</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Front end and delivery</h4>
+      <ul>
+        <li>Next.js with the App Router; the page source carries a build identifier and a <code>(public)</code> route group {{cite:pricingsrc}}.</li>
+        <li>Deployed on Vercel; the page source carries a deployment identifier {{cite:pricingsrc}}.</li>
+        <li>Server-rendered pages with client hydration; the pricing plans are fetched at runtime from a first-party API path {{cite:pricingjs|pricingsrc}}.</li>
+        <li>Vercel Analytics is loaded in the page source {{cite:pricingsrc}}.</li>
+        <li>Fonts are loaded through the framework's font loader, with a Google Fonts icon set {{cite:pricingsrc}}.</li>
+        <li>A Google AdSense account tag is present in the page head {{cite:pricingsrc}}.</li>
+        <li>An installable web-app manifest is published; no service worker was found {{cite:manifest}}.</li>
+        <li>Product and banner images are served from a Cloudinary account whose folder names include <code>bosapp/products</code>, <code>store-banners</code>, <code>store-logos</code>, <code>smeportal</code> and <code>ictmasterclass</code> {{cite:market|store_nex|prod_solar}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Application surface</h4>
+      <ul>
+        <li>Two administrative routes: <code>/nx-admin</code>, which the income-tool landing page links to, and <code>/bk-admin</code>, whose purpose is not stated. Both are disallowed for crawlers {{cite:robots|tool_income}}.</li>
+        <li>An API namespace at <code>/api/</code>, disallowed for crawlers; the pricing page's own script calls <code>/api/subscriptions/plans</code> {{cite:robots|pricingjs}}.</li>
+        <li>Public routes for the marketplace, directory, blog, tools, legal pages and storefronts {{cite:sitemap}}.</li>
+        <li>Three account routes — registration, sign-in and password reset — that are not in the sitemap, as are two privacy routes {{cite:register|login|forgot|privreq|privcomm|sitemap}}.</li>
+        <li>Vendor storefronts on subdomains of bosapp.ng and on a path of the main domain {{cite:store_nex|store_www}}.</li>
+        <li>A custom "Page not found" page for unknown paths {{cite:pricingsrc}}.</li>
+        <li>An Android application with the package <code>com.bosapp.mobile</code> {{cite:play}}.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Nothing is known about the back end. The database, application server, queueing, caching, build pipeline, test practices, deployment frequency and monitoring are not public. No status page, changelog or security contact exists {{cite:sitemap|robots}}. The research did not probe the application for vulnerabilities and did not attempt to identify the back-end stack; the observations above come from the delivered HTML and the public files only. The older Cloudinary folder names — <code>smeportal</code> and <code>ictmasterclass</code> — are the only visible trace of the platform's earlier products {{cite:market|pricingsrc}}.</p>
+
+  <h3 id="s18-4">Platform administration</h3>
+  <p>Eight capabilities were assessed on the vendor's side. Three routes are known to exist and were not accessed; two controls are documented; one is partially verified; two were not found.</p>
+  <div class="table-wrap">{{TABLE_ADM}}</div>
+  <div class="callout warn">
+    <span class="ct">Two platform-governance gaps</span>
+    <p><b>No onboarding review or content moderation is described.</b> Registration creates a business in two steps, and no review, approval or verification of businesses is described {{cite:register|terms}}. The sample product listings contained copied marketplace text and third-party-format SKUs, which suggests that listing content is not reviewed for originality {{cite:store_nex|prod_solar}}. The only stated control is the terms' right to suspend or terminate an account without prior notice {{cite:terms}}.</p>
+    <p><b>Support access to merchant data is not governed by a published policy.</b> The subprocessors page says that support access involves providers whose entities and agreements must be confirmed {{cite:subproc}}. No support-access policy, logging or approval process is published.</p>
+  </div>
+
+  <h3 id="s18-5">Data protection architecture</h3>
+  <p>Eighteen privacy capabilities were assessed. Fifteen are documented, one is observed and two are partially verified. This is the most complete documentation area of the product.</p>
+  <div class="table-wrap">{{TABLE_PRV}}</div>
+  <table>
+    <thead><tr><th>Element</th><th>What is published</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Controller and processor roles</td><td>The vendor determines the purpose for customer records, orders, staff records and marketing; BosApp processes. "Hosting a store does not remove BosApp's responsibility for its own processing" {{cite:privacy|dpa}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Lawful bases</td><td>Contract, legal obligation, legitimate interests for security and fraud, and consent for optional marketing and advertising tracking {{cite:privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Subprocessors</td><td>A named list, with hosting, database, backups and support access unnamed {{cite:subproc}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Incident notification</td><td>Notice to vendors "without undue delay" in the data-processing terms; no user-facing breach policy {{cite:dpa|privacy}}</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+      <tr><td>Return or deletion on termination</td><td>Described in the data-processing terms, which also note that "an account deletion button alone is not evidence that every provider copy has been erased" {{cite:dpa}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Retention</td><td>By purpose and legal, accounting, fraud and security duties; no blanket deletion of financial records; unconfirmed requests removed after 7 days; unsubscribe links expire after one year {{cite:privacy|delete}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Data-subject rights</td><td>Access, correction, deletion, portability, restriction and objection, through a public form, with a 30-day aim and an NDPC complaint route {{cite:privreq|privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Consent for advertising</td><td>Optional Google and Meta tracking only after consent, excluded from account, administrative, checkout, payment-verification and privacy-request pages {{cite:privacy|home}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Security statement</td><td>Password hashing, access checks, tenant restrictions and minimised API responses {{cite:privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Security certification</td><td>"We do not claim a security certification or independent audit unless separately documented" {{cite:privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> as a disclaimer</td></tr>
+      <tr><td>International transfers</td><td>Providers may process outside Nigeria; no transfer mechanism is named and no certification or NDPC approval is represented {{cite:privacy|subproc}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Impact assessments</td><td>Carried out where processing is high risk; no summary is published {{cite:privacy}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Encryption at rest</td><td>Not described; the Play listing declares encryption in transit {{cite:privacy|play}}</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Backups and disaster recovery</td><td>Not described</td><td><span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Data location</td><td>Not stated</td><td><span class="b nf">NOT FOUND</span></td></tr>
+    </tbody>
+  </table>
+  <p>The privacy notice is written against the Nigeria Data Protection Act 2023 and names the Nigeria Data Protection Commission as a complaint route {{cite:privacy}}. The Act's General Application and Implementation Directives were read as background for this assessment {{cite:ndpc}}. The research did not assess compliance; it records what is published.</p>
+
+  <h3 id="s18-6">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Extensibility</td><td>None. No API, webhooks, connectors or import</td></tr>
+      <tr><td>Provider transparency</td><td>Good for the named providers; the hosting and database providers are unnamed even though the delivered page identifies Vercel</td></tr>
+      <tr><td>Front-end technology</td><td>Modern and mainstream: Next.js on Vercel, with a CDN for media and a web-app manifest</td></tr>
+      <tr><td>Back-end visibility</td><td>None</td></tr>
+      <tr><td>Data protection</td><td>Documentation is strong and unusually honest about its limits; technical controls are described only at a high level</td></tr>
+      <tr><td>Platform governance</td><td>Thin. No onboarding review, content moderation, support-access policy or appeal process is published</td></tr>
+      <tr><td>Vendor lock-in</td><td>High. Report export is the only bulk exit, so a merchant's records cannot leave in a structured form</td></tr>
+      <tr><td>Operational transparency</td><td>No status page, changelog or security contact. The Play release notes are the only public changelog</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

@@ -1,0 +1,119 @@
+<section class="report" aria-labelledby="s6">
+  <div class="report-kicker">Section 6</div>
+  <h2 id="s6">Business dashboard and administration</h2>
+  <p class="lede">The dashboard is the merchant's home screen and the only part of the signed-in application for which a published image exists. The account and settings layer around it is more developed than the product's marketing suggests: profile, branding, bank details, currency, VAT rate and invoice prefix are all documented, and a profile-completion reward gives new accounts their first points. Administration is the weak point: there are no roles, no permissions, no audit log and no second factor.</p>
+
+  <h3 id="s6-1">The published dashboard</h3>
+  <figure class="fig">
+    <img src="{{IMG_DASH}}" alt="BosApp dashboard screenshot published by the developer, showing four summary cards with change badges and eight quick-action buttons">
+    <figcaption><b>Figure 1.</b> The BosApp dashboard as published by the developer and labelled "Actual BosApp interface · sample data". Four cards — Total Revenue NGN351,737.85, Expenses NGN280,000, Profit NGN71,737.85 and Total Clients 1 — each with a percentage badge, sit above eight quick actions: Create Invoice, Generate Receipt, New Quotation, Log Expense, Manage Clients, Products/Services, Reports and Send via WhatsApp. Source: developer-published image {{cite:img_dash}}. <span class="b vo">VERIFIED — OBSERVED</span></figcaption>
+  </figure>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4>What the image and guide establish</h4>
+      <ul>
+        <li>Four headline cards: revenue, expenses, profit and client count. Profit is revenue minus expenses, with no cost-of-goods component {{cite:img_dash}}.</li>
+        <li>Each card carries a change badge; the sample shows +100% on three cards and +0 on clients {{cite:img_dash}}.</li>
+        <li>Eight quick actions cover the documented workflow: three document types, expenses, clients, products, reports and WhatsApp sharing {{cite:img_dash}}.</li>
+        <li>The guide adds two elements not visible in the image: an <b>outstanding payments</b> metric and a <b>recent activity timeline</b> {{cite:guide}}.</li>
+        <li>The points balance and its SMS-unit equivalent are shown in the top navigation {{cite:guide}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>What the image cannot establish</h4>
+      <ul>
+        <li>The period the figures cover. No date filter is visible, and the guide lists the metrics without a period control {{cite:img_dash|guide}}.</li>
+        <li>What the change badges compare against. A +100% badge on a first-period sample suggests a default rather than a computed comparison {{cite:img_dash}}.</li>
+        <li>Whether the dashboard is the same on the web and in the Android app.</li>
+        <li>Whether the sample data comes from a real account. "Total Clients 1" suggests a demonstration account.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="s6-2">Dashboard capabilities</h3>
+  <p>Ten capabilities were assessed. Six are documented or observed; four were looked for and not found.</p>
+  <div class="table-wrap">{{TABLE_DSH}}</div>
+
+  <h3 id="s6-3">Accounts, identity and settings</h3>
+  <p>The settings layer is documented in the guide's "Profile &amp; Settings" section and on the public account pages. Twenty-six capabilities were assessed. The table shows that BosApp treats business identity as a first-class object: the same profile feeds documents, the public business page and the storefront.</p>
+  <div class="table-wrap">{{TABLE_ACC}}</div>
+
+  <h3 id="s6-4">The settings that shape every document</h3>
+  <table>
+    <thead><tr><th>Setting</th><th>Documented value or behaviour</th><th>Why it matters</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Business profile</td><td>Name, category, description, contact information, address, state and area {{cite:guide}}</td><td>Supplies the identity printed on documents and shown on the public page</td><td>[[ACC-05]]</td></tr>
+      <tr><td>Branding</td><td>Logo, cover image and featured image {{cite:guide}}</td><td>The logo appears in the document header; the cover and featured images appear on the public surfaces</td><td>[[ACC-06]]</td></tr>
+      <tr><td>Social links</td><td>Facebook, Instagram, Twitter and LinkedIn {{cite:guide}}</td><td>Connects the public page to the merchant's existing channels</td><td>[[ACC-07]]</td></tr>
+      <tr><td>Bank details</td><td>Multiple bank accounts {{cite:guide}}</td><td>Payment instructions on invoices and quotations; the public invoice tool advises using the invoice number as the transfer reference</td><td>[[ACC-08]]</td></tr>
+      <tr><td>Currency</td><td>Defaults to NGN {{cite:guide}}</td><td>Labels amounts; no multi-currency behaviour is described</td><td>[[ACC-09]]</td></tr>
+      <tr><td>VAT rate</td><td>Defaults to 7.5 percent and is applied automatically on invoices {{cite:guide}}</td><td>Removes manual tax arithmetic; no other tax type is documented</td><td>[[ACC-10]]</td></tr>
+      <tr><td>Invoice prefix</td><td>Examples INV and BILL {{cite:guide}}</td><td>Lets a merchant keep their own numbering convention</td><td>[[ACC-11]]</td></tr>
+      <tr><td>Profile completion</td><td>Reaching 80 percent grants a welcome bonus of 1,000 points, equal to 100 SMS units {{cite:guide}}</td><td>The only documented onboarding mechanism, and the merchant's first points</td><td>[[ACC-12]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s6-5">Access control and account security</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Status</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Password rule</td><td>At least 8 characters with at least three of uppercase, lowercase and number {{cite:register}}</td><td>[[ACC-04]]</td></tr>
+      <tr><td>Password reset</td><td>By email link; no one-time code or security question {{cite:forgot}}</td><td>[[ACC-03]]</td></tr>
+      <tr><td>Two-factor authentication</td><td><span class="b nf">NOT FOUND</span> on the login, reset or privacy pages</td><td>[[ACC-16]]</td></tr>
+      <tr><td>Session and device management</td><td><span class="b nf">NOT FOUND</span></td><td>[[ACC-17]]</td></tr>
+      <tr><td>Single sign-on</td><td><span class="b nf">NOT FOUND</span>, including on Enterprise</td><td>[[ACC-18]]</td></tr>
+      <tr><td>Lock-out and brute-force protection</td><td><span class="b nf">NOT FOUND</span></td><td>[[ACC-26]]</td></tr>
+      <tr><td>Role-based permissions</td><td><span class="b nf">NOT FOUND</span></td><td>[[ACC-15]]</td></tr>
+      <tr><td>User seats</td><td>1, 1, 2 and unlimited by plan {{cite:pricing}}</td><td>[[ACC-14]]</td></tr>
+      <tr><td>Tenant isolation</td><td>Stated in the privacy notice and the data-processing terms {{cite:privacy|dpa}}</td><td>[[ADM-04]]</td></tr>
+      <tr><td>Security statement</td><td>Password hashing, access checks, tenant restrictions and minimised API responses; no certification claimed {{cite:privacy}}</td><td>[[PRV-09]], [[PRV-10]]</td></tr>
+      <tr><td>Account deletion</td><td>By privacy request form or email, with verification and retention exceptions {{cite:delete|privreq}}</td><td>[[ACC-21]]</td></tr>
+      <tr><td>Data export</td><td>Reports export to PDF and Excel; a portability request is possible; no self-service export of all account data {{cite:guide|privreq}}</td><td>[[ACC-25]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s6-6">Administration</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>What exists</h4>
+      <ul>
+        <li>Two administrative routes: <code>/nx-admin</code>, which the income-tool landing page links to and which is presumably the merchant application, and <code>/bk-admin</code>, whose purpose is not stated. Both are disallowed in robots.txt and neither was requested {{cite:robots|tool_income}}.</li>
+        <li>The business-operations page tells merchants to review "user allowances and team features" before adding staff {{cite:operations}}.</li>
+        <li>User limits are enforced by plan {{cite:pricing}}.</li>
+        <li>The terms allow the platform to suspend or terminate an account without prior notice {{cite:terms}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>What was looked for and not found</h4>
+      <ul>
+        <li>Roles and permissions: no role names and no permission matrix anywhere {{cite:guide|operations|pricing}}.</li>
+        <li>User invitation, suspension or removal workflows.</li>
+        <li>Activity or audit logs for merchants.</li>
+        <li>Approval workflows for documents or expenses.</li>
+        <li>Organisation, branch or location management; multiple businesses per account.</li>
+        <li>API keys, webhooks or developer settings.</li>
+        <li>Backup, restore or full data-export controls.</li>
+        <li>Fiscal-year, tax or period-lock configuration.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="ct">The two-user ceiling on the Business plan</span>
+    <p>The Business plan allows two users and the Starter plan one {{cite:pricing}}. Two users is an owner-and-assistant model, not a team with differentiated access. Combined with the absence of any role documentation, the evidence indicates that BosApp publishes no role-based access control. Whether "user allowances" implies a hidden permission system is <span class="b uv">UNVERIFIED</span>. A business that gives a second person access cannot know, from the public evidence, what that person can see or change. See <a href="#s11">Section 11</a>.</p>
+  </div>
+
+  <h3 id="s6-7">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Clarity of the home screen</td><td>Good. Four cards, a change badge and eight actions map to the documented workflow</td><td>Published image {{cite:img_dash}}</td></tr>
+      <tr><td>Depth of the home screen</td><td>Moderate. An outstanding-payments metric and an activity timeline are documented; no date filter, notifications, global search or multi-business switcher was found</td><td>{{cite:guide|img_dash}}</td></tr>
+      <tr><td>Business identity and settings</td><td>Strong for a product of this size: profile, branding, social links, bank details, currency, VAT and numbering prefix</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Account security</td><td>Baseline. A password rule and email reset; no second factor, session controls, lock-out policy or audit log</td><td>{{cite:register|login|forgot|privacy}}</td></tr>
+      <tr><td>Administrative depth</td><td>Minimal. A seat limit and one vague reference to allowances</td><td>{{cite:pricing|operations}}</td></tr>
+      <tr><td>Transparency</td><td>Moderate. The signed-in application is invisible to the public, but the guide describes settings in useful detail</td><td>{{cite:guide|robots}}</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

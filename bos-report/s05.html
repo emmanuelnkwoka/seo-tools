@@ -1,0 +1,67 @@
+<section class="report" aria-labelledby="s5">
+  <div class="report-kicker">Section 5</div>
+  <h2 id="s5">Master feature-by-feature inventory</h2>
+  <p class="lede">This is the core of the report: {{N_FEATURES}} capabilities, one per row, across {{N_MODULES}} modules. Each record carries a description, a business purpose, the problem it solves, the target user, the user workflow, dependencies, platform, subscription, verification status, confidence, source and notes. Select any row to open its full record.</p>
+
+  <h3 id="s5-1">How to read the inventory</h3>
+  <div class="grid g2">
+    <div class="card tint">
+      <h4>Fields</h4>
+      <ul>
+        <li><b>ID</b> — a stable identifier, for example <code>DOC-10</code>. Used for cross-references throughout the report.</li>
+        <li><b>Module</b> — one of the {{N_MODULES}} modules in <a href="#s4">Section 4</a>.</li>
+        <li><b>Capability</b> — one capability per row. Compound features are split so that each can be verified separately.</li>
+        <li><b>Verification</b> — one of the seven labels defined in the front matter. The inventory shows a short form so that the table fits a laptop screen: Documented, Observed, Partial, Claim, Unverified, Not found and Inaccessible. The full label is in the tooltip and in the record.</li>
+        <li><b>Platform</b> — where the capability is available: web application, Android app, storefront, public web or platform.</li>
+        <li><b>Subscription</b> — the plan on which the capability is documented, or "Not stated".</li>
+        <li><b>Confidence</b> — the researcher's confidence in the record as written: high, medium or low.</li>
+        <li><b>Source</b> — bracketed numbers linking to <a href="#s24">Section 24</a>.</li>
+      </ul>
+    </div>
+    <div class="card tint">
+      <h4>Rules applied</h4>
+      <ul>
+        <li>A capability is recorded only if a public source mentions it, or if the brief required a specific search for it. In the second case the label is <span class="b nf">NOT FOUND</span> and the record says what was searched.</li>
+        <li>"Not stated" for subscription means the public sources do not say which plan includes the capability. It does not mean the capability is free or that it is paid.</li>
+        <li>A marketing phrase is never converted into a capability. If the only evidence is a slogan, the record is labelled <span class="b mc">MARKETING CLAIM</span>.</li>
+        <li>Where two sources disagree, the record is labelled <span class="b pv">PARTIALLY VERIFIED</span> and the note gives both statements.</li>
+        <li>Workflow text describes the documented path. Where the documentation is silent, the field says so rather than guessing.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="s5-2">Verification distribution</h3>
+  {{TABLE_STATUS}}
+  <p>Two thirds of the inventory is verified or partially verified. The {{N_NF}} <span class="b nf">NOT FOUND</span> records are concentrated in inventory, staff, automation, integrations and order management — the areas where the product's claims are broadest and its documentation thinnest.</p>
+
+  <h3 id="s5-3">Inventory</h3>
+  <div class="toolbar">
+    <label>Search<input type="search" id="featSearch" placeholder="e.g. receipt, WhatsApp, stock, RC"></label>
+    <label>Module<select id="featModule"><option value="">All modules</option>{{MODULE_OPTIONS}}</select></label>
+    <label>Verification<select id="featStatus"><option value="">All labels</option>{{STATUS_OPTIONS}}</select></label>
+    <label>Platform<select id="featPlatform"><option value="">All platforms</option><option value="web">Web</option><option value="android">Android app</option><option value="storefront">Storefront</option><option value="public web">Public web</option><option value="platform">Platform</option></select></label>
+    <label>Subscription<select id="featPlan"><option value="">All</option><option value="all plans">All plans</option><option value="free">Free</option><option value="starter">Starter</option><option value="business">Business</option><option value="enterprise">Enterprise</option><option value="not stated">Not stated</option></select></label>
+    <button type="button" id="featReset" class="chip">Reset</button>
+    <span class="count" id="featCount"></span>
+  </div>
+  <div class="toolbar">
+    <span class="muted" style="font-size:12.5px">Quick filter:</span>
+    <button type="button" class="chip feat-chip" data-status="VPD">Verified — documented ({{N_VPD}})</button>
+    <button type="button" class="chip feat-chip" data-status="VO">Verified — observed ({{N_VO}})</button>
+    <button type="button" class="chip feat-chip" data-status="PV">Partially verified ({{N_PV}})</button>
+    <button type="button" class="chip feat-chip" data-status="NF">Not found ({{N_NF}})</button>
+    <button type="button" class="chip feat-chip" data-status="IA">Inaccessible ({{N_IA}})</button>
+  </div>
+  <div class="table-wrap">{{TABLE_FEATURES}}</div>
+
+  <h3 id="s5-4">What the inventory shows</h3>
+  <ol class="findings">
+    <li><b>Documents are the product.</b> Twenty-seven document capabilities, of which the invoice, receipt, quotation and partial-payment loop is fully documented and the numbering, branding, tax and export details are partially verified or not found. See <a href="#s7">Section 7</a>.</li>
+    <li><b>The storefront is the second pillar.</b> Thirty capabilities, with the public surface observed live and the merchant-side management (orders, fulfilment, refunds) largely not found. See <a href="#s14">Section 14</a>.</li>
+    <li><b>Accounts and access are more developed than expected.</b> Twenty-six capabilities including two-step registration, a password rule, a session-cookie policy and an account deletion path, but no multi-factor authentication, no role model and no audit log. See <a href="#s6">Section 6</a>.</li>
+    <li><b>Mobile is documented as a platform, not as a feature set.</b> Twenty-four capabilities, most of which describe the listing, the manifest and the questions the research could not answer without installing the app. See <a href="#s16">Section 16</a>.</li>
+    <li><b>Integrations are a list of service providers, not an integration platform.</b> Sixteen records: named providers for messaging, payments, storage and AI, with no public API, webhook, import tool or third-party connector. See <a href="#s18">Section 18</a>.</li>
+    <li><b>Automation does not exist in the public evidence.</b> No trigger, rule, workflow builder, scheduled report or alert was found anywhere on the site. See <a href="#s15">Section 15</a>.</li>
+  </ol>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

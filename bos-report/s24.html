@@ -1,0 +1,46 @@
+<section class="report" aria-labelledby="s24">
+  <div class="report-kicker">Section 24</div>
+  <h2 id="s24">Sources and evidence register</h2>
+  <p class="lede">This register lists every source used in the report, with its evidence class. It can be searched and filtered. Every factual statement in the report is linked to at least one entry here, and every entry here is used at least once.</p>
+
+  <h3 id="s24-1">How evidence is classified</h3>
+  <p>Every source carries a class that says what kind of publisher it is. The classes are about provenance, not about reliability: a primary source is the party that made the claim, and a secondary source is anyone else. Both are useful, and both can be wrong.</p>
+  <table>
+    <thead><tr><th>Class</th><th>Meaning</th><th>Sources</th></tr></thead>
+    <tbody>
+      <tr><td><span class="b vpd">P1</span></td><td>Primary — an official BosApp page or asset: the site, the guide, the legal pages, the store listings and the developer-published images</td><td class="num">{{T_P1}}</td></tr>
+      <tr><td><span class="b vo">P2</span></td><td>Primary — an official app-store listing or platform page, including Google's policy pages that govern the listing</td><td class="num">{{T_P2}}</td></tr>
+      <tr><td><span class="b pv">P3</span></td><td>Primary — official competitor or platform documentation: a competitor's own pricing, product or store page</td><td class="num">{{T_P3}}</td></tr>
+      <tr><td><span class="b mc">P4</span></td><td>Primary — the official site of the developer company</td><td class="num">{{T_P4}}</td></tr>
+      <tr><td><span class="b uv">S1</span></td><td>Secondary — a third-party company or registry database</td><td class="num">{{T_S1}}</td></tr>
+      <tr><td><span class="b ia">S2</span></td><td>Secondary — search-engine index text, such as a cached title or snippet</td><td class="num">{{T_S2}}</td></tr>
+      <tr><td><span class="b nf">S3</span></td><td>Secondary — trade press, a vendor blog or an analyst article</td><td class="num">{{T_S3}}</td></tr>
+      <tr><td><span class="b alt">T1</span></td><td>Tertiary — an aggregator or vendor-sponsored article</td><td class="num">{{T_T1}}</td></tr>
+    </tbody>
+  </table>
+  <p>All pages were accessed on 4 December 2026 unless a different date is stated in the entry. Prices, limits, counts and feature sets change; a reader should re-verify before relying on them. The register below can be filtered by class and searched by keyword.</p>
+
+  <h3 id="s24-2">What each entry records</h3>
+  <ul>
+    <li><b>Publisher and title.</b> The organisation that published the source and the page title or description.</li>
+    <li><b>Source date.</b> The date on the source itself, where one is published — for example the last-updated date of a legal page or the version date of an app.</li>
+    <li><b>Accessed.</b> The date the research read the page.</li>
+    <li><b>What it confirms.</b> The specific facts drawn from it.</li>
+    <li><b>Class.</b> The evidence class from the table above.</li>
+  </ul>
+
+  <h3 id="s24-3">Source register</h3>
+  <div class="toolbar">
+    <input type="search" id="refSearch" placeholder="Search sources by title, publisher or fact" aria-label="Search sources">
+    <select id="refClass" aria-label="Filter sources by evidence class">
+      <option value="">All evidence classes</option>
+      {{REF_CLASS_OPTIONS}}
+    </select>
+    <span class="count" id="refCount">{{N_REFS}} sources</span>
+  </div>
+  <div class="table-wrap">{{LIST_REFS}}</div>
+
+  <h3 id="s24-4">Note on method</h3>
+  <p>The research was conducted from public sources only. No account was created, no application was installed, no payment was made, and no path that robots.txt disallows was requested. Where a page could not be fetched, the report says so rather than substituting an inference. Where a vendor statement and a vendor document disagree, both are recorded and the disagreement is left open. The aim is that a reader can distinguish, for every claim in this report, between what was read on a page, what was observed in an image or in page source, what the vendor asserts, and what was looked for and not found.</p>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

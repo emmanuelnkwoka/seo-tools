@@ -1,0 +1,81 @@
+<section class="report" aria-labelledby="s14">
+  <div class="report-kicker">Section 14</div>
+  <h2 id="s14">Website and e-commerce</h2>
+  <p class="lede">The storefront is the most complete part of BosApp and the only part a non-account visitor can use end to end. It is a catalogue with a cart that hands the order to WhatsApp. It is not a transaction platform: there is no order record, no fulfilment workflow, no delivery integration, no discount engine and no refund process in the public evidence.</p>
+
+  <h3 id="s14-1">The published storefront</h3>
+  <figure class="fig">
+    <img src="{{IMG_STORE}}" alt="BosApp storefront screenshot published by the developer, showing a product grid with an advertisement slot, category chips and Add buttons">
+    <figcaption><b>Figure 3.</b> A BosApp storefront as published by the developer. The grid shows a logo, store name, an "Online Store" label, a cart icon, category chips, product cards with image-count badges, naira prices and "+ ADD" buttons, and an advertisement slot placed inside the grid. Source: developer-published image {{cite:img_store}}. <span class="b vo">VERIFIED — OBSERVED</span></figcaption>
+  </figure>
+
+  <h3 id="s14-2">Storefront architecture</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Observed or documented behaviour</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Address</td><td><code>https://&lt;slug&gt;.bosapp.ng/</code>, and the same store at <code>https://www.bosapp.ng/business/&lt;slug&gt;/store</code></td><td>{{cite:store_nex|store_www|guide}}</td></tr>
+      <tr><td>Activation</td><td>A Storefront switch on the Products page; the first activation costs 1,000 points, later toggles are free</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Visibility rule</td><td>Products need an image and In Stock status to appear</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Inactive state</td><td>A store that is switched off shows "Store Temporarily Unavailable"</td><td>{{cite:guide}}</td></tr>
+      <tr><td>Store header</td><td>Logo, name, "Online Store" label, description, location, banner image and a cart icon</td><td>{{cite:store_nex|img_store}}</td></tr>
+      <tr><td>Category navigation</td><td>Category chips: All Products plus one chip per category</td><td>{{cite:store_nex|guide}}</td></tr>
+      <tr><td>Product cards</td><td>Image, image-count badge, name, description excerpt, naira price and an Add button</td><td>{{cite:store_nex|img_store}}</td></tr>
+      <tr><td>Product page</td><td>Gallery, featured badge, category, name, price with compare-at price, In Stock status, description, structured sections, quantity stepper, action buttons, seller information and related products</td><td>{{cite:prod_solar|prod_pcm}}</td></tr>
+      <tr><td>Cart</td><td>A client-side drawer with quantities and a total; the <code>/cart</code> path returns no page</td><td>{{cite:guide|img_store|store_nex}}</td></tr>
+      <tr><td>Checkout</td><td>A <code>/checkout</code> route exists and shows an empty-cart state when nothing is in the cart</td><td>{{cite:checkout}}</td></tr>
+      <tr><td>Ordering</td><td>Order via WhatsApp, with the customer's details and the items; the merchant confirms in WhatsApp</td><td>{{cite:guide|home}}</td></tr>
+      <tr><td>Sharing</td><td>Store share buttons for Facebook and WhatsApp at the top right; a Share Product action on product pages</td><td>{{cite:guide|prod_pcm}}</td></tr>
+      <tr><td>Privacy</td><td>A per-store privacy notice naming the vendor as the controller, with a store-specific request link</td><td>{{cite:store_privacy}}</td></tr>
+      <tr><td>Advertising</td><td>An advertisement slot inside the product grid</td><td>{{cite:img_store}}</td></tr>
+      <tr><td>Search</td><td>No search box was observed on the sampled storefront; the marketplace has one</td><td>{{cite:store_nex|market}}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s14-3">The order flow</h3>
+  <div class="flow">
+    <div class="step"><span class="who">Shopper</span><span class="what">Browse the store and open a product</span><div class="ev">Category chips, product grid, gallery, structured sections, In Stock status and related products {{cite:store_nex|prod_solar}}.</div></div>
+    <div class="step"><span class="who">Shopper</span><span class="what">Add items to the cart</span><div class="ev">"+ ADD" on the card, or the quantity stepper on the product page {{cite:store_nex|prod_pcm}}.</div></div>
+    <div class="step gate"><span class="who">Shopper</span><span class="what">Open the checkout route</span><div class="ev">The route exists. The form was not inspected because the research did not create a cart session {{cite:checkout}}.</div></div>
+    <div class="step out"><span class="who">Shopper</span><span class="what">Send the order to the merchant's WhatsApp</span><div class="ev">The documented path, with the customer's details and the items {{cite:guide|home}}.</div></div>
+    <div class="step out"><span class="who">Merchant</span><span class="what">Confirm in WhatsApp, create an invoice and agree payment</span><div class="ev">The merchant raises an invoice and shares it; the customer pays outside the platform {{cite:guide|collect}}.</div></div>
+    <div class="step end"><span class="who">Merchant</span><span class="what">Update delivery progress manually and issue a receipt</span><div class="ev">BosApp does not handle delivery; the merchant confirms it {{cite:guide|faq}}.</div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="ct">No order record</span>
+    <p>The guide describes the order as a WhatsApp conversation. It does not describe an order object, an order list, an order status, an order number or an order history inside BosApp {{cite:guide}}. The Play listing, however, says users can "view customer orders and monitor order progress from one dashboard" {{cite:play}}. These two statements are incompatible unless an orders view exists that the guide does not document. The research records the claim as unresolved and the order record as <span class="b nf">NOT FOUND</span>. This is the most significant commerce limitation found, and it is listed among the unresolved questions in <a href="#s23">Section 23</a>. See [[STF-22]].</p>
+  </div>
+
+  <h3 id="s14-4">Storefront capabilities assessed</h3>
+  <p>Thirty capabilities were assessed. Seven are documented, twelve are observed, three are partially verified and eight were not found.</p>
+  <div class="table-wrap">{{TABLE_STF}}</div>
+
+  <h3 id="s14-5">The public business page</h3>
+  <p>Each business has a public page that works as a mini-website. Thirteen capabilities were assessed; eleven are observed, one is documented and one is partially verified. None was not found, which is unusual: this is a complete, if simple, public profile product.</p>
+  <div class="table-wrap">{{TABLE_BPG}}</div>
+  <div class="callout neutral">
+    <span class="ct">What the business page shows about the platform</span>
+    <p>Three details are telling. First, every page carries a BosApp promotional banner that the merchant cannot remove {{cite:bpage_sentral|bpage_nex}}. Second, the Sentral IT Solutions page lists a single product, "Hair braid wig", which does not match its six IT services — evidence that the profile and the catalogue are not curated together {{cite:bpage_sentral}}. Third, both sampled pages had an empty gallery and no opening hours, which shows that the richer sections depend on the merchant completing them {{cite:bpage_sentral|bpage_nex}}.</p>
+  </div>
+
+  <h3 id="s14-6">Public tools as a web product</h3>
+  <p>The three document generators are a small web product in their own right. Each states that the document is processed in the browser, requires no account, and offers PDF download and print {{cite:tool_inv|tool_rcp|tool_quo}}. The FAQ confirms that the tools work without an account and without a card {{cite:faq}}. Each page carries advertisement slots. The fourth tools page, "Manage income", is an older landing page whose calls to action point to <code>/nx-admin</code> rather than the sign-in page, and which carries an unexplained "Smart Insights" claim {{cite:tool_income}}.</p>
+  <div class="table-wrap">{{TABLE_TLS}}</div>
+  <p>Two observations about the tools. The claim of in-browser processing was not independently verified by inspecting network traffic [[TLS-04]]. And there is no way to save a generated document into a BosApp account or import it later, so a user who registers after trying the tools cannot bring their documents with them [[TLS-09]].</p>
+
+  <h3 id="s14-7">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Catalogue presentation</td><td>Good. Gallery, structured sections, compare-at price, related products, seller information and stock status</td></tr>
+      <tr><td>Cart and checkout</td><td>A cart drawer and a checkout route exist; the checkout form is unverified</td></tr>
+      <tr><td>Transaction completion</td><td>Handed to WhatsApp. No in-platform order, payment or delivery</td></tr>
+      <tr><td>Merchant order management</td><td>Absent or undocumented</td></tr>
+      <tr><td>Shopper experience</td><td>No account, no order history, no reviews, no wish list, no search, no discount codes</td></tr>
+      <tr><td>Trust and policy pages</td><td>A per-store privacy notice only; no terms, shipping or returns page was observed</td></tr>
+      <tr><td>Merchant controls</td><td>Activation, visibility rules, share buttons and an inactive message are documented; branding and theme options are not</td></tr>
+      <tr><td>Fit</td><td>A catalogue and lead-capture storefront for a small seller; not a transactional e-commerce platform</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

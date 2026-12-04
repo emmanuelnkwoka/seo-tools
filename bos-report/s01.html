@@ -1,0 +1,66 @@
+<section class="report" aria-labelledby="s1">
+  <div class="report-kicker">Section 1</div>
+  <h2 id="s1">Executive overview</h2>
+  <p class="lede">BosApp is a Nigerian small-business application for invoices, receipts, customer records, expenses, a simple catalogue, an online storefront and bulk SMS. It is sold as an "all-in-one business operating system". The public evidence supports a narrower description: a well-documented record-keeping and storefront product with a native Android app, a small public footprint and several capabilities that exist only as plan labels.</p>
+
+  <h3 id="s1-1">What BosApp is, in one table</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Finding</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>BosApp, at bosapp.ng, described as "Your store, sales and records in one place" {{cite:home}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Developer</td><td>Sentral Technologies Ltd, Abuja, Nigeria; the Google Play developer account and the developer's own website agree on the company and the phone number {{cite:play|websentral}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Category</td><td>Business management platform for small and medium businesses; Business category on Google Play {{cite:play|guide}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Platforms</td><td>Web application, native Android app (com.bosapp.mobile, version 1.1.0, updated 23 November 2026), installable web app. No iOS app was found {{cite:play|manifest|appstore_search}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> / <span class="b nf">NOT FOUND</span></td></tr>
+      <tr><td>Core functions</td><td>Invoices, receipts, quotations, clients, products and services, expenses, receivables, reports, an online storefront on a vendor subdomain, bulk SMS, a points wallet, a public business page, a directory and a marketplace {{cite:guide|market|directory}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Payment model</td><td>The merchant records payments after checking them with a bank or provider. BosApp does not process payments by default; gateway options depend on plan and configuration {{cite:collect|faq}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Pricing</td><td>Free NGN0, Starter NGN3,000, Business NGN5,000 and Enterprise NGN25,000 per month; 30-day trial on Free; no card required; paid plans through a contact form {{cite:pricing}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Public footprint</td><td>5+ downloads on Google Play with no ratings; 111 businesses in the directory; 440 products from 51 vendors in the marketplace; the site claims 120 registered vendors as of 18 November 2026 {{cite:play|directory|market|home}}</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+      <tr><td>Documentation</td><td>A single-page user guide with thirteen sections is the most detailed public source; product pages are short templates {{cite:guide|features}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Legal</td><td>Terms dated 16 October 2025; privacy notice and vendor data-processing terms dated 20 November 2026 {{cite:terms|privacy|dpa}}</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s1-2">Twelve findings</h3>
+  <ol class="findings">
+    <li><b>BosApp is a record-keeping and storefront product rather than a business operating system.</b> The guide documents invoices, receipts, clients, products, a storefront, SMS, points, settings, reports and receivables {{cite:guide}}. There is no point-of-sale terminal or card acceptance [[PAY-09]], no warehouse, supplier or purchase-order model [[INV-04]], [[INV-05]], [[INV-06]], no profit and loss statement or balance sheet [[RPT-10]], [[RPT-11]], and no lead pipeline [[CLI-09]]. The phrase "all-in-one business operating system" appears in the Play listing {{cite:play}} and is a <span class="b mc">MARKETING CLAIM</span> at the level of scope. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for the documented scope; <span class="b nf">NOT FOUND</span> for the absent capabilities.</li>
+    <li><b>The core document loop is coherent and unusually well documented.</b> Create an invoice with VAT, send it by WhatsApp as a PDF, mark it paid with a payment method, and generate a receipt in the same step; partial payments are recorded as receipts against the invoice {{cite:guide}}. The published receipt template shows a branded header, line table, total, amount in words and a PAID watermark {{cite:img_receipt}}. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> and <span class="b vo">VERIFIED — OBSERVED</span>.</li>
+    <li><b>Storefront commerce ends at WhatsApp.</b> A shopper builds a cart and sends an order to the merchant's WhatsApp; the merchant confirms there, creates an invoice in the app and updates delivery manually {{cite:guide}}. BosApp does not handle delivery {{cite:faq}}, no in-app order record is described [[STF-22]], and online payment at checkout is conditional on configuration [[STF-20]]. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span>; <span class="b nf">NOT FOUND</span> for order management.</li>
+    <li><b>Payments are recorded, not processed.</b> The payments page instructs the merchant to check the payment with the bank or provider before recording it {{cite:collect}}. Paystack and Flutterwave are named as providers for configured flows, but no setup, method list or fee table is published [[PAY-06]]. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for recording; <span class="b pv">PARTIALLY VERIFIED</span> for gateways.</li>
+    <li><b>Inventory is a plan flag with one paragraph of description.</b> "Inventory management" appears on the Business and Enterprise plans {{cite:pricing}}; the product page describes updating stock records as goods come in or go out {{cite:inventory}}. Whether a numeric quantity is stored is unresolved, because the guide describes only an In Stock / Out of Stock switch [[INV-03]]. Suppliers, purchase orders, transfers, reorder alerts and stock valuation are all <span class="b nf">NOT FOUND</span>.</li>
+    <li><b>Payroll and team features are labels without workflows.</b> "Payroll tools" is a flag on the Business plan {{cite:pricing}}, and the business-operations page tells merchants to review "user allowances and team features" {{cite:operations}}. No role, permission, pay run, payslip or attendance feature is documented [[HR-03]], [[HR-04]], [[HR-05]], [[HR-06]]. <span class="b pv">PARTIALLY VERIFIED</span> for the flags; <span class="b nf">NOT FOUND</span> for the functions.</li>
+    <li><b>Android is the only verified native application.</b> The Google Play listing exists and is published by the developer {{cite:play}}. The website publishes an installable web-app manifest {{cite:manifest}}. No iOS listing was found {{cite:appstore_search}}. The app was not installed or signed into, so app-to-web parity is <span class="b uv">UNVERIFIED</span> [[MOB-22]].</li>
+    <li><b>Public adoption is very small, and the vendor's own figures do not reconcile.</b> The Play listing shows the lowest download band and no ratings {{cite:play}}. The directory shows 111 businesses {{cite:directory}}, the marketplace 51 vendors {{cite:market}}, and the home page claims 120 registered vendors {{cite:home}}. Three different counts for overlapping populations, with no reconciliation published. <span class="b vo">VERIFIED — OBSERVED</span>.</li>
+    <li><b>The commercial model is low-priced, trial-led and conversation-based.</b> Four plans from NGN0 to NGN25,000 per month, a 30-day trial on the Free plan, no card and no automatic charge {{cite:pricing}}. Paid plans are taken through a contact form {{cite:pricingjs}}. Annual amounts exist behind a toggle but were not obtainable under the research rules [[SUB-11]]. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span>; annual prices <span class="b ia">INACCESSIBLE</span>.</li>
+    <li><b>Privacy documentation is strong; commercial and operational guarantees are thin.</b> The privacy notice, subprocessors page, vendor data-processing terms, consent controls, per-store privacy notices and a six-right request form are unusually complete for a product of this size {{cite:privacy|subproc|dpa|privreq|store_privacy}}. The terms contain no refund, service-level, uptime or data-export clause and allow suspension without notice {{cite:terms}}. No status page, security contact or security certification was found. <span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span>.</li>
+    <li><b>The platform earns from merchant storefront traffic.</b> The official storefront screenshot shows an advertisement slot inside the product grid {{cite:img_store}}, the page source carries a Google AdSense account tag {{cite:pricingsrc}}, and the privacy notice names AdSense and Meta Pixel as consent-gated tools {{cite:privacy}}. <span class="b vo">VERIFIED — OBSERVED</span>.</li>
+    <li><b>Several public statements conflict with one another.</b> Receipt numbering is REC-0001 in the guide and RCP20250001 on the template {{cite:guide|img_receipt}}; SMS is a monthly allowance in the plan table and a points purchase in the guide {{cite:pricing|guide}}; the Free plan has more storage than Starter {{cite:pricing}}; the Play listing claims order tracking that the guide does not describe {{cite:play|guide}}; the developer's address and company registration number differ between BosApp's own pages and third-party records {{cite:play|bpage_sentral|b2bhint}}. <span class="b vo">VERIFIED — OBSERVED</span>. The conflicts are set out in <a href="#s3-7">§3.7</a>.</li>
+  </ol>
+
+  <h3 id="s1-3">What the evidence supports</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Where BosApp is credible</h4>
+      <ul>
+        <li>The invoice-to-receipt workflow, including partial payments and WhatsApp delivery, is specific and internally consistent {{cite:guide}}.</li>
+        <li>The storefront is real: live vendor subdomains, product pages with galleries and specifications, a cart and a checkout route {{cite:store_nex|prod_solar|checkout}}.</li>
+        <li>The points wallet gives a clear, prepaid mechanism for SMS and storefront activation {{cite:guide}}.</li>
+        <li>Privacy and data-protection documentation is detailed and dated {{cite:privacy|dpa|subproc}}.</li>
+        <li>The free public document tools work without an account and are a genuine acquisition channel {{cite:tool_inv|faq}}.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Where the evidence stops</h4>
+      <ul>
+        <li>Nothing behind sign-in was seen: the dashboard, settings, reports and the Android app were read only through documentation and published images.</li>
+        <li>Inventory, payroll, team features and order management are described too thinly to assess.</li>
+        <li>Annual pricing, gateway availability and the storefront checkout form could not be obtained.</li>
+        <li>No independent customer reviews, press coverage or usage data were found.</li>
+        <li>No public API, webhook, import tool or third-party integration list exists to assess.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="s1-4">Where to read next</h3>
+  <p>Readers who need the product detail should go to the master inventory in <a href="#s5">Section 5</a> and the module chapters in <a href="#s6">Sections 6</a> to <a href="#s15">15</a>. Readers who need the mobile answer should go directly to <a href="#s16">Section 16</a>. Readers who need the commercial answer should go to <a href="#s17">Section 17</a>. Readers who need the competitive position should go to <a href="#s21">Section 21</a>. Readers who need to know what the research could not establish should read <a href="#s23">Section 23</a> before relying on any figure in this report.</p>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>

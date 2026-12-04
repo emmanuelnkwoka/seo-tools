@@ -1,0 +1,66 @@
+<section class="report" aria-labelledby="s11">
+  <div class="report-kicker">Section 11</div>
+  <h2 id="s11">Staff and workforce management</h2>
+  <p class="lede">There is no documented staff module. The evidence consists of a seat limit in the pricing table, one sentence on the business-operations page about "user allowances and team features", and a "payroll tools" flag on the Business and Enterprise plans. Everything else a workforce module would contain was searched for and not found.</p>
+
+  <h3 id="s11-1">The three pieces of evidence</h3>
+  <table>
+    <thead><tr><th>Evidence</th><th>Statement</th><th>What it supports</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Pricing table {{cite:pricing}}</td><td>The Business plan includes "Payroll tools"; the plan data has a <code>hasPayroll</code> flag that is true for Business and Enterprise {{cite:pricingjs}}</td><td>That a payroll capability is gated to the two higher plans</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span> for the flag</td></tr>
+      <tr><td>Business-operations page {{cite:operations}}</td><td>"Review user allowances and team features before adding staff to your plan"</td><td>That some team-related settings exist behind sign-in</td><td><span class="b pv">PARTIALLY VERIFIED</span></td></tr>
+      <tr><td>Pricing table {{cite:pricing}}</td><td>Users: 1 on Free, 1 on Starter, 2 on Business, unlimited on Enterprise</td><td>That multiple seats are possible and plan-limited</td><td><span class="b vpd">VERIFIED — PUBLICLY DOCUMENTED</span></td></tr>
+      <tr><td>Earlier site version {{cite:cached}}</td><td>The cached description of an earlier version said "run payroll"</td><td>That payroll has been part of the positioning for some time</td><td><span class="b pv">PARTIALLY VERIFIED</span> — cached text, not a live page</td></tr>
+      <tr><td>Terms of Service {{cite:terms}}</td><td>No mention of employee accounts, sub-users or staff data</td><td>Nothing about staff</td><td><span class="b vo">VERIFIED — OBSERVED</span></td></tr>
+    </tbody>
+  </table>
+  <p>No guide section, help article, product page or screenshot describes payroll, attendance, leave, shifts, commissions or staff permissions. The word "payroll" appears once on the live public site, in the pricing table.</p>
+
+  <h3 id="s11-2">Workforce capabilities assessed</h3>
+  <p>Eight capabilities were assessed. One is documented, two are partially verified and five were not found.</p>
+  <div class="table-wrap">{{TABLE_HR}}</div>
+
+  <h3 id="s11-3">What "payroll tools" could mean</h3>
+  <p>The research considered the plausible readings of an undescribed payroll flag and recorded each one without adopting any:</p>
+  <ul>
+    <li><b>A salary-expense recorder</b>, in which the merchant logs a monthly payment to a staff member as an expense. This would be consistent with the existing expense model {{cite:guide}}.</li>
+    <li><b>A pay-run calculator</b> that computes gross pay, deductions and net pay and produces a payslip. No evidence of any of these elements exists.</li>
+    <li><b>A reserved flag</b> for a planned feature. The plan data carries <code>hasPayroll</code> as a boolean, which is consistent with either a live feature or a placeholder {{cite:pricingjs}}.</li>
+  </ul>
+  <p>Because the guide does not mention payroll at all, and because the guide is otherwise thorough about what each area does, the most cautious reading is that payroll is a plan label whose function is not publicly documented. A merchant who needs payroll should not assume the Business plan provides it.</p>
+
+  <h3 id="s11-4">The two-user ceiling</h3>
+  <div class="callout warn">
+    <span class="ct">What the seat limits imply</span>
+    <p>Two users on the Business plan {{cite:pricing}} is enough for an owner and one assistant, and not enough for a shop with a cashier, a storekeeper and an accountant. Since there are no roles, the second user would either see everything or see a subset defined by an undocumented mechanism. How additional users are invited, and whether they share one login or have their own, is not documented. The Enterprise plan's "unlimited users" is the only tier that could support a team, at NGN25,000 per month, and whether Enterprise adds roles is <span class="b uv">UNVERIFIED</span>.</p>
+  </div>
+
+  <h3 id="s11-5">What a business with staff would have to do</h3>
+  <table>
+    <thead><tr><th>Task</th><th>How it would be done with BosApp</th><th>Gap</th></tr></thead>
+    <tbody>
+      <tr><td>Give a cashier access</td><td>Add a second user on the Business plan, if the mechanism exists</td><td>No roles; the cashier's powers are unknown [[HR-04]]</td></tr>
+      <tr><td>Restrict what a staff member can see</td><td>Not possible to configure from the public evidence</td><td>No permissions [[ACC-15]]</td></tr>
+      <tr><td>Track who recorded a sale</td><td>Not possible</td><td>No staff activity log [[HR-07]]</td></tr>
+      <tr><td>Pay salaries</td><td>Record an expense, or use the undescribed payroll flag</td><td>No pay run, payslip or statutory deduction [[HR-03]], [[HR-06]]</td></tr>
+      <tr><td>Track attendance or hours</td><td>Outside the product</td><td>No attendance or time tracking [[HR-05]]</td></tr>
+      <tr><td>Calculate sales commission</td><td>Outside the product</td><td>No commission tracking [[HR-08]]</td></tr>
+      <tr><td>Approve an expense</td><td>Outside the product</td><td>No approval workflow [[EXP-10]]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s11-6">Assessment</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Existence of a staff module</td><td>Not established. Only plan flags and one sentence</td></tr>
+      <tr><td>Payroll</td><td>A flag with no documented function</td></tr>
+      <tr><td>Access control</td><td>Seat count only; no roles or permissions</td></tr>
+      <tr><td>Time and attendance</td><td>Absent</td></tr>
+      <tr><td>Fit</td><td>Owner-operated businesses, or an owner with one assistant</td></tr>
+      <tr><td>Risk to a buyer</td><td>A merchant could pay for the Business plan expecting payroll and receive an undocumented feature</td></tr>
+      <tr><td>Documentation quality</td><td>Very poor; the weakest area of the product</td></tr>
+    </tbody>
+  </table>
+  <a class="backtop" href="#front">↑ Back to top</a>
+</section>
